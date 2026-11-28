@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 
 import { VideoDetailsForm } from '@/components/upload/VideoDetailsForm';
-import { ThumbnailSelector } from '@/components/upload/ThumbnailSelector';
 import { VisibilitySelector } from '@/components/upload/VisibilitySelector';
 
 import { Button } from '@/components/ui/button';
@@ -36,7 +35,6 @@ export function EditVideoPage() {
   const [language, setLanguage] = useState(video?.language ?? 'English');
   const [visibility, setVisibility] = useState<'public' | 'unlisted' | 'private'>(video?.visibility ?? 'public');
 
-  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (!video) {
@@ -81,31 +79,6 @@ export function EditVideoPage() {
               onDescriptionChange={setDescription}
               onCategoryChange={setCategory}
               onLanguageChange={setLanguage}
-            />
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="pt-6">
-            <div className="mb-4">
-              <h3 className="font-semibold">Current thumbnail</h3>
-
-              <p className="text-sm text-muted-foreground">Change the image displayed for this video.</p>
-            </div>
-
-            {!thumbnailFile && (
-              <img
-                src={video.thumbnail}
-                alt={video.title}
-                className="mb-4 aspect-video w-full max-w-64 rounded-lg object-cover"
-              />
-            )}
-
-            <ThumbnailSelector
-              thumbnailFile={thumbnailFile}
-              uploaded={false}
-              onThumbnailChange={setThumbnailFile}
-              onInvalidFile={setError}
             />
           </CardContent>
         </Card>
