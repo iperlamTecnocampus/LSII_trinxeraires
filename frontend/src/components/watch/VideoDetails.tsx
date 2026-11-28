@@ -1,4 +1,7 @@
+import { useState } from 'react';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import { $api } from '@/lib/api';
 import { SubscriptionButton } from '@/components/SubscriptionButton';
 
@@ -16,6 +19,7 @@ interface VideoDetailsProps {
 }
 
 export function VideoDetails({ video, onLikeChanged }: VideoDetailsProps) {
+  const [isSubscribed, setIsSubscribed] = useState(false);
   const videoId = video.videoId ?? '';
   const videoUrl = `${window.location.origin}/watch/${encodeURIComponent(videoId)}`;
 
@@ -65,6 +69,14 @@ export function VideoDetails({ video, onLikeChanged }: VideoDetailsProps) {
           />
 
           <ShareVideoDialog videoUrl={videoUrl} />
+
+          <Button type="button" variant="secondary" className="rounded-full">
+            Save
+          </Button>
+
+          <Button type="button" variant="secondary" className="rounded-full">
+            •••
+          </Button>
         </div>
       </div>
     </section>
