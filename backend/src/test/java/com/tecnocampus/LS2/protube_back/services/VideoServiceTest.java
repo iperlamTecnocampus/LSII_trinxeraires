@@ -3,6 +3,7 @@ package com.tecnocampus.LS2.protube_back.services;
 import com.tecnocampus.LS2.protube_back.model.User;
 import com.tecnocampus.LS2.protube_back.model.Video;
 import com.tecnocampus.LS2.protube_back.model.Comment;
+import com.tecnocampus.LS2.protube_back.model.Like;
 import com.tecnocampus.LS2.protube_back.model.View;
 import com.tecnocampus.LS2.protube_back.persistence.CommentRepository;
 import com.tecnocampus.LS2.protube_back.persistence.CategoryRepository;
@@ -10,7 +11,9 @@ import com.tecnocampus.LS2.protube_back.persistence.UserRepository;
 import com.tecnocampus.LS2.protube_back.persistence.VideoRepository;
 import com.tecnocampus.LS2.protube_back.persistence.ViewRepository;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.EditVideoDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.StudioStatsDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoInfoDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoStatisticsDTO;
 import com.tecnocampus.LS2.protube_back.services.exceptions.VideoNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.CommentNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.UserNotFoundException;
@@ -24,6 +27,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.security.access.AccessDeniedException;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
@@ -426,6 +430,97 @@ class VideoServiceTest {
             when(userRepository.findById(username)).thenReturn(Optional.empty());
             assertThrows(UserNotFoundException.class, () -> videoService.addView(videoId, username));
             verify(viewRepository, never()).save(any(View.class));
+        }
+    }
+
+    @Nested
+    @DisplayName("Tests para estadísticas de Studio y vídeo")
+    class StudioAndStatisticsTests {
+
+        @Test
+        void getStudioStatsAggregatesTotalsAcrossAllAccountVideos() {
+            Video secondVideo = new Video("Segundo vídeo", "Otra descripción", author);
+            UUID secondVideoId = UUID.randomUUID();
+            ReflectionTestUtils.setField(secondVideo, "uuid", secondVideoId);
+            secondVideo.setUploadedAt(LocalDateTime.now().plusHours(1));
+
+            sampleVideo.addView(new View(author, sampleVideo));
+            sampleVideo.addView(new View(null, sampleVideo));
+            sampleVideo.addLike(new Like(author, sampleVideo));
+            sampleVideo.addComment(sampleComment);
+
+            secondVideo.addView(new View(null, secondVideo));
+            secondVideo.addComment(new Comment("Another comment", author, secondVideo));
+
+            when(userRepository.findById(username)).thenReturn(Optional.of(author));
+            when(videoRepository.findByAuthorUsername(username)).thenReturn(List.of(sampleVideo, secondVideo));
+
+            StudioStatsDTO stats = videoService.getStudioStats(username);
+
+            assertEquals(2L, stats.totalVideos());
+            assertEquals(3L, stats.totalViews());
+            assertEquals(1L, stats.totalLikes());
+            assertEquals(2L, stats.totalComments());
+            assertEquals(2, stats.videos().size());
+            assertEquals(secondVideoId, stats.videos().get(0).videoId());
+            assertEquals(videoId, stats.videos().get(1).videoId());
+        }
+
+        @Test
+        void getStudioStatsThrowsWhenUserDoesNotExist() {
+            when(userRepository.findById(username)).thenReturn(Optional.empty());
+
+            assertThrows(UserNotFoundException.class, () -> videoService.getStudioStats(username));
+            verifyNoInteractions(videoRepository);
+        }
+
+        @Test
+        void getVideoStatisticsReturnsBreakdownByUserTypeAndViewsOverTime() {
+            sampleVideo.addLike(new Like(author, sampleVideo));
+            sampleVideo.addComment(sampleComment);
+
+            View day1Auth = new View(author, sampleVideo);
+            day1Auth.setTimestamp(LocalDateTime.of(2026, 11, 26, 10, 0));
+            View day1Anon = new View(null, sampleVideo);
+            day1Anon.setTimestamp(LocalDateTime.of(2026, 11, 26, 15, 30));
+            View day2Anon = new View(null, sampleVideo);
+            day2Anon.setTimestamp(LocalDateTime.of(2026, 11, 28, 11, 0));
+
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            when(viewRepository.findByVideoUuidOrderByTimestampAsc(videoId))
+                    .thenReturn(List.of(day1Auth, day1Anon, day2Anon));
+
+            VideoStatisticsDTO stats = videoService.getVideoStatistics(videoId, username);
+
+            assertEquals(videoId, stats.videoId());
+            assertEquals("Tutorial de Java", stats.title());
+            assertEquals(3L, stats.totalViews());
+            assertEquals(1L, stats.authenticatedViews());
+            assertEquals(2L, stats.anonymousViews());
+            assertEquals(1L, stats.likes());
+            assertEquals(1L, stats.comments());
+            assertEquals(2, stats.viewsOverTime().size());
+
+            assertEquals(LocalDate.of(2026, 11, 26), stats.viewsOverTime().get(0).date());
+            assertEquals(2L, stats.viewsOverTime().get(0).totalViews());
+            assertEquals(1L, stats.viewsOverTime().get(0).authenticatedViews());
+            assertEquals(1L, stats.viewsOverTime().get(0).anonymousViews());
+
+            assertEquals(LocalDate.of(2026, 11, 28), stats.viewsOverTime().get(1).date());
+            assertEquals(1L, stats.viewsOverTime().get(1).totalViews());
+            assertEquals(0L, stats.viewsOverTime().get(1).authenticatedViews());
+            assertEquals(1L, stats.viewsOverTime().get(1).anonymousViews());
+        }
+
+        @Test
+        void getVideoStatisticsRejectsMissingVideoOrNonOwner() {
+            when(videoRepository.findById(videoId)).thenReturn(Optional.empty());
+            assertThrows(VideoNotFoundException.class, () -> videoService.getVideoStatistics(videoId, username));
+
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            assertThrows(AccessDeniedException.class,
+                    () -> videoService.getVideoStatistics(videoId, "another-user"));
+            verifyNoInteractions(viewRepository);
         }
     }
 }

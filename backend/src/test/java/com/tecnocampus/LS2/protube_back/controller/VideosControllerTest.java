@@ -7,8 +7,12 @@ import com.tecnocampus.LS2.protube_back.services.ProTubeOAuth2UserService;
 import com.tecnocampus.LS2.protube_back.services.VideoService;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.CreateVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.EditVideoDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.StudioStatsDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoInfoDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoStatisticsDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.ViewsOverTimeDTO;
 import com.tecnocampus.LS2.protube_back.services.exceptions.VideoNotFoundException;
+import org.springframework.security.access.AccessDeniedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +25,8 @@ import org.springframework.security.oauth2.client.authentication.OAuth2Authentic
 import org.springframework.security.oauth2.core.user.DefaultOAuth2User;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -32,6 +38,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(value = VideosController.class, properties = "pro_tube.frontend.url=http://localhost:5173")
@@ -212,6 +219,61 @@ class VideosControllerTest {
         mockMvc.perform(post("/api/videos/{id}/views", videoId)
                         .with(csrf()))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void studioStatsRequiresAuthenticationAndUsesPrincipal() throws Exception {
+        mockMvc.perform(get("/api/videos/studio"))
+                .andExpect(status().isUnauthorized());
+
+        StudioStatsDTO studioStats = new StudioStatsDTO(1L, 10L, 2L, 3L, List.of());
+        when(videoService.getStudioStats(SESSION_USERNAME)).thenReturn(studioStats);
+
+        mockMvc.perform(get("/api/videos/studio")
+                        .with(authentication(authenticatedUser(SESSION_USERNAME))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalVideos").value(1))
+                .andExpect(jsonPath("$.totalViews").value(10))
+                .andExpect(jsonPath("$.totalLikes").value(2))
+                .andExpect(jsonPath("$.totalComments").value(3));
+
+        verify(videoService).getStudioStats(SESSION_USERNAME);
+    }
+
+    @Test
+    void videoStatisticsRequiresAuthenticationAndOwner() throws Exception {
+        mockMvc.perform(get("/api/videos/{id}/stats", videoId))
+                .andExpect(status().isUnauthorized());
+
+        VideoStatisticsDTO stats = new VideoStatisticsDTO(
+                videoId,
+                "My Video",
+                "Description",
+                "thumb-fid",
+                LocalDateTime.of(2026, 11, 28, 12, 0),
+                5L,
+                3L,
+                2L,
+                1L,
+                4L,
+                List.of(new ViewsOverTimeDTO(LocalDate.of(2026, 11, 28), 5L, 3L, 2L))
+        );
+        when(videoService.getVideoStatistics(videoId, SESSION_USERNAME)).thenReturn(stats);
+
+        mockMvc.perform(get("/api/videos/{id}/stats", videoId)
+                        .with(authentication(authenticatedUser(SESSION_USERNAME))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalViews").value(5))
+                .andExpect(jsonPath("$.authenticatedViews").value(3))
+                .andExpect(jsonPath("$.anonymousViews").value(2))
+                .andExpect(jsonPath("$.viewsOverTime[0].date").value("2026-11-28"))
+                .andExpect(jsonPath("$.viewsOverTime[0].totalViews").value(5));
+
+        when(videoService.getVideoStatistics(videoId, "other-user"))
+                .thenThrow(new AccessDeniedException("Only the video owner can modify this video."));
+        mockMvc.perform(get("/api/videos/{id}/stats", videoId)
+                        .with(authentication(authenticatedUser("other-user"))))
+                .andExpect(status().isForbidden());
     }
 
     private static OAuth2AuthenticationToken authenticatedUser(String username) {

@@ -37,7 +37,11 @@ public class SecurityConfig {
                                 "/h2-console/**"
                         ).permitAll()
                         
-                        .requestMatchers(HttpMethod.GET, "/api/videos/liked").authenticated()
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/videos/liked",
+                                "/api/videos/studio",
+                                "/api/videos/*/stats"
+                        ).authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/videos/*/views").permitAll()
 
                         .requestMatchers(HttpMethod.GET,

@@ -2,7 +2,9 @@ package com.tecnocampus.LS2.protube_back.controller;
 
 import com.tecnocampus.LS2.protube_back.services.DTO.in.CreateVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.EditVideoDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.StudioStatsDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoInfoDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoStatisticsDTO;
 import com.tecnocampus.LS2.protube_back.services.VideoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -49,6 +51,34 @@ public class VideosController {
                 @AuthenticationPrincipal OAuth2User principal) {
         return ResponseEntity.ok(videoService.getLikedVideos(principal.getName()));
         }
+
+    @Operation(
+            summary = "Get video studio summary",
+            description = "Retrieves account-level video totals and the authenticated user's uploaded videos."
+    )
+    @ApiResponse(responseCode = "200", description = "Studio summary successfully retrieved")
+    @GetMapping("/studio")
+    public ResponseEntity<StudioStatsDTO> getStudioStats(
+            @AuthenticationPrincipal OAuth2User principal) {
+        return ResponseEntity.ok(videoService.getStudioStats(principal.getName()));
+    }
+
+    @Operation(
+            summary = "Get video statistics",
+            description = "Retrieves total, authenticated, anonymous, and time-series view statistics for a video owned by the authenticated user."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Video statistics successfully retrieved"),
+            @ApiResponse(responseCode = "403", description = "Not the owner of this video", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Video not found", content = @Content)
+    })
+    @GetMapping("/{id}/stats")
+    public ResponseEntity<VideoStatisticsDTO> getVideoStatistics(
+            @Parameter(description = "Unique UUID of the video", example = "123e4567-e89b-12d3-a456-426614174000", required = true)
+            @PathVariable UUID id,
+            @AuthenticationPrincipal OAuth2User principal) {
+        return ResponseEntity.ok(videoService.getVideoStatistics(id, principal.getName()));
+    }
 
     @Operation(
             summary = "Get video by ID",
