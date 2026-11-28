@@ -76,6 +76,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/videos/{id}/views': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Add a view to a video
+     * @description Records a view for a specific video and returns its updated view count.
+     */
+    post: operations['addView'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/videos/{id}/comments': {
     parameters: {
       query?: never;
@@ -575,6 +595,39 @@ export interface operations {
         };
         content: {
           '*/*': boolean;
+        };
+      };
+      /** @description User or Video not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  addView: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Unique UUID of the viewed video
+         * @example 123e4567-e89b-12d3-a456-426614174000
+         */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description View recorded successfully */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': number;
         };
       };
       /** @description User or Video not found */

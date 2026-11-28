@@ -178,4 +178,21 @@ public class VideosController {
             @AuthenticationPrincipal OAuth2User principal) {
         return ResponseEntity.ok(videoService.unlikeVideo(principal.getName(), videoId));
     }
+
+    @Operation(
+            summary = "Add a view to a video",
+            description = "Records a view for a specific video and returns its updated view count."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "View recorded successfully"),
+            @ApiResponse(responseCode = "404", description = "User or Video not found", content = @Content)
+    })
+    @PostMapping("/{id}/views")
+    public ResponseEntity<Long> addView(
+            @Parameter(description = "Unique UUID of the viewed video", example = "123e4567-e89b-12d3-a456-426614174000", required = true)
+            @PathVariable("id") UUID videoId,
+            @AuthenticationPrincipal OAuth2User principal) {
+        long views = videoService.addView(videoId, principal == null ? null : principal.getName());
+        return ResponseEntity.ok(views);
+    }
 }

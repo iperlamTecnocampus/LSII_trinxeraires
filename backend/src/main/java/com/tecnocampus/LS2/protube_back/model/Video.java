@@ -176,4 +176,14 @@ public class Video {
         this.comments.remove(comment);
         comment.setVideo(null);
     }
+
+    public void addView(View view) {
+        this.views.add(view);
+        view.setVideo(this);
+    }
+
+    public void removeView(View view) {
+        this.views.remove(view);
+        view.setVideo(null);
+    }
 }

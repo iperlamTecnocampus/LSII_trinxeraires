@@ -8,6 +8,7 @@ import com.tecnocampus.LS2.protube_back.persistence.CategoryRepository;
 import com.tecnocampus.LS2.protube_back.persistence.CommentRepository;
 import com.tecnocampus.LS2.protube_back.persistence.UserRepository;
 import com.tecnocampus.LS2.protube_back.persistence.VideoRepository;
+import com.tecnocampus.LS2.protube_back.persistence.ViewRepository;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.CreateVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.exceptions.CategoryNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.CommentNotFoundException;
@@ -30,6 +31,7 @@ class VideoServiceCreateAndCommentTest {
     private UserRepository users;
     private CommentRepository comments;
     private CategoryRepository categories;
+    private ViewRepository views;
     private VideoService service;
     private User author;
     private UUID videoId;
@@ -40,7 +42,8 @@ class VideoServiceCreateAndCommentTest {
         users = mock(UserRepository.class);
         comments = mock(CommentRepository.class);
         categories = mock(CategoryRepository.class);
-        service = new VideoService(videos, users, comments, categories);
+        views = mock(ViewRepository.class);
+        service = new VideoService(videos, users, comments, categories, views);
         author = new User("alice", "alice@example.com");
         author.setDisplayName("Alice");
         videoId = UUID.randomUUID();

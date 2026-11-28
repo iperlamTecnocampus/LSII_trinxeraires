@@ -66,22 +66,29 @@ class VideoRelationsAndAccessorsTest {
         Video video = new Video("Title", "Description", author);
         Comment comment = new Comment("Nice video", author, video);
         Like like = new Like(author, video);
+        View view = new View(author, video);
 
         video.addComment(comment);
         video.addLike(like);
+        video.addView(view);
 
         assertTrue(video.getComments().contains(comment));
         assertTrue(video.getLikes().contains(like));
+        assertTrue(video.getViews().contains(view));
         assertSame(video, comment.getVideo());
         assertSame(video, like.getVideo());
+        assertSame(video, view.getVideo());
 
         video.removeComment(comment);
         video.removeLike(like);
+        video.removeView(view);
 
         assertFalse(video.getComments().contains(comment));
         assertFalse(video.getLikes().contains(like));
+        assertFalse(video.getViews().contains(view));
         assertNull(comment.getVideo());
         assertNull(like.getVideo());
+        assertNull(view.getVideo());
     }
 
     @Test

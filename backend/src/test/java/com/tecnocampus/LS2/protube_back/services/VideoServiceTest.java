@@ -3,10 +3,12 @@ package com.tecnocampus.LS2.protube_back.services;
 import com.tecnocampus.LS2.protube_back.model.User;
 import com.tecnocampus.LS2.protube_back.model.Video;
 import com.tecnocampus.LS2.protube_back.model.Comment;
+import com.tecnocampus.LS2.protube_back.model.View;
 import com.tecnocampus.LS2.protube_back.persistence.CommentRepository;
 import com.tecnocampus.LS2.protube_back.persistence.CategoryRepository;
 import com.tecnocampus.LS2.protube_back.persistence.UserRepository;
 import com.tecnocampus.LS2.protube_back.persistence.VideoRepository;
+import com.tecnocampus.LS2.protube_back.persistence.ViewRepository;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.EditVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoInfoDTO;
 import com.tecnocampus.LS2.protube_back.services.exceptions.VideoNotFoundException;
@@ -47,6 +49,9 @@ class VideoServiceTest {
     @Mock
     private CategoryRepository categoryRepository;
 
+    @Mock
+    private ViewRepository viewRepository;
+
     private VideoService videoService;
 
     private UUID videoId;
@@ -58,7 +63,7 @@ class VideoServiceTest {
 
     @BeforeEach
     void setUp() {
-        videoService = new VideoService(videoRepository, userRepository, commentRepository, categoryRepository);
+        videoService = new VideoService(videoRepository, userRepository, commentRepository, categoryRepository, viewRepository);
         videoId = UUID.randomUUID();
         username = "john_doe";
 
@@ -371,6 +376,56 @@ class VideoServiceTest {
 
             assertThrows(CommentNotFoundException.class, () -> videoService.likeComment(username, commentId));
             verify(userRepository, never()).hasLikedComment(anyString(), anyLong());
+        }
+    }
+
+    @Nested
+    @DisplayName("Tests para registrar visualizaciones de vídeos")
+    class AddViewServiceTests {
+
+        @Test
+        void addViewRecordsAuthenticatedViewAndReturnsUpdatedCount() {
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            when(userRepository.findById(username)).thenReturn(Optional.of(author));
+            when(viewRepository.countByVideoUuid(videoId)).thenReturn(1L);
+
+            long views = videoService.addView(videoId, username);
+
+            assertEquals(1L, views);
+            assertEquals(1, sampleVideo.getViews().size());
+            View recordedView = sampleVideo.getViews().iterator().next();
+            assertSame(author, recordedView.getUser());
+            assertSame(sampleVideo, recordedView.getVideo());
+            verify(viewRepository).save(recordedView);
+            verify(viewRepository).countByVideoUuid(videoId);
+        }
+
+        @Test
+        void addViewRecordsAnonymousViewWhenUsernameIsNull() {
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            when(viewRepository.countByVideoUuid(videoId)).thenReturn(2L);
+
+            long views = videoService.addView(videoId, null);
+
+            assertEquals(2L, views);
+            assertEquals(1, sampleVideo.getViews().size());
+            View recordedView = sampleVideo.getViews().iterator().next();
+            assertNull(recordedView.getUser());
+            assertSame(sampleVideo, recordedView.getVideo());
+            verify(userRepository, never()).findById(anyString());
+            verify(viewRepository).save(recordedView);
+        }
+
+        @Test
+        void addViewThrowsWhenVideoOrUserDoesNotExist() {
+            when(videoRepository.findById(videoId)).thenReturn(Optional.empty());
+            assertThrows(VideoNotFoundException.class, () -> videoService.addView(videoId, username));
+            verifyNoInteractions(viewRepository);
+
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            when(userRepository.findById(username)).thenReturn(Optional.empty());
+            assertThrows(UserNotFoundException.class, () -> videoService.addView(videoId, username));
+            verify(viewRepository, never()).save(any(View.class));
         }
     }
 }

@@ -4,10 +4,12 @@ import com.tecnocampus.LS2.protube_back.model.Category;
 import com.tecnocampus.LS2.protube_back.model.Comment;
 import com.tecnocampus.LS2.protube_back.model.User;
 import com.tecnocampus.LS2.protube_back.model.Video;
+import com.tecnocampus.LS2.protube_back.model.View;
 import com.tecnocampus.LS2.protube_back.persistence.CategoryRepository;
 import com.tecnocampus.LS2.protube_back.persistence.CommentRepository;
 import com.tecnocampus.LS2.protube_back.persistence.UserRepository;
 import com.tecnocampus.LS2.protube_back.persistence.VideoRepository;
+import com.tecnocampus.LS2.protube_back.persistence.ViewRepository;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.CreateVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.EditVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.CommentDTO;
@@ -33,14 +35,16 @@ public class VideoService {
     private final UserRepository userRepository;
     private final CommentRepository commentRepository;
     private final CategoryRepository categoryRepository;
+    private final ViewRepository viewRepository;
 
     private final VideoMapper videoMapper;
     private final CommentMapper commentMapper;
-    public VideoService(VideoRepository videoRepository, UserRepository userRepository, CommentRepository commentRepository, CategoryRepository categoryRepository) {
+    public VideoService(VideoRepository videoRepository, UserRepository userRepository, CommentRepository commentRepository, CategoryRepository categoryRepository, ViewRepository viewRepository) {
         this.videoRepository = videoRepository;
         this.userRepository = userRepository;
         this.commentRepository = commentRepository;
         this.categoryRepository = categoryRepository;
+        this.viewRepository = viewRepository;
 
         VideoUserMapper videoUserMapper = new VideoUserMapper();
         commentMapper = new CommentMapper(videoUserMapper);
@@ -204,6 +208,21 @@ public class VideoService {
         }
 
         return !userRepository.hasLikedComment(userName, commentId);
+    }
+
+    @Transactional
+    public long addView(UUID videoId, String currentUsername) {
+        Video video = videoRepository.findById(videoId)
+                .orElseThrow(() -> new VideoNotFoundException("Video not found"));
+        User user = currentUsername == null
+                ? null
+                : userRepository.findById(currentUsername)
+                        .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        View view = new View(user, video);
+        video.addView(view);
+        viewRepository.save(view);
+        return viewRepository.countByVideoUuid(videoId);
     }
 
     private static void ensureOwner(Video video, String currentUsername) {

@@ -38,6 +38,7 @@ public class SecurityConfig {
                         ).permitAll()
                         
                         .requestMatchers(HttpMethod.GET, "/api/videos/liked").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/videos/*/views").permitAll()
 
                         .requestMatchers(HttpMethod.GET,
                                 "/",

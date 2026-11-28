@@ -8,6 +8,7 @@ import com.tecnocampus.LS2.protube_back.services.VideoService;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.CreateVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.EditVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoInfoDTO;
+import com.tecnocampus.LS2.protube_back.services.exceptions.VideoNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,7 @@ import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(value = VideosController.class, properties = "pro_tube.frontend.url=http://localhost:5173")
@@ -176,6 +178,40 @@ class VideosControllerTest {
 
         verify(videoService).editVideo(eq(videoId), any(EditVideoDTO.class), eq(SESSION_USERNAME));
         verify(videoService).deleteVideoById(videoId, SESSION_USERNAME);
+    }
+
+    @Test
+    void addingViewIsPublicAndReturnsUpdatedCount() throws Exception {
+        when(videoService.addView(videoId, null)).thenReturn(1L);
+
+        mockMvc.perform(post("/api/videos/{id}/views", videoId)
+                        .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("1"));
+
+        verify(videoService).addView(videoId, null);
+    }
+
+    @Test
+    void addingViewPassesAuthenticatedPrincipalWhenPresent() throws Exception {
+        when(videoService.addView(videoId, SESSION_USERNAME)).thenReturn(5L);
+
+        mockMvc.perform(post("/api/videos/{id}/views", videoId)
+                        .with(authentication(authenticatedUser(SESSION_USERNAME)))
+                        .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("5"));
+
+        verify(videoService).addView(videoId, SESSION_USERNAME);
+    }
+
+    @Test
+    void addingViewReturnsNotFoundWhenVideoDoesNotExist() throws Exception {
+        when(videoService.addView(videoId, null)).thenThrow(new VideoNotFoundException("Video not found"));
+
+        mockMvc.perform(post("/api/videos/{id}/views", videoId)
+                        .with(csrf()))
+                .andExpect(status().isNotFound());
     }
 
     private static OAuth2AuthenticationToken authenticatedUser(String username) {
