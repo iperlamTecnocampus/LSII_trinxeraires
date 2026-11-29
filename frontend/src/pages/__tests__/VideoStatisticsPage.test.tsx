@@ -114,6 +114,9 @@ describe('VideoStatisticsPage', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Authenticated' }));
     expect(screen.getByRole('tab', { name: 'Authenticated' })).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Anonymous' }));
+    expect(screen.getByRole('tab', { name: 'Anonymous' })).toHaveAttribute('aria-selected', 'true');
   });
 
   it('deletes the video and returns to the studio page', async () => {
@@ -157,5 +160,47 @@ describe('VideoStatisticsPage', () => {
     renderPage();
 
     expect(screen.getByText('Could not load video statistics')).toBeInTheDocument();
+  });
+
+  it('shows loading skeletons, handles delete errors, and closes delete dialog on cancel', async () => {
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      isLoading: true,
+      error: undefined,
+    });
+
+    const { rerender } = renderPage();
+    expect(screen.getByRole('status', { name: 'Loading statistics' })).toBeInTheDocument();
+
+    deleteMutateAsync.mockRejectedValueOnce(new Error('Server error deleting'));
+    useQueryMock.mockReturnValue({
+      data: {
+        videoId: 'vid-123',
+        title: 'Minimal Stats Video',
+        totalViews: 0,
+        authenticatedViews: 0,
+        anonymousViews: 0,
+        likes: 0,
+        comments: 0,
+        viewsOverTime: [],
+      },
+      isLoading: false,
+      error: undefined,
+    });
+
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <VideoStatisticsPage />
+      </QueryClientProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /delete video/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Server error deleting')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
   });
 });

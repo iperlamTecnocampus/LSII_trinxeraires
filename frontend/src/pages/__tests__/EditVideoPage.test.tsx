@@ -141,5 +141,37 @@ describe('EditVideoPage', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Update failed');
     expect(mockNavigate).not.toHaveBeenCalled();
+
+    editMutateAsync.mockRejectedValueOnce('unknown error');
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not update this video.');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(mockNavigate).toHaveBeenCalledWith('/studio');
+  });
+
+  it('shows loading skeletons and an error alert when the video cannot be loaded', () => {
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      isLoading: true,
+      error: undefined,
+    });
+
+    const { rerender } = renderPage();
+    expect(screen.getByRole('status', { name: 'Loading video details' })).toBeInTheDocument();
+
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      error: new Error('Not found'),
+    });
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <EditVideoPage />
+      </QueryClientProvider>
+    );
+
+    expect(screen.getByText('Video not found')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Studio' })).toHaveAttribute('href', '/studio');
   });
 });

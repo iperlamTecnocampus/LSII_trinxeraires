@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useParams } from 'react-router';
 
@@ -25,11 +25,43 @@ jest.mock('@/components/watch/VideoPlayerCmp', () => ({
 }));
 
 jest.mock('@/components/watch/VideoDetails', () => ({
-  VideoDetails: ({ video }: { video: VideoInfoDTO }) => <div data-testid="video-details">{video.title}</div>,
+  VideoDetails: ({ video, onLikeChanged }: { video: VideoInfoDTO; onLikeChanged?: () => void }) => (
+    <div data-testid="video-details">
+      {video.title}
+      <button type="button" onClick={onLikeChanged}>
+        Trigger video like
+      </button>
+    </div>
+  ),
 }));
 
 jest.mock('@/components/watch/CommentsSection', () => ({
-  CommentsSection: () => <div data-testid="comments-section" />,
+  CommentsSection: ({
+    comments,
+    commentCount,
+    onCommentAdded,
+    onLikeChanged,
+  }: {
+    comments: Array<{ id: string; username: string; text: string; replies?: unknown[] }>;
+    commentCount: number;
+    onCommentAdded?: () => void;
+    onLikeChanged?: () => void;
+  }) => (
+    <div data-testid="comments-section">
+      <span>count:{commentCount}</span>
+      {comments.map((c) => (
+        <span key={c.id}>
+          {c.username}:{c.text}
+        </span>
+      ))}
+      <button type="button" onClick={onCommentAdded}>
+        Trigger comment added
+      </button>
+      <button type="button" onClick={onLikeChanged}>
+        Trigger comment like
+      </button>
+    </div>
+  ),
 }));
 
 jest.mock('@/components/watch/RelatedVideos', () => ({
@@ -215,5 +247,78 @@ describe('VideoPlayback view tracking', () => {
       </QueryClientProvider>
     );
     expect(mutateMock).not.toHaveBeenCalled();
+  });
+
+  it('shows loading and not-found states, maps nested comments, and triggers refetch callbacks', () => {
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      error: undefined,
+      isLoading: true,
+      isFetching: true,
+      refetch: jest.fn(),
+    });
+
+    const { rerender } = renderPlayback();
+    expect(screen.getByText('Loading...')).toBeInTheDocument();
+
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      error: undefined,
+      isLoading: false,
+      isFetching: false,
+      refetch: jest.fn(),
+    });
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <VideoPlayback />
+      </QueryClientProvider>
+    );
+    expect(screen.getByText('Video not found')).toBeInTheDocument();
+
+    const refetchMock = jest.fn();
+    useQueryMock.mockImplementation((_method, path) => {
+      if (path === '/api/videos/{id}') {
+        return {
+          data: {
+            videoId: 'video-1',
+            videoFid: 'vid-fid-1',
+            title: 'Commented Video',
+            comments: [
+              {
+                id: 10,
+                comment: 'Top level',
+                likes: 2,
+                likedByCurrentUser: true,
+                author: { displayName: 'Alice' },
+                replies: [{ id: 11, comment: 'Reply text', author: { userName: 'bob' } }],
+              },
+              {
+                comment: 'Anon comment',
+              },
+            ],
+          },
+          error: undefined,
+          isLoading: false,
+          isFetching: false,
+          refetch: refetchMock,
+        };
+      }
+      return { data: undefined, error: undefined, isLoading: false };
+    });
+
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <VideoPlayback />
+      </QueryClientProvider>
+    );
+
+    expect(screen.getByText('count:3')).toBeInTheDocument();
+    expect(screen.getByText('Alice:Top level')).toBeInTheDocument();
+    expect(screen.getByText('Anonymous:Anon comment')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger video like' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger comment added' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger comment like' }));
+    expect(refetchMock).toHaveBeenCalledTimes(3);
   });
 });
