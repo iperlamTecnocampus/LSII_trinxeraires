@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { timeAgo } from '../utils/format';
@@ -23,10 +24,10 @@ export interface VideoCardProps {
 
 export function VideoCard({
   video,
-  title = video?.title ?? 'Good video title without clickbait',
-  channelName = video?.author?.displayName || video?.author?.userName || 'Username',
-  views = video?.views !== undefined ? `${formatCount(video.views)} views` : '5k',
-  uploadedAt = video?.uploadedAt ? timeAgo(video.uploadedAt) : '12h ago',
+  title,
+  channelName,
+  views,
+  uploadedAt,
   thumbnail = video?.thumbnailFid
     ? `${getEnv().FILE_API_BASE_URL}/images/${video.thumbnailFid}`
     : 'https://picsum.photos/640/360',
@@ -34,6 +35,18 @@ export function VideoCard({
   to = video?.videoId ? `/watch/${video.videoId}` : '/',
   variant = 'grid',
 }: VideoCardProps) {
+  const { t } = useTranslation();
+  const resolvedTitle = title ?? video?.title ?? t('videoCard.defaultTitle');
+  const resolvedChannelName =
+    channelName ?? (video?.author?.displayName || video?.author?.userName || t('videoCard.defaultChannel'));
+  const resolvedViews =
+    views ??
+    (video?.views !== undefined
+      ? t('videoCard.viewsCount', { count: video.views, formattedCount: formatCount(video.views) })
+      : t('videoCard.defaultViews'));
+  const resolvedUploadedAt =
+    uploadedAt ?? (video?.uploadedAt ? timeAgo(video.uploadedAt) : t('videoCard.defaultUploadedAt'));
+
   return (
     <Link
       className={
@@ -44,25 +57,25 @@ export function VideoCard({
       to={to}
     >
       <AspectRatio ratio={16 / 9} className={variant === 'compact' ? 'w-40 shrink-0' : 'w-full'}>
-        <img className="h-full w-full rounded-md object-cover" src={thumbnail} alt={title} loading="lazy" />
+        <img className="h-full w-full rounded-md object-cover" src={thumbnail} alt={resolvedTitle} loading="lazy" />
       </AspectRatio>
 
       <div className="flex min-w-0 flex-row gap-2">
         {variant === 'grid' && (
           <Avatar>
-            <AvatarImage src={avatar} alt={channelName} />
+            <AvatarImage src={avatar} alt={resolvedChannelName} />
             <AvatarFallback>US</AvatarFallback>
           </Avatar>
         )}
 
         <div className="min-w-0">
-          <h3 className="line-clamp-2 font-medium">{title}</h3>
+          <h3 className="line-clamp-2 font-medium">{resolvedTitle}</h3>
 
           <div className="mt-1 flex flex-col text-sm text-muted-foreground">
-            <span>{channelName}</span>
+            <span>{resolvedChannelName}</span>
 
             <span>
-              {views} · {uploadedAt}
+              {resolvedViews} · {resolvedUploadedAt}
             </span>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useRef, useState, type DragEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Cancel01Icon, CloudUploadIcon, Video01Icon } from '@hugeicons/core-free-icons';
@@ -46,6 +47,7 @@ export function VideoDropzone({
   onThumbnailChange,
   onInvalidFile,
 }: VideoDropzoneProps) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -69,7 +71,7 @@ export function VideoDropzone({
       ) {
         onThumbnailChange(droppedFile);
       } else {
-        onInvalidFile(`${droppedFile.name} is not supported. Drop an MP4 video or an image thumbnail.`);
+        onInvalidFile(t('upload.dropzone.unsupportedFile', { fileName: droppedFile.name }));
       }
     });
   };
@@ -113,23 +115,24 @@ export function VideoDropzone({
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{file.name}</p>
             <p className="text-sm text-muted-foreground">
-              {formatBytes(file.size)} · {videoUploading ? 'Uploading' : 'Selected'}
+              {formatBytes(file.size)} ·{' '}
+              {videoUploading ? t('upload.dropzone.uploadingStatus') : t('upload.dropzone.selectedStatus')}
             </p>
           </div>
 
           <div className="flex gap-2">
             <Button type="button" variant="outline" size="sm" onClick={openPicker}>
-              Change
+              {t('upload.dropzone.change')}
             </Button>
             <Button
               type="button"
               variant="ghost"
               size="sm"
               onClick={() => onFileChange(null)}
-              aria-label="Remove selected video"
+              aria-label={t('upload.dropzone.removeVideoAriaLabel')}
             >
               <HugeiconsIcon icon={Cancel01Icon} size={16} />
-              Remove
+              {t('upload.dropzone.remove')}
             </Button>
           </div>
         </div>
@@ -143,10 +146,10 @@ export function VideoDropzone({
             <HugeiconsIcon icon={CloudUploadIcon} size={32} />
           </div>
           <div>
-            <p className="font-medium">Drop your MP4 video and image thumbnail here</p>
-            <p className="text-sm text-muted-foreground">or click to browse for a video</p>
+            <p className="font-medium">{t('upload.dropzone.dropPrompt')}</p>
+            <p className="text-sm text-muted-foreground">{t('upload.dropzone.browsePrompt')}</p>
           </div>
-          <p className="text-xs text-muted-foreground">MP4 video · Any image format for the thumbnail</p>
+          <p className="text-xs text-muted-foreground">{t('upload.dropzone.acceptedFormats')}</p>
         </button>
       )}
 
@@ -158,7 +161,8 @@ export function VideoDropzone({
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{thumbnailFile.name}</p>
             <p className="text-sm text-muted-foreground">
-              {formatBytes(thumbnailFile.size)} · {thumbnailUploading ? 'Uploading' : 'Selected'}
+              {formatBytes(thumbnailFile.size)} ·{' '}
+              {thumbnailUploading ? t('upload.dropzone.uploadingStatus') : t('upload.dropzone.selectedStatus')}
             </p>
           </div>
         </div>
@@ -170,8 +174,11 @@ export function VideoDropzone({
             className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
             aria-hidden="true"
           />
-          Uploading
-          {videoUploading && thumbnailUploading ? ' video and thumbnail' : videoUploading ? ' video' : ' thumbnail'}…
+          {videoUploading && thumbnailUploading
+            ? t('upload.dropzone.uploadingBoth')
+            : videoUploading
+              ? t('upload.dropzone.uploadingVideo')
+              : t('upload.dropzone.uploadingThumbnail')}
         </div>
       )}
     </div>

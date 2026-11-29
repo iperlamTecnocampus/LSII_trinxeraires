@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
@@ -45,19 +46,22 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { $api } from '@/lib/api';
 import { getImageUrl } from '@/lib/fileApi';
+import i18n from '@/i18n';
 
 type VideoInfoDTO = components['schemas']['VideoInfoDTO'];
 type ApiComment = NonNullable<VideoInfoDTO['comments']>[number] & {
   replies?: ApiComment[];
 };
 
-const compactNumber = new Intl.NumberFormat('en', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-});
+function getLocale() {
+  return i18n.resolvedLanguage ?? i18n.language ?? 'en';
+}
 
 function formatNumber(value: number) {
-  return compactNumber.format(value);
+  return new Intl.NumberFormat(getLocale(), {
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(value);
 }
 
 function formatDate(date?: string) {
@@ -65,7 +69,7 @@ function formatDate(date?: string) {
     return '';
   }
 
-  return new Date(date).toLocaleDateString('en', {
+  return new Date(date).toLocaleDateString(getLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -81,6 +85,7 @@ function countComments(comments?: ApiComment[]): number {
 }
 
 export function VideoStudioPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -122,22 +127,26 @@ export function VideoStudioPage() {
 
   const stats = [
     {
-      label: 'Videos',
+      id: 'videos',
+      label: t('studio.stats.videos'),
       value: formatNumber(studioData?.totalVideos ?? 0),
       icon: Video01Icon,
     },
     {
-      label: 'Views',
+      id: 'views',
+      label: t('studio.stats.views'),
       value: formatNumber(studioData?.totalViews ?? 0),
       icon: ViewIcon,
     },
     {
-      label: 'Likes',
+      id: 'likes',
+      label: t('studio.stats.likes'),
       value: formatNumber(studioData?.totalLikes ?? 0),
       icon: ThumbsUpIcon,
     },
     {
-      label: 'Comments',
+      id: 'comments',
+      label: t('studio.stats.comments'),
       value: formatNumber(studioData?.totalComments ?? 0),
       icon: Comment01Icon,
     },
@@ -167,15 +176,13 @@ export function VideoStudioPage() {
         queryClient.invalidateQueries({ queryKey: ['get', '/api/users/{username}'] }),
       ]);
     } catch (mutationError) {
-      setDeleteError(
-        mutationError instanceof Error ? mutationError.message : 'Could not delete this video. Please try again.'
-      );
+      setDeleteError(mutationError instanceof Error ? mutationError.message : t('studio.deleteDialog.deleteError'));
     }
   }
 
   function renderActions(video: VideoInfoDTO) {
     const videoId = video.videoId ?? '';
-    const videoTitle = video.title ?? 'Untitled video';
+    const videoTitle = video.title ?? t('studio.untitledVideo');
 
     return (
       <DropdownMenu>
@@ -184,7 +191,7 @@ export function VideoStudioPage() {
             <Button
               variant="ghost"
               size="icon"
-              aria-label={`Actions for ${videoTitle}`}
+              aria-label={t('studio.actionsAriaLabel', { title: videoTitle })}
               onClick={(event) => event.stopPropagation()}
             />
           }
@@ -195,17 +202,17 @@ export function VideoStudioPage() {
         <DropdownMenuContent align="end" onClick={(event) => event.stopPropagation()}>
           <DropdownMenuItem onClick={() => navigate(`/studio/videos/${videoId}/stats`)}>
             <HugeiconsIcon icon={Analytics01Icon} size={16} />
-            View statistics
+            {t('studio.viewStatistics')}
           </DropdownMenuItem>
 
           <DropdownMenuItem onClick={() => navigate(`/studio/videos/${videoId}/edit`)}>
             <HugeiconsIcon icon={PencilEdit01Icon} size={16} />
-            Edit details
+            {t('studio.editDetails')}
           </DropdownMenuItem>
 
           <DropdownMenuItem onClick={() => navigate(`/watch/${videoId}`)}>
             <HugeiconsIcon icon={PlayIcon} size={16} />
-            Watch video
+            {t('studio.watchVideo')}
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />
@@ -218,7 +225,7 @@ export function VideoStudioPage() {
             }}
           >
             <HugeiconsIcon icon={Delete02Icon} size={16} />
-            Delete video
+            {t('studio.deleteVideo')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -229,27 +236,27 @@ export function VideoStudioPage() {
     <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 sm:px-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Video Studio</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t('studio.title')}</h1>
 
-          <p className="text-sm text-muted-foreground">Manage your videos and track their performance</p>
+          <p className="text-sm text-muted-foreground">{t('studio.subtitle')}</p>
         </div>
 
         <Button onClick={() => navigate('/upload')}>
           <HugeiconsIcon icon={Upload04Icon} size={18} />
-          Upload video
+          {t('studio.uploadVideo')}
         </Button>
       </div>
 
       {error && (
         <Alert variant="destructive">
-          <AlertTitle>Could not load studio</AlertTitle>
-          <AlertDescription>Please refresh the page or try again later.</AlertDescription>
+          <AlertTitle>{t('studio.loadErrorTitle')}</AlertTitle>
+          <AlertDescription>{t('studio.loadErrorDescription')}</AlertDescription>
         </Alert>
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.label} size="sm">
+          <Card key={stat.id} size="sm">
             <CardContent className="flex items-center gap-3">
               <div className="rounded-md bg-muted p-2 text-muted-foreground">
                 <HugeiconsIcon icon={stat.icon} size={20} />
@@ -270,7 +277,7 @@ export function VideoStudioPage() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Your videos</h2>
+        <h2 className="text-lg font-semibold">{t('studio.yourVideos')}</h2>
 
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
@@ -282,7 +289,7 @@ export function VideoStudioPage() {
 
             <Input
               value={query}
-              placeholder="Search your videos"
+              placeholder={t('studio.searchPlaceholder')}
               className="pl-9"
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -297,11 +304,17 @@ export function VideoStudioPage() {
             }}
           >
             <SelectTrigger className="sm:w-48">
-              <SelectValue placeholder="All categories" />
+              <SelectValue placeholder={t('studio.allCategories')}>
+                {(value: string | null) =>
+                  !value || value === 'all'
+                    ? t('studio.allCategories')
+                    : (categories.find((category) => category.id === value)?.name ?? t('studio.allCategories'))
+                }
+              </SelectValue>
             </SelectTrigger>
 
             <SelectContent>
-              <SelectItem value="all">All categories</SelectItem>
+              <SelectItem value="all">{t('studio.allCategories')}</SelectItem>
               {categories.map((category) => (
                 <SelectItem key={category.id} value={category.id}>
                   {category.name}
@@ -324,12 +337,12 @@ export function VideoStudioPage() {
             <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
               <HugeiconsIcon icon={VideoOffIcon} size={32} className="text-muted-foreground" />
 
-              <p className="font-medium">No videos uploaded yet</p>
+              <p className="font-medium">{t('studio.emptyTitle')}</p>
 
-              <p className="text-sm text-muted-foreground">Upload your first video to see statistics here.</p>
+              <p className="text-sm text-muted-foreground">{t('studio.emptyDescription')}</p>
 
               <Button variant="outline" onClick={() => navigate('/upload')}>
-                Upload video
+                {t('studio.uploadVideo')}
               </Button>
             </CardContent>
           </Card>
@@ -338,9 +351,9 @@ export function VideoStudioPage() {
             <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
               <HugeiconsIcon icon={VideoOffIcon} size={32} className="text-muted-foreground" />
 
-              <p className="font-medium">No videos found</p>
+              <p className="font-medium">{t('studio.noMatchTitle')}</p>
 
-              <p className="text-sm text-muted-foreground">Try changing your search or filters.</p>
+              <p className="text-sm text-muted-foreground">{t('studio.noMatchDescription')}</p>
             </CardContent>
           </Card>
         ) : (
@@ -348,11 +361,11 @@ export function VideoStudioPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Video</TableHead>
-                  <TableHead>Categories</TableHead>
-                  <TableHead className="text-right">Views</TableHead>
-                  <TableHead className="text-right">Likes</TableHead>
-                  <TableHead className="text-right">Comments</TableHead>
+                  <TableHead>{t('studio.table.video')}</TableHead>
+                  <TableHead>{t('studio.table.categories')}</TableHead>
+                  <TableHead className="text-right">{t('studio.table.views')}</TableHead>
+                  <TableHead className="text-right">{t('studio.table.likes')}</TableHead>
+                  <TableHead className="text-right">{t('studio.table.comments')}</TableHead>
                   <TableHead className="w-12" />
                 </TableRow>
               </TableHeader>
@@ -360,7 +373,7 @@ export function VideoStudioPage() {
               <TableBody>
                 {filteredVideos.map((video) => {
                   const videoId = video.videoId ?? '';
-                  const title = video.title ?? 'Untitled video';
+                  const title = video.title ?? t('studio.untitledVideo');
                   const thumbnailUrl = getImageUrl(video.thumbnailFid) || 'https://picsum.photos/320/180';
                   const commentCount = countComments((video.comments ?? []) as ApiComment[]);
 
@@ -390,7 +403,7 @@ export function VideoStudioPage() {
                             <p className="truncate font-medium hover:underline">{title}</p>
 
                             <p className="truncate text-xs text-muted-foreground">
-                              {video.description || 'No description'}
+                              {video.description || t('studio.noDescription')}
                             </p>
 
                             <p className="text-xs text-muted-foreground">{formatDate(video.uploadedAt)}</p>
@@ -439,12 +452,14 @@ export function VideoStudioPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete video</DialogTitle>
+            <DialogTitle>{t('studio.deleteDialog.title')}</DialogTitle>
 
             <DialogDescription>
-              Are you sure you want to permanently delete{' '}
-              <span className="font-medium text-foreground">{videoToDelete?.title ?? 'this video'}</span>? This action
-              cannot be undone.
+              {t('studio.deleteDialog.confirmPrefix')}{' '}
+              <span className="font-medium text-foreground">
+                {videoToDelete?.title ?? t('studio.deleteDialog.thisVideo')}
+              </span>
+              ? {t('studio.deleteDialog.confirmSuffix')}
             </DialogDescription>
           </DialogHeader>
 
@@ -463,7 +478,7 @@ export function VideoStudioPage() {
                 setDeleteError(null);
               }}
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
 
             <Button
@@ -471,7 +486,7 @@ export function VideoStudioPage() {
               disabled={deleteVideoMutation.isPending}
               onClick={() => void handleConfirmDelete()}
             >
-              {deleteVideoMutation.isPending ? 'Deleting...' : 'Delete'}
+              {deleteVideoMutation.isPending ? t('common.deleting') : t('common.delete')}
             </Button>
           </DialogFooter>
         </DialogContent>

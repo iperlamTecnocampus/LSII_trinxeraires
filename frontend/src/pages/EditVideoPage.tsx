@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import type { components } from '@/api-schema';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -24,6 +25,7 @@ interface EditVideoFormProps {
 }
 
 function EditVideoForm({ video, videoId }: EditVideoFormProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const editVideoMutation = $api.useMutation('put', '/api/videos/{id}');
@@ -37,7 +39,7 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
   async function handleSave() {
     const trimmedTitle = title.trim();
     if (!trimmedTitle) {
-      setError('Title is required.');
+      setError(t('editVideo.titleRequired'));
       return;
     }
 
@@ -69,7 +71,7 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
 
       navigate('/studio');
     } catch (mutationError) {
-      setError(mutationError instanceof Error ? mutationError.message : 'Could not update this video.');
+      setError(mutationError instanceof Error ? mutationError.message : t('editVideo.updateError'));
     }
   }
 
@@ -77,15 +79,15 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
     <div className="flex flex-col gap-6">
       <Card>
         <CardHeader>
-          <CardTitle>Video details</CardTitle>
-          <CardDescription>Update the title and description of your video.</CardDescription>
+          <CardTitle>{t('editVideo.detailsTitle')}</CardTitle>
+          <CardDescription>{t('editVideo.detailsDescription')}</CardDescription>
         </CardHeader>
 
         <CardContent>
           <FieldGroup>
             <Field>
               <div className="flex items-center justify-between gap-4">
-                <FieldLabel htmlFor="video-title">Title</FieldLabel>
+                <FieldLabel htmlFor="video-title">{t('editVideo.titleLabel')}</FieldLabel>
                 <span className="text-xs text-muted-foreground">{title.length}/100</span>
               </div>
 
@@ -93,7 +95,7 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
                 id="video-title"
                 value={title}
                 maxLength={100}
-                placeholder="My video title"
+                placeholder={t('editVideo.titlePlaceholder')}
                 disabled={editVideoMutation.isPending}
                 onChange={(event) => {
                   setTitle(event.target.value);
@@ -103,18 +105,18 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
             </Field>
 
             <Field>
-              <FieldLabel htmlFor="video-description">Description</FieldLabel>
+              <FieldLabel htmlFor="video-description">{t('editVideo.descriptionLabel')}</FieldLabel>
 
               <Textarea
                 id="video-description"
                 value={description}
-                placeholder="Tell viewers about your video..."
+                placeholder={t('editVideo.descriptionPlaceholder')}
                 className="min-h-36 resize-y"
                 disabled={editVideoMutation.isPending}
                 onChange={(event) => setDescription(event.target.value)}
               />
 
-              <FieldDescription>Describe the contents of your video for viewers.</FieldDescription>
+              <FieldDescription>{t('editVideo.descriptionHint')}</FieldDescription>
             </Field>
           </FieldGroup>
         </CardContent>
@@ -122,8 +124,8 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Current thumbnail & categories</CardTitle>
-          <CardDescription>Preview of the video metadata currently stored.</CardDescription>
+          <CardTitle>{t('editVideo.previewTitle')}</CardTitle>
+          <CardDescription>{t('editVideo.previewDescription')}</CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-4">
@@ -131,7 +133,7 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
             <AspectRatio ratio={16 / 9}>
               <img
                 src={thumbnailUrl}
-                alt={video.title ?? 'Video thumbnail'}
+                alt={video.title ?? t('editVideo.thumbnailAlt')}
                 className="h-full w-full rounded-lg bg-muted object-cover"
               />
             </AspectRatio>
@@ -160,11 +162,11 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
           disabled={editVideoMutation.isPending}
           onClick={() => navigate('/studio')}
         >
-          Cancel
+          {t('common.cancel')}
         </Button>
 
         <Button type="button" disabled={editVideoMutation.isPending} onClick={() => void handleSave()}>
-          {editVideoMutation.isPending ? 'Saving...' : 'Save changes'}
+          {editVideoMutation.isPending ? t('common.saving') : t('common.saveChanges')}
         </Button>
       </div>
     </div>
@@ -172,6 +174,7 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
 }
 
 export function EditVideoPage() {
+  const { t } = useTranslation();
   const { videoId } = useParams<{ videoId: string }>();
 
   const {
@@ -195,7 +198,11 @@ export function EditVideoPage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8" role="status" aria-label="Loading video details">
+      <div
+        className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8"
+        role="status"
+        aria-label={t('editVideo.loadingAriaLabel')}
+      >
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-72 w-full rounded-2xl" />
         <Skeleton className="h-52 w-full rounded-2xl" />
@@ -207,12 +214,12 @@ export function EditVideoPage() {
     return (
       <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-8">
         <Alert variant="destructive">
-          <AlertTitle>Video not found</AlertTitle>
-          <AlertDescription>We could not load this video for editing.</AlertDescription>
+          <AlertTitle>{t('editVideo.notFoundTitle')}</AlertTitle>
+          <AlertDescription>{t('editVideo.notFoundDescription')}</AlertDescription>
         </Alert>
 
         <Link to="/studio" className={buttonVariants({ variant: 'outline' })}>
-          Back to Studio
+          {t('editVideo.backToStudio')}
         </Link>
       </div>
     );
@@ -221,9 +228,9 @@ export function EditVideoPage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8">
       <header className="mb-8">
-        <h1 className="text-2xl font-semibold">Edit video</h1>
+        <h1 className="text-2xl font-semibold">{t('editVideo.title')}</h1>
 
-        <p className="mt-1 text-sm text-muted-foreground">Update your video information</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t('editVideo.subtitle')}</p>
       </header>
 
       <EditVideoForm key={video.videoId ?? videoId} video={video} videoId={videoId} />

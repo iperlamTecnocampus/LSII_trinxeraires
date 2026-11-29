@@ -11,6 +11,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { Link, useLocation } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ChevronRightIcon, HomeIcon, ThumbsUpIcon, VideoReplayIcon } from '@hugeicons/core-free-icons';
@@ -68,6 +69,7 @@ function Subscription({ pictureFid, name, username }: { pictureFid?: string; use
 
 export function AppSidebar() {
   const { user, isAuthenticated } = useAuth();
+  const { t } = useTranslation();
 
   const { data: profile, isLoading: subscriptionsLoading } = $api.useQuery(
     'get',
@@ -93,13 +95,13 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
-            <MenuItem key="home" path="/" icon={HomeIcon} title="Home" />
+            <MenuItem key="home" path="/" icon={HomeIcon} title={t('sidebar.home')} />
 
             {isAuthenticated && (
               <>
-                <MenuItem key="liked_videos" path="/liked" icon={ThumbsUpIcon} title="Liked videos" />
+                <MenuItem key="liked_videos" path="/liked" icon={ThumbsUpIcon} title={t('sidebar.likedVideos')} />
 
-                <MenuItem key="your_videos" path="/studio" icon={VideoReplayIcon} title="Your videos" />
+                <MenuItem key="your_videos" path="/studio" icon={VideoReplayIcon} title={t('sidebar.yourVideos')} />
               </>
             )}
           </SidebarMenu>
@@ -115,20 +117,20 @@ export function AppSidebar() {
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    Subscriptions
+                    {t('sidebar.subscriptions')}
                     <HugeiconsIcon icon={ChevronRightIcon} strokeWidth={2} />
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
                 {subscriptionsLoading && (
                   <SidebarMenuItem>
-                    <span className="px-2 text-sm text-muted-foreground">Loading subscriptions...</span>
+                    <span className="px-2 text-sm text-muted-foreground">{t('sidebar.loadingSubscriptions')}</span>
                   </SidebarMenuItem>
                 )}
 
                 {!subscriptionsLoading && subscriptions.length === 0 && (
                   <SidebarMenuItem>
-                    <span className="px-2 text-sm text-muted-foreground">No subscriptions yet</span>
+                    <span className="px-2 text-sm text-muted-foreground">{t('sidebar.noSubscriptions')}</span>
                   </SidebarMenuItem>
                 )}
 

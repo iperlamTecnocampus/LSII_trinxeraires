@@ -1,7 +1,9 @@
 import { Navigate, useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { GoogleIcon, PlayCircle02Icon } from '@hugeicons/core-free-icons';
 
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -10,6 +12,7 @@ import { useAuth } from '@/auth/useAuth';
 export function LoginPage() {
   const navigate = useNavigate();
   const { isAuthenticated, isLoading } = useAuth();
+  const { t } = useTranslation();
 
   function handleGuestAccess() {
     navigate('/');
@@ -18,7 +21,7 @@ export function LoginPage() {
   if (isLoading) {
     return (
       <div className="p-6" role="status">
-        Checking your session…
+        {t('common.checkingSession')}
       </div>
     );
   }
@@ -28,17 +31,21 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+    <div className="relative flex min-h-screen items-center justify-center bg-background px-4 py-10">
+      <div className="absolute right-4 top-4">
+        <LanguageSwitcher />
+      </div>
+
       <Card className="w-full max-w-md">
         <CardHeader className="items-center text-center">
           <div className="mb-2 flex items-center gap-2">
             <HugeiconsIcon icon={PlayCircle02Icon} size={32} />
-            <span className="text-xl font-semibold">ProTube</span>
+            <span className="text-xl font-semibold">{t('common.appName')}</span>
           </div>
 
-          <CardTitle className="text-2xl">Log in to ProTube</CardTitle>
+          <CardTitle className="text-2xl">{t('login.title')}</CardTitle>
 
-          <CardDescription>Continue with one of your existing accounts</CardDescription>
+          <CardDescription>{t('login.description')}</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -51,7 +58,7 @@ export function LoginPage() {
               className="h-12 w-full justify-start gap-3 rounded-full px-5"
             >
               <HugeiconsIcon icon={GoogleIcon} size={20} />
-              Continue with Google
+              {t('login.continueWithGoogle')}
             </Button>
           </div>
 
@@ -60,12 +67,10 @@ export function LoginPage() {
           </div>
 
           <Button type="button" variant="ghost" className="w-full" onClick={handleGuestAccess}>
-            Continue without account
+            {t('login.continueWithoutAccount')}
           </Button>
 
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Authentication is handled securely by external providers.
-          </p>
+          <p className="mt-4 text-center text-xs text-muted-foreground">{t('login.footerNote')}</p>
         </CardContent>
       </Card>
     </div>

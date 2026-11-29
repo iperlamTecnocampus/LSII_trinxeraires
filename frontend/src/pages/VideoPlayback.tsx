@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { CommentsSection } from '@/components/watch/CommentsSection';
 import { RelatedVideos } from '@/components/watch/RelatedVideos';
 import { VideoDescription } from '@/components/watch/VideoDescription';
@@ -17,6 +18,7 @@ type ApiComment = NonNullable<components['schemas']['VideoInfoDTO']['comments']>
 type VideoInfoDTO = components['schemas']['VideoInfoDTO'];
 
 export function VideoPlayback() {
+  const { t } = useTranslation();
   const { videoId } = useParams<{ videoId: string }>();
   const queryClient = useQueryClient();
   const recordedVideoIdRef = useRef<string | null>(null);
@@ -82,7 +84,7 @@ export function VideoPlayback() {
   if (isLoading) {
     return (
       <div className="mx-auto w-full max-w-[1600px] px-4 py-6">
-        <div>Loading...</div>
+        <div>{t('common.loading')}</div>
       </div>
     );
   }
@@ -90,7 +92,7 @@ export function VideoPlayback() {
   if (error || !video) {
     return (
       <div className="mx-auto w-full max-w-[1600px] px-4 py-6">
-        <div>{error ? `An error occurred: ${error.message}` : 'Video not found'}</div>
+        <div>{error ? t('common.errorWithMessage', { message: error.message }) : t('watch.videoNotFound')}</div>
       </div>
     );
   }
@@ -100,7 +102,7 @@ export function VideoPlayback() {
 
   const mapComment: (comment: ApiComment) => Comment = (comment) => ({
     id: String(comment.id ?? ''),
-    username: comment.author?.displayName || comment.author?.userName || 'Anonymous',
+    username: comment.author?.displayName || comment.author?.userName || t('watch.anonymous'),
     avatar: comment.author?.pictureFid || 'https://picsum.photos/256',
     text: comment.comment ?? '',
     createdAt: '',

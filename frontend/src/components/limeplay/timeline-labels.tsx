@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 import { usePlayerStore } from '@/hooks/limeplay/use-player';
@@ -12,6 +13,7 @@ const HOURS_IN_SECONDS = 60 * 60;
  * @note formatted as HH:MM:SS where HH only shows if > 1 hour
  */
 export const Elapsed = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTimeElement>>((props, forwardedRef) => {
+  const { t } = useTranslation();
   const { className, ...etc } = props;
   const currentTime = useTimelineStore((state) => state.currentTime);
   const duration = useTimelineStore((state) => state.duration);
@@ -25,7 +27,7 @@ export const Elapsed = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTim
       className={cn('tabular-nums', className)}
       ref={forwardedRef}
     >
-      <span className="sr-only">Elapsed</span>
+      <span className="sr-only">{t('player.elapsed')}</span>
       {formatTimestamp(currentTime, duration > HOURS_IN_SECONDS)}
     </time>
   );
@@ -38,6 +40,7 @@ Elapsed.displayName = 'Elapsed';
  * @note formatted as HH:MM:SS where HH only shows if > 1 hour
  */
 export const Remaining = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTimeElement>>((props, forwardedRef) => {
+  const { t } = useTranslation();
   const { className, ...etc } = props;
   const duration = useTimelineStore((state) => state.duration);
   const currentTime = useTimelineStore((state) => state.currentTime);
@@ -51,7 +54,7 @@ export const Remaining = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLT
       {...etc}
       ref={forwardedRef}
     >
-      <span className="sr-only">Remaining</span>
+      <span className="sr-only">{t('player.remaining')}</span>
       <span aria-hidden>&minus;&nbsp;</span>
       {formatTimestamp(duration - currentTime, duration > HOURS_IN_SECONDS)}
     </time>
@@ -66,6 +69,7 @@ Remaining.displayName = 'Remaining';
  * @description Time is formatted as HH:MM:SS where HH will only be shown if time has hour
  */
 export const Duration = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTimeElement>>((props, forwardedRef) => {
+  const { t } = useTranslation();
   const { className, ...etc } = props;
   const duration = useTimelineStore((state) => state.duration);
   const player = usePlayerStore((state) => state.instance);
@@ -77,7 +81,7 @@ export const Duration = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTi
       ref={forwardedRef}
       {...etc}
     >
-      <span className="sr-only">Duration</span>
+      <span className="sr-only">{t('player.duration')}</span>
       {formatTimestamp(duration, duration > HOURS_IN_SECONDS)}
     </time>
   );
@@ -86,6 +90,7 @@ export const Duration = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTi
 Duration.displayName = 'Duration';
 
 export const HoverTime = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTimeElement>>((props, forwardedRef) => {
+  const { t } = useTranslation();
   const { className, ...etc } = props;
   const hoveringTime = useTimelineStore((state) => state.hoveringTime);
   const player = usePlayerStore((state) => state.instance);
@@ -101,7 +106,7 @@ export const HoverTime = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLT
       ref={forwardedRef}
       {...etc}
     >
-      <span className="sr-only">Seek To:</span>
+      <span className="sr-only">{t('player.seekTo')}</span>
       {formatTimestamp(hoverTime, duration > HOURS_IN_SECONDS)}
     </time>
   );
@@ -111,6 +116,7 @@ HoverTime.displayName = 'HoverTime';
 
 export const LiveLatency = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTMLTimeElement>>(
   (props, forwardedRef) => {
+    const { t } = useTranslation();
     const { className, ...etc } = props;
     const liveLatency = useTimelineStore((state) => state.liveLatency);
 
@@ -118,7 +124,7 @@ export const LiveLatency = React.forwardRef<HTMLTimeElement, React.HTMLProps<HTM
 
     return (
       <time ref={forwardedRef} {...etc} className={cn('tabular-nums', className)}>
-        <span className="sr-only">Live Latency:</span>
+        <span className="sr-only">{t('player.liveLatency')}</span>
         <span aria-hidden>&minus;</span>
         {formatTimestamp(liveLatency, liveLatency > HOURS_IN_SECONDS)}
       </time>

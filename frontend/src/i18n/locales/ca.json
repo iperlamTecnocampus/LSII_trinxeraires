@@ -1,0 +1,433 @@
+{
+  "common": {
+    "appName": "ProTube",
+    "loading": "S'està carregant...",
+    "errorOccurred": "S'ha produït un error.",
+    "errorWithMessage": "S'ha produït un error: {{message}}",
+    "cancel": "Cancel·la",
+    "delete": "Suprimeix",
+    "deleting": "S'està suprimint...",
+    "saveChanges": "Desa els canvis",
+    "saving": "S'està desant...",
+    "uploading": "S'està pujant…",
+    "checkingSession": "S'està comprovant la sessió…",
+    "checkingSessionShort": "Comprovant sessió…",
+    "tryAgain": "Torna-ho a provar.",
+    "language": "Idioma",
+    "languages": {
+      "ca": "Català",
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "header": {
+    "logoAlt": "ProTube",
+    "yourProfile": "El teu perfil",
+    "you": "Tu",
+    "yourChannel": "El teu canal",
+    "settings": "Configuració",
+    "logOut": "Tanca la sessió",
+    "signIn": "Inicia la sessió"
+  },
+  "sidebar": {
+    "home": "Inici",
+    "likedVideos": "Vídeos que t'agraden",
+    "yourVideos": "Els teus vídeos",
+    "subscriptions": "Subscripcions",
+    "loadingSubscriptions": "S'estan carregant les subscripcions...",
+    "noSubscriptions": "Encara no tens subscripcions"
+  },
+  "search": {
+    "placeholder": "Cerca vídeos",
+    "ariaLabel": "Cerca vídeos",
+    "submitAriaLabel": "Cerca",
+    "heading": "Cerca vídeos",
+    "resultsHeading": "Resultats de la cerca per a «{{query}}»",
+    "enterTerm": "Introdueix un terme de cerca per trobar vídeos.",
+    "error": "No s'han pogut cercar vídeos: {{message}}",
+    "loading": "S'estan cercant vídeos…",
+    "noResults": "No s'han trobat vídeos per a «{{query}}»."
+  },
+  "home": {
+    "error": "S'ha produït un error: {{message}}"
+  },
+  "login": {
+    "title": "Inicia la sessió a ProTube",
+    "description": "Continua amb un dels teus comptes existents",
+    "continueWithGoogle": "Continua amb Google",
+    "continueWithoutAccount": "Continua sense compte",
+    "footerNote": "L'autenticació es gestiona de manera segura mitjançant proveïdors externs."
+  },
+  "likedVideos": {
+    "title": "Vídeos que t'agraden",
+    "empty": "Encara no hi ha vídeos que t'agradin"
+  },
+  "videoCard": {
+    "defaultTitle": "Un bon títol de vídeo sense esquer",
+    "defaultChannel": "Nom d'usuari",
+    "viewsCount_one": "{{formattedCount}} visualització",
+    "viewsCount_other": "{{formattedCount}} visualitzacions",
+    "defaultViews": "5k",
+    "defaultUploadedAt": "fa 12 h"
+  },
+  "subscription": {
+    "subscribe": "Subscriu-me",
+    "unsubscribe": "Cancel·la la subscripció",
+    "subscribeError": "No s'ha pogut fer la subscripció a aquest canal.",
+    "updateError": "No s'ha pogut actualitzar aquesta subscripció."
+  },
+  "watch": {
+    "videoNotFound": "No s'ha trobat el vídeo",
+    "anonymous": "Anònim",
+    "unknownChannel": "Canal desconegut",
+    "subscribersCount_one": "{{formattedCount}} subscriptor",
+    "subscribersCount_other": "{{formattedCount}} subscriptors",
+    "relatedVideos": "Vídeos relacionats",
+    "viewsCount_one": "{{formattedCount}} visualització",
+    "viewsCount_other": "{{formattedCount}} visualitzacions",
+    "showLess": "Mostra menys",
+    "showMore": "Mostra més",
+    "likeButton": "M'agrada · {{formattedCount}}",
+    "signInToLikeVideo": "Inicia la sessió per fer m'agrada als vídeos",
+    "signInToLikeComment": "Inicia la sessió per fer m'agrada als comentaris",
+    "likeVideoError": "No s'ha pogut marcar aquest vídeo amb m'agrada. Torna-ho a provar.",
+    "unlikeVideoError": "No s'ha pogut treure el m'agrada d'aquest vídeo. Torna-ho a provar.",
+    "likeCommentError": "No s'ha pogut marcar aquest comentari amb m'agrada. Torna-ho a provar.",
+    "unlikeCommentError": "No s'ha pogut treure el m'agrada d'aquest comentari. Torna-ho a provar.",
+    "share": "Comparteix",
+    "shareTitle": "Comparteix el vídeo",
+    "shareDescription": "Copia aquest enllaç per compartir el vídeo.",
+    "videoLinkAriaLabel": "Enllaç del vídeo",
+    "copied": "Copiat!",
+    "copyLink": "Copia l'enllaç",
+    "linkCopied": "Enllaç copiat al porta-retalls.",
+    "copyLinkError": "No s'ha pogut copiar l'enllaç. Torna-ho a provar.",
+    "commentsCount_one": "{{formattedCount}} comentari",
+    "commentsCount_other": "{{formattedCount}} comentaris",
+    "currentUser": "Usuari actual",
+    "addCommentPlaceholder": "Afegeix un comentari...",
+    "posting": "S'està publicant…",
+    "commentButton": "Comenta",
+    "signInToCommentLink": "Inicia la sessió",
+    "signInToCommentText": "per deixar un comentari.",
+    "reply": "Respon",
+    "cancelReply": "Cancel·la la resposta",
+    "hideReplies": "Amaga les respostes",
+    "viewReplies_one": "Mostra {{count}} resposta",
+    "viewReplies_other": "Mostra {{count}} respostes",
+    "addReplyPlaceholder": "Afegeix una resposta...",
+    "replying": "S'està responent…",
+    "postReply": "Publica la resposta",
+    "commentFailed": "Ha fallat el comentari ({{status}}).",
+    "postCommentError": "No s'ha pogut publicar el comentari.",
+    "replyFailed": "Ha fallat la resposta ({{status}}).",
+    "postReplyError": "No s'ha pogut publicar la resposta."
+  },
+  "profile": {
+    "loading": "S'està carregant el perfil...",
+    "error": "S'ha produït un error: {{message}}",
+    "notFound": "No s'ha trobat l'usuari",
+    "saveError": "No s'ha pogut desar el teu perfil. Torna-ho a provar.",
+    "userBannerAlt": "Bàner de {{name}}",
+    "defaultUserName": "Usuari",
+    "joined": "S'hi va unir el {{date}}",
+    "uploadVideo": "Puja un vídeo",
+    "editProfile": "Edita el perfil",
+    "stats": {
+      "subscribers": "subscriptors",
+      "videos": "vídeos",
+      "views": "visualitzacions"
+    },
+    "tabs": {
+      "videos": "Vídeos",
+      "about": "Informació",
+      "activity": "Activitat"
+    },
+    "about": {
+      "descriptionTitle": "Descripció",
+      "noDescription": "Aquest usuari encara no ha escrit cap descripció.",
+      "detailsTitle": "Detalls",
+      "statsTitle": "Estadístiques",
+      "subscribers": "Subscriptors",
+      "totalViews": "Visualitzacions totals",
+      "videos": "Vídeos",
+      "likesReceived": "M'agrades rebuts"
+    },
+    "activity": {
+      "empty": "Sense activitat recent."
+    },
+    "editDialog": {
+      "title": "Edita el perfil",
+      "description": "Actualitza com apareix el teu canal als espectadors.",
+      "bannerLabel": "Imatge de bàner",
+      "bannerAlt": "Bàner",
+      "changeBanner": "Canvia el bàner",
+      "uploadingBanner": "S'està pujant el bàner…",
+      "pictureLabel": "Foto de perfil",
+      "uploadingPicture": "S'està pujant la foto de perfil…",
+      "pictureHint": "Fes clic a la imatge per pujar-ne una de nova.",
+      "displayNameLabel": "Nom visible",
+      "descriptionLabel": "Descripció",
+      "uploadFailed": "Error en pujar {{field}}: {{message}}"
+    }
+  },
+  "upload": {
+    "title": "Puja un vídeo",
+    "subtitle": "Afegeix un vídeo nou al teu canal",
+    "videoFileTitle": "Fitxer de vídeo",
+    "videoUploadFailed": "Error en pujar el vídeo: {{message}}",
+    "thumbnailUploadFailed": "Error en pujar la miniatura: {{message}}",
+    "submissionFailed": "No s'ha pogut enviar el vídeo. Torna-ho a provar.",
+    "summaryTitle": "Resum de la pujada",
+    "summaryVideo": "Vídeo",
+    "noVideoSelected": "Cap vídeo seleccionat",
+    "summaryThumbnail": "Miniatura",
+    "noThumbnailSelected": "Cap miniatura seleccionada",
+    "summaryTitleLabel": "Títol",
+    "noTitle": "Sense títol",
+    "summaryVisibility": "Visibilitat",
+    "uploadFailedTitle": "Error en la pujada",
+    "submittedTitle": "Vídeo enviat",
+    "submittedDescription": "El vídeo i la miniatura s'han pujat correctament.",
+    "submitting": "S'està enviant…",
+    "submitVideo": "Envia el vídeo",
+    "dropzone": {
+      "unsupportedFile": "{{fileName}} no és compatible. Deixa anar un vídeo MP4 o una imatge de miniatura.",
+      "uploadingStatus": "S'està pujant",
+      "selectedStatus": "Seleccionat",
+      "change": "Canvia",
+      "remove": "Elimina",
+      "removeVideoAriaLabel": "Elimina el vídeo seleccionat",
+      "dropPrompt": "Arrossega aquí el vídeo MP4 i la imatge de miniatura",
+      "browsePrompt": "o fes clic per cercar un vídeo",
+      "acceptedFormats": "Vídeo MP4 · Qualsevol format d'imatge per a la miniatura",
+      "uploadingBoth": "S'estan pujant el vídeo i la miniatura…",
+      "uploadingVideo": "S'està pujant el vídeo…",
+      "uploadingThumbnail": "S'està pujant la miniatura…"
+    },
+    "details": {
+      "heading": "Detalls del vídeo",
+      "subheading": "Afegeix informació per ajudar els espectadors a entendre el vídeo.",
+      "titleLabel": "Títol",
+      "titlePlaceholder": "El meu nou vídeo",
+      "descriptionLabel": "Descripció",
+      "descriptionPlaceholder": "Explica als espectadors de què tracta el vídeo...",
+      "categoryLabel": "Categoria",
+      "none": "Cap",
+      "categoriesError": "No s'han pogut carregar les categories.",
+      "languageLabel": "Idioma",
+      "selectLanguage": "Selecciona un idioma",
+      "languages": {
+        "English": "Anglès",
+        "Spanish": "Espanyol",
+        "Catalan": "Català",
+        "French": "Francès"
+      }
+    },
+    "thumbnail": {
+      "invalidFile": "La miniatura ha de ser una imatge.",
+      "heading": "Miniatura",
+      "subheading": "Puja una imatge en qualsevol format o deixa-la anar a la zona del vídeo.",
+      "previewAlt": "Miniatura de vídeo seleccionada",
+      "uploaded": "Pujada",
+      "selected": "Seleccionada",
+      "change": "Canvia",
+      "remove": "Elimina",
+      "removeAriaLabel": "Elimina la miniatura seleccionada",
+      "uploadButton": "Puja una miniatura"
+    },
+    "visibility": {
+      "heading": "Visibilitat",
+      "subheading": "Tria qui pot veure el vídeo",
+      "public": {
+        "title": "Públic",
+        "description": "Tothom pot veure el teu vídeo."
+      },
+      "unlisted": {
+        "title": "Ocult",
+        "description": "Qualsevol persona amb l'enllaç pot veure el teu vídeo."
+      },
+      "private": {
+        "title": "Privat",
+        "description": "Només tu pots veure el teu vídeo."
+      }
+    }
+  },
+  "studio": {
+    "title": "Estudi de vídeo",
+    "subtitle": "Gestiona els teus vídeos i fes-ne el seguiment del rendiment",
+    "uploadVideo": "Puja un vídeo",
+    "loadErrorTitle": "No s'ha pogut carregar l'estudi",
+    "loadErrorDescription": "Actualitza la pàgina o torna-ho a provar més tard.",
+    "stats": {
+      "videos": "Vídeos",
+      "views": "Visualitzacions",
+      "likes": "M'agrades",
+      "comments": "Comentaris"
+    },
+    "yourVideos": "Els teus vídeos",
+    "searchPlaceholder": "Cerca als teus vídeos",
+    "allCategories": "Totes les categories",
+    "emptyTitle": "Encara no has pujat cap vídeo",
+    "emptyDescription": "Puja el teu primer vídeo per veure'n les estadístiques aquí.",
+    "noMatchTitle": "No s'han trobat vídeos",
+    "noMatchDescription": "Prova de canviar la cerca o els filtres.",
+    "table": {
+      "video": "Vídeo",
+      "categories": "Categories",
+      "views": "Visualitzacions",
+      "likes": "M'agrades",
+      "comments": "Comentaris"
+    },
+    "untitledVideo": "Vídeo sense títol",
+    "noDescription": "Sense descripció",
+    "actionsAriaLabel": "Accions per a {{title}}",
+    "viewStatistics": "Mostra les estadístiques",
+    "editDetails": "Edita els detalls",
+    "watchVideo": "Mira el vídeo",
+    "deleteVideo": "Suprimeix el vídeo",
+    "deleteDialog": {
+      "title": "Suprimeix el vídeo",
+      "confirmPrefix": "Segur que vols suprimir permanentment",
+      "confirmSuffix": "Aquesta acció no es pot desfer.",
+      "thisVideo": "aquest vídeo",
+      "deleteError": "No s'ha pogut suprimir aquest vídeo. Torna-ho a provar."
+    }
+  },
+  "statistics": {
+    "loadingAriaLabel": "S'estan carregant les estadístiques",
+    "backToStudio": "Torna a l'Estudi",
+    "loadErrorTitle": "No s'han pogut carregar les estadístiques del vídeo",
+    "loadErrorDescription": "No s'ha trobat el vídeo o no tens permís per veure'n les estadístiques.",
+    "thumbnailAlt": "Miniatura del vídeo",
+    "uploadedDate": "Pujat el {{date}}",
+    "watchVideo": "Mira el vídeo",
+    "editVideo": "Edita el vídeo",
+    "deleteVideo": "Suprimeix el vídeo",
+    "cards": {
+      "totalViews": "Visualitzacions totals",
+      "allRecordedViews": "Totes les visualitzacions registrades",
+      "authenticatedViews": "Visualitzacions autenticades",
+      "anonymousViews": "Visualitzacions anònimes",
+      "percentOfTotal": "{{percent}} del total de visualitzacions",
+      "likes": "M'agrades",
+      "totalLikes": "M'agrades totals",
+      "comments": "Comentaris",
+      "totalComments": "Comentaris totals"
+    },
+    "audience": {
+      "title": "Desglossament de l'audiència",
+      "description": "Comparació entre comptes autenticats i visitants anònims.",
+      "barAriaLabel": "Barra de desglossament de l'audiència",
+      "authenticatedTooltip": "Autenticats: {{formattedCount}}",
+      "anonymousTooltip": "Anònims: {{formattedCount}}",
+      "authenticatedUsers": "Usuaris autenticats:",
+      "anonymousUsers": "Usuaris anònims:"
+    },
+    "viewsOverTime": {
+      "title": "Visualitzacions al llarg del temps",
+      "description": "Recompte diari de visualitzacions dividit entre espectadors autenticats i anònims.",
+      "tabs": {
+        "all": "Totes",
+        "authenticated": "Autenticades",
+        "anonymous": "Anònimes"
+      },
+      "empty": "Encara no s'han registrat visualitzacions.",
+      "tooltip": "{{date}}: {{total}} en total ({{auth}} aut., {{anon}} anòn.)",
+      "table": {
+        "date": "Data",
+        "totalViews": "Visualitzacions totals",
+        "authenticated": "Autenticades",
+        "anonymous": "Anònimes"
+      }
+    }
+  },
+  "editVideo": {
+    "title": "Edita el vídeo",
+    "subtitle": "Actualitza la informació del vídeo",
+    "loadingAriaLabel": "S'estan carregant els detalls del vídeo",
+    "notFoundTitle": "No s'ha trobat el vídeo",
+    "notFoundDescription": "No s'ha pogut carregar aquest vídeo per editar-lo.",
+    "backToStudio": "Torna a l'Estudi",
+    "detailsTitle": "Detalls del vídeo",
+    "detailsDescription": "Actualitza el títol i la descripció del vídeo.",
+    "titleLabel": "Títol",
+    "titlePlaceholder": "Títol del meu vídeo",
+    "titleRequired": "El títol és obligatori.",
+    "descriptionLabel": "Descripció",
+    "descriptionPlaceholder": "Explica als espectadors de què tracta el vídeo...",
+    "descriptionHint": "Descriu el contingut del vídeo per als espectadors.",
+    "previewTitle": "Miniatura i categories actuals",
+    "previewDescription": "Previsualització de les metadades desades actualment.",
+    "thumbnailAlt": "Miniatura del vídeo",
+    "updateError": "No s'ha pogut actualitzar aquest vídeo."
+  },
+  "player": {
+    "mediaPlayer": "Reproductor multimèdia",
+    "retry": "Torna-ho a provar",
+    "playbackRate": "Velocitat de reproducció",
+    "enterFullscreen": "Pantalla completa",
+    "exitFullscreen": "Surt de la pantalla completa",
+    "nextVideo": "Vídeo següent",
+    "openPlaylist": "Obre la llista de reproducció",
+    "playlist": "Llista de reproducció",
+    "playlistPosterAlt": "Pòster de l'element de la llista",
+    "captions": "Subtítols",
+    "mute": "Silencia",
+    "unmute": "Activa el so",
+    "enterPip": "Entra en imatge sobre imatge",
+    "exitPip": "Surt d'imatge sobre imatge",
+    "play": "Reprodueix",
+    "replay": "Torna a reproduir",
+    "pause": "Pausa",
+    "keyboardShortcut": " (drecera de teclat {{shortcut}})",
+    "timelineSlider": "Control lliscant de temps",
+    "elapsed": "Transcorregut",
+    "remaining": "Restant",
+    "duration": "Durada",
+    "seekTo": "Vés a:",
+    "liveLatency": "Latència en directe:",
+    "volume": "Volum",
+    "volumePercent": "{{value}}% de volum",
+    "errors": {
+      "codeLabel": "Codi d'error: {{code}}",
+      "unknownTitle": "Alguna cosa ha anat malament",
+      "unknownDescription": "Hi ha hagut un problema durant la reproducció. Torna-ho a provar o comprova la connexió.",
+      "abortedTitle": "Reproducció interrompuda",
+      "networkTitle": "No s'ha pogut connectar",
+      "decodeTitle": "Error de reproducció",
+      "formatTitle": "Format no compatible",
+      "networkDescription": "Hi ha hagut un problema en connectar amb el flux. Comprova la connexió a Internet i torna-ho a provar.",
+      "playbackDescription": "No s'ha pogut reproduir aquest contingut. Prova amb un altre flux o comprova la connexió.",
+      "shakaCategoryDescription": "S'ha produït un error ({{category}}) en carregar el contingut. Prova amb un altre flux o comprova la connexió.",
+      "shakaCategory": {
+        "1": "Error de xarxa",
+        "2": "Error de text",
+        "3": "Error multimèdia",
+        "4": "Error de manifest",
+        "5": "Error de transmissió",
+        "6": "Error de DRM",
+        "7": "Error del reproductor",
+        "8": "Error de transmissió externa",
+        "9": "Error d'emmagatzematge"
+      },
+      "categoryFallback": "Categoria {{category}}"
+    }
+  },
+  "time": {
+    "today": "avui",
+    "justNow": "ara mateix",
+    "minutesAgo_one": "fa {{count}} minut",
+    "minutesAgo_other": "fa {{count}} minuts",
+    "hoursAgo_one": "fa {{count}} hora",
+    "hoursAgo_other": "fa {{count}} hores",
+    "daysAgo_one": "fa {{count}} dia",
+    "daysAgo_other": "fa {{count}} dies",
+    "weeksAgo_one": "fa {{count}} setmana",
+    "weeksAgo_other": "fa {{count}} setmanes",
+    "monthsAgo_one": "fa {{count}} mes",
+    "monthsAgo_other": "fa {{count}} mesos",
+    "yearsAgo_one": "fa {{count}} any",
+    "yearsAgo_other": "fa {{count}} anys"
+  }
+}

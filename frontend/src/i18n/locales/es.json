@@ -1,0 +1,433 @@
+{
+  "common": {
+    "appName": "ProTube",
+    "loading": "Cargando...",
+    "errorOccurred": "Se ha producido un error.",
+    "errorWithMessage": "Se ha producido un error: {{message}}",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "deleting": "Eliminando...",
+    "saveChanges": "Guardar cambios",
+    "saving": "Guardando...",
+    "uploading": "Subiendo…",
+    "checkingSession": "Comprobando tu sesión…",
+    "checkingSessionShort": "Comprobando sesión…",
+    "tryAgain": "Por favor, inténtalo de nuevo.",
+    "language": "Idioma",
+    "languages": {
+      "ca": "Català",
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "header": {
+    "logoAlt": "ProTube",
+    "yourProfile": "Tu perfil",
+    "you": "Tú",
+    "yourChannel": "Tu canal",
+    "settings": "Configuración",
+    "logOut": "Cerrar sesión",
+    "signIn": "Iniciar sesión"
+  },
+  "sidebar": {
+    "home": "Inicio",
+    "likedVideos": "Vídeos que te gustan",
+    "yourVideos": "Tus vídeos",
+    "subscriptions": "Suscripciones",
+    "loadingSubscriptions": "Cargando suscripciones...",
+    "noSubscriptions": "Aún no tienes suscripciones"
+  },
+  "search": {
+    "placeholder": "Buscar vídeos",
+    "ariaLabel": "Buscar vídeos",
+    "submitAriaLabel": "Buscar",
+    "heading": "Buscar vídeos",
+    "resultsHeading": "Resultados de búsqueda para «{{query}}»",
+    "enterTerm": "Introduce un término de búsqueda para encontrar vídeos.",
+    "error": "No se pudieron buscar vídeos: {{message}}",
+    "loading": "Buscando vídeos…",
+    "noResults": "No se encontraron vídeos para «{{query}}»."
+  },
+  "home": {
+    "error": "Se ha producido un error: {{message}}"
+  },
+  "login": {
+    "title": "Iniciar sesión en ProTube",
+    "description": "Continúa con una de tus cuentas existentes",
+    "continueWithGoogle": "Continuar con Google",
+    "continueWithoutAccount": "Continuar sin cuenta",
+    "footerNote": "La autenticación se gestiona de forma segura mediante proveedores externos."
+  },
+  "likedVideos": {
+    "title": "Vídeos que te gustan",
+    "empty": "Aún no hay vídeos que te gusten"
+  },
+  "videoCard": {
+    "defaultTitle": "Buen título de vídeo sin clickbait",
+    "defaultChannel": "Nombre de usuario",
+    "viewsCount_one": "{{formattedCount}} visualización",
+    "viewsCount_other": "{{formattedCount}} visualizaciones",
+    "defaultViews": "5k",
+    "defaultUploadedAt": "hace 12 h"
+  },
+  "subscription": {
+    "subscribe": "Suscribirse",
+    "unsubscribe": "Anular suscripción",
+    "subscribeError": "No se pudo suscribir a este canal.",
+    "updateError": "No se pudo actualizar esta suscripción."
+  },
+  "watch": {
+    "videoNotFound": "Vídeo no encontrado",
+    "anonymous": "Anónimo",
+    "unknownChannel": "Canal desconocido",
+    "subscribersCount_one": "{{formattedCount}} suscriptor",
+    "subscribersCount_other": "{{formattedCount}} suscriptores",
+    "relatedVideos": "Vídeos relacionados",
+    "viewsCount_one": "{{formattedCount}} visualización",
+    "viewsCount_other": "{{formattedCount}} visualizaciones",
+    "showLess": "Mostrar menos",
+    "showMore": "Mostrar más",
+    "likeButton": "Me gusta · {{formattedCount}}",
+    "signInToLikeVideo": "Inicia sesión para dar me gusta a los vídeos",
+    "signInToLikeComment": "Inicia sesión para dar me gusta a los comentarios",
+    "likeVideoError": "No se pudo dar me gusta a este vídeo. Inténtalo de nuevo.",
+    "unlikeVideoError": "No se pudo quitar el me gusta de este vídeo. Inténtalo de nuevo.",
+    "likeCommentError": "No se pudo dar me gusta a este comentario. Inténtalo de nuevo.",
+    "unlikeCommentError": "No se pudo quitar el me gusta de este comentario. Inténtalo de nuevo.",
+    "share": "Compartir",
+    "shareTitle": "Compartir vídeo",
+    "shareDescription": "Copia este enlace para compartir el vídeo.",
+    "videoLinkAriaLabel": "Enlace del vídeo",
+    "copied": "¡Copiado!",
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado al portapapeles.",
+    "copyLinkError": "No se pudo copiar el enlace. Inténtalo de nuevo.",
+    "commentsCount_one": "{{formattedCount}} comentario",
+    "commentsCount_other": "{{formattedCount}} comentarios",
+    "currentUser": "Usuario actual",
+    "addCommentPlaceholder": "Añade un comentario...",
+    "posting": "Publicando…",
+    "commentButton": "Comentar",
+    "signInToCommentLink": "Inicia sesión",
+    "signInToCommentText": "para dejar un comentario.",
+    "reply": "Responder",
+    "cancelReply": "Cancelar respuesta",
+    "hideReplies": "Ocultar respuestas",
+    "viewReplies_one": "Ver {{count}} respuesta",
+    "viewReplies_other": "Ver {{count}} respuestas",
+    "addReplyPlaceholder": "Añade una respuesta...",
+    "replying": "Respondiendo…",
+    "postReply": "Publicar respuesta",
+    "commentFailed": "Error al comentar ({{status}}).",
+    "postCommentError": "No se pudo publicar el comentario.",
+    "replyFailed": "Error al responder ({{status}}).",
+    "postReplyError": "No se pudo publicar la respuesta."
+  },
+  "profile": {
+    "loading": "Cargando perfil...",
+    "error": "Se ha producido un error: {{message}}",
+    "notFound": "Usuario no encontrado",
+    "saveError": "No se pudo guardar tu perfil. Inténtalo de nuevo.",
+    "userBannerAlt": "Banner de {{name}}",
+    "defaultUserName": "Usuario",
+    "joined": "Se unió el {{date}}",
+    "uploadVideo": "Subir vídeo",
+    "editProfile": "Editar perfil",
+    "stats": {
+      "subscribers": "suscriptores",
+      "videos": "vídeos",
+      "views": "visualizaciones"
+    },
+    "tabs": {
+      "videos": "Vídeos",
+      "about": "Información",
+      "activity": "Actividad"
+    },
+    "about": {
+      "descriptionTitle": "Descripción",
+      "noDescription": "Este usuario aún no ha escrito ninguna descripción.",
+      "detailsTitle": "Detalles",
+      "statsTitle": "Estadísticas",
+      "subscribers": "Suscriptores",
+      "totalViews": "Visualizaciones totales",
+      "videos": "Vídeos",
+      "likesReceived": "Me gusta recibidos"
+    },
+    "activity": {
+      "empty": "Sin actividad reciente."
+    },
+    "editDialog": {
+      "title": "Editar perfil",
+      "description": "Actualiza cómo aparece tu canal a los espectadores.",
+      "bannerLabel": "Imagen de banner",
+      "bannerAlt": "Banner",
+      "changeBanner": "Cambiar banner",
+      "uploadingBanner": "Subiendo banner…",
+      "pictureLabel": "Foto de perfil",
+      "uploadingPicture": "Subiendo foto de perfil…",
+      "pictureHint": "Haz clic en la imagen para subir una nueva.",
+      "displayNameLabel": "Nombre visible",
+      "descriptionLabel": "Descripción",
+      "uploadFailed": "Error al subir {{field}}: {{message}}"
+    }
+  },
+  "upload": {
+    "title": "Subir vídeo",
+    "subtitle": "Añade un nuevo vídeo a tu canal",
+    "videoFileTitle": "Archivo de vídeo",
+    "videoUploadFailed": "Error al subir el vídeo: {{message}}",
+    "thumbnailUploadFailed": "Error al subir la miniatura: {{message}}",
+    "submissionFailed": "Error al enviar el vídeo. Inténtalo de nuevo.",
+    "summaryTitle": "Resumen de la subida",
+    "summaryVideo": "Vídeo",
+    "noVideoSelected": "Ningún vídeo seleccionado",
+    "summaryThumbnail": "Miniatura",
+    "noThumbnailSelected": "Ninguna miniatura seleccionada",
+    "summaryTitleLabel": "Título",
+    "noTitle": "Sin título",
+    "summaryVisibility": "Visibilidad",
+    "uploadFailedTitle": "Error en la subida",
+    "submittedTitle": "Vídeo enviado",
+    "submittedDescription": "Tu vídeo y miniatura se han subido correctamente.",
+    "submitting": "Enviando…",
+    "submitVideo": "Enviar vídeo",
+    "dropzone": {
+      "unsupportedFile": "{{fileName}} no es compatible. Suelta un vídeo MP4 o una imagen en miniatura.",
+      "uploadingStatus": "Subiendo",
+      "selectedStatus": "Seleccionado",
+      "change": "Cambiar",
+      "remove": "Quitar",
+      "removeVideoAriaLabel": "Quitar el vídeo seleccionado",
+      "dropPrompt": "Suelta aquí tu vídeo MP4 e imagen de miniatura",
+      "browsePrompt": "o haz clic para buscar un vídeo",
+      "acceptedFormats": "Vídeo MP4 · Cualquier formato de imagen para la miniatura",
+      "uploadingBoth": "Subiendo vídeo y miniatura…",
+      "uploadingVideo": "Subiendo vídeo…",
+      "uploadingThumbnail": "Subiendo miniatura…"
+    },
+    "details": {
+      "heading": "Detalles del vídeo",
+      "subheading": "Añade información que ayude a los espectadores a entender tu vídeo.",
+      "titleLabel": "Título",
+      "titlePlaceholder": "Mi nuevo vídeo",
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "Cuéntales a los espectadores de qué trata tu vídeo...",
+      "categoryLabel": "Categoría",
+      "none": "Ninguna",
+      "categoriesError": "No se pudieron cargar las categorías.",
+      "languageLabel": "Idioma",
+      "selectLanguage": "Seleccionar idioma",
+      "languages": {
+        "English": "Inglés",
+        "Spanish": "Español",
+        "Catalan": "Catalán",
+        "French": "Francés"
+      }
+    },
+    "thumbnail": {
+      "invalidFile": "La miniatura debe ser una imagen.",
+      "heading": "Miniatura",
+      "subheading": "Sube una imagen en cualquier formato o suéltala en el área del vídeo.",
+      "previewAlt": "Miniatura de vídeo seleccionada",
+      "uploaded": "Subida",
+      "selected": "Seleccionada",
+      "change": "Cambiar",
+      "remove": "Quitar",
+      "removeAriaLabel": "Quitar la miniatura seleccionada",
+      "uploadButton": "Subir miniatura"
+    },
+    "visibility": {
+      "heading": "Visibilidad",
+      "subheading": "Elige quién puede ver tu vídeo",
+      "public": {
+        "title": "Público",
+        "description": "Todo el mundo puede ver tu vídeo."
+      },
+      "unlisted": {
+        "title": "Oculto",
+        "description": "Cualquier persona con el enlace puede ver tu vídeo."
+      },
+      "private": {
+        "title": "Privado",
+        "description": "Solo tú puedes ver tu vídeo."
+      }
+    }
+  },
+  "studio": {
+    "title": "Estudio de vídeo",
+    "subtitle": "Gestiona tus vídeos y sigue su rendimiento",
+    "uploadVideo": "Subir vídeo",
+    "loadErrorTitle": "No se pudo cargar el estudio",
+    "loadErrorDescription": "Actualiza la página o inténtalo más tarde.",
+    "stats": {
+      "videos": "Vídeos",
+      "views": "Visualizaciones",
+      "likes": "Me gusta",
+      "comments": "Comentarios"
+    },
+    "yourVideos": "Tus vídeos",
+    "searchPlaceholder": "Buscar en tus vídeos",
+    "allCategories": "Todas las categorías",
+    "emptyTitle": "Aún no has subido ningún vídeo",
+    "emptyDescription": "Sube tu primer vídeo para ver sus estadísticas aquí.",
+    "noMatchTitle": "No se encontraron vídeos",
+    "noMatchDescription": "Prueba a cambiar la búsqueda o los filtros.",
+    "table": {
+      "video": "Vídeo",
+      "categories": "Categorías",
+      "views": "Visualizaciones",
+      "likes": "Me gusta",
+      "comments": "Comentarios"
+    },
+    "untitledVideo": "Vídeo sin título",
+    "noDescription": "Sin descripción",
+    "actionsAriaLabel": "Acciones para {{title}}",
+    "viewStatistics": "Ver estadísticas",
+    "editDetails": "Editar detalles",
+    "watchVideo": "Ver vídeo",
+    "deleteVideo": "Eliminar vídeo",
+    "deleteDialog": {
+      "title": "Eliminar vídeo",
+      "confirmPrefix": "¿Seguro que quieres eliminar permanentemente",
+      "confirmSuffix": "Esta acción no se puede deshacer.",
+      "thisVideo": "este vídeo",
+      "deleteError": "No se pudo eliminar este vídeo. Inténtalo de nuevo."
+    }
+  },
+  "statistics": {
+    "loadingAriaLabel": "Cargando estadísticas",
+    "backToStudio": "Volver al Estudio",
+    "loadErrorTitle": "No se pudieron cargar las estadísticas del vídeo",
+    "loadErrorDescription": "No se encontró el vídeo o no tienes permiso para ver sus estadísticas.",
+    "thumbnailAlt": "Miniatura del vídeo",
+    "uploadedDate": "Subido el {{date}}",
+    "watchVideo": "Ver vídeo",
+    "editVideo": "Editar vídeo",
+    "deleteVideo": "Eliminar vídeo",
+    "cards": {
+      "totalViews": "Visualizaciones totales",
+      "allRecordedViews": "Todas las visualizaciones registradas",
+      "authenticatedViews": "Visualizaciones autenticadas",
+      "anonymousViews": "Visualizaciones anónimas",
+      "percentOfTotal": "{{percent}} del total de visualizaciones",
+      "likes": "Me gusta",
+      "totalLikes": "Me gusta totales",
+      "comments": "Comentarios",
+      "totalComments": "Comentarios totales"
+    },
+    "audience": {
+      "title": "Desglose de audiencia",
+      "description": "Comparación entre cuentas autenticadas y visitantes anónimos.",
+      "barAriaLabel": "Barra de desglose de audiencia",
+      "authenticatedTooltip": "Autenticados: {{formattedCount}}",
+      "anonymousTooltip": "Anónimos: {{formattedCount}}",
+      "authenticatedUsers": "Usuarios autenticados:",
+      "anonymousUsers": "Usuarios anónimos:"
+    },
+    "viewsOverTime": {
+      "title": "Visualizaciones a lo largo del tiempo",
+      "description": "Recuento diario de visualizaciones dividido entre espectadores autenticados y anónimos.",
+      "tabs": {
+        "all": "Todas",
+        "authenticated": "Autenticadas",
+        "anonymous": "Anónimas"
+      },
+      "empty": "Aún no se han registrado visualizaciones.",
+      "tooltip": "{{date}}: {{total}} en total ({{auth}} aut., {{anon}} anón.)",
+      "table": {
+        "date": "Fecha",
+        "totalViews": "Visualizaciones totales",
+        "authenticated": "Autenticadas",
+        "anonymous": "Anónimas"
+      }
+    }
+  },
+  "editVideo": {
+    "title": "Editar vídeo",
+    "subtitle": "Actualiza la información de tu vídeo",
+    "loadingAriaLabel": "Cargando detalles del vídeo",
+    "notFoundTitle": "Vídeo no encontrado",
+    "notFoundDescription": "No se pudo cargar este vídeo para editarlo.",
+    "backToStudio": "Volver al Estudio",
+    "detailsTitle": "Detalles del vídeo",
+    "detailsDescription": "Actualiza el título y la descripción de tu vídeo.",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Título de mi vídeo",
+    "titleRequired": "El título es obligatorio.",
+    "descriptionLabel": "Descripción",
+    "descriptionPlaceholder": "Cuéntales a los espectadores de qué trata tu vídeo...",
+    "descriptionHint": "Describe el contenido de tu vídeo para los espectadores.",
+    "previewTitle": "Miniatura y categorías actuales",
+    "previewDescription": "Vista previa de los metadatos guardados actualmente.",
+    "thumbnailAlt": "Miniatura del vídeo",
+    "updateError": "No se pudo actualizar este vídeo."
+  },
+  "player": {
+    "mediaPlayer": "Reproductor multimedia",
+    "retry": "Reintentar",
+    "playbackRate": "Velocidad de reproducción",
+    "enterFullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "nextVideo": "Siguiente vídeo",
+    "openPlaylist": "Abrir lista de reproducción",
+    "playlist": "Lista de reproducción",
+    "playlistPosterAlt": "Póster del elemento de la lista",
+    "captions": "Subtítulos",
+    "mute": "Silenciar",
+    "unmute": "Activar sonido",
+    "enterPip": "Activar imagen en imagen",
+    "exitPip": "Salir de imagen en imagen",
+    "play": "Reproducir",
+    "replay": "Volver a reproducir",
+    "pause": "Pausar",
+    "keyboardShortcut": " (atajo de teclado {{shortcut}})",
+    "timelineSlider": "Control deslizante de tiempo",
+    "elapsed": "Transcurrido",
+    "remaining": "Restante",
+    "duration": "Duración",
+    "seekTo": "Ir a:",
+    "liveLatency": "Latencia en directo:",
+    "volume": "Volumen",
+    "volumePercent": "{{value}}% de volumen",
+    "errors": {
+      "codeLabel": "Código de error: {{code}}",
+      "unknownTitle": "Algo salió mal",
+      "unknownDescription": "Ocurrió un problema durante la reproducción. Inténtalo de nuevo o comprueba tu conexión.",
+      "abortedTitle": "Reproducción interrumpida",
+      "networkTitle": "No se pudo conectar",
+      "decodeTitle": "Error de reproducción",
+      "formatTitle": "Formato no compatible",
+      "networkDescription": "Hubo un problema al conectar con la transmisión. Comprueba tu conexión a Internet e inténtalo de nuevo.",
+      "playbackDescription": "No se pudo reproducir este contenido. Prueba con otra transmisión o comprueba tu conexión.",
+      "shakaCategoryDescription": "Ocurrió un error ({{category}}) al cargar el contenido. Prueba con otra transmisión o comprueba tu conexión.",
+      "shakaCategory": {
+        "1": "Error de red",
+        "2": "Error de texto",
+        "3": "Error multimedia",
+        "4": "Error de manifiesto",
+        "5": "Error de transmisión",
+        "6": "Error de DRM",
+        "7": "Error del reproductor",
+        "8": "Error de transmisión externa",
+        "9": "Error de almacenamiento"
+      },
+      "categoryFallback": "Categoría {{category}}"
+    }
+  },
+  "time": {
+    "today": "hoy",
+    "justNow": "ahora mismo",
+    "minutesAgo_one": "hace {{count}} minuto",
+    "minutesAgo_other": "hace {{count}} minutos",
+    "hoursAgo_one": "hace {{count}} hora",
+    "hoursAgo_other": "hace {{count}} horas",
+    "daysAgo_one": "hace {{count}} día",
+    "daysAgo_other": "hace {{count}} días",
+    "weeksAgo_one": "hace {{count}} semana",
+    "weeksAgo_other": "hace {{count}} semanas",
+    "monthsAgo_one": "hace {{count}} mes",
+    "monthsAgo_other": "hace {{count}} meses",
+    "yearsAgo_one": "hace {{count}} año",
+    "yearsAgo_other": "hace {{count}} años"
+  }
+}

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { ThumbnailSelector } from '@/components/upload/ThumbnailSelector';
 import { VideoDetailsForm } from '@/components/upload/VideoDetailsForm';
@@ -14,6 +15,7 @@ import { $api } from '../lib/api';
 
 export function UploadPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const createVideoMutation = $api.useMutation('post', '/api/videos/');
   const {
     data: categoryData,
@@ -70,7 +72,11 @@ export function UploadPage() {
       }
     } catch (error) {
       if (requestId === videoRequestId.current) {
-        setUploadError(`Video upload failed: ${error instanceof Error ? error.message : 'Please try again.'}`);
+        setUploadError(
+          t('upload.videoUploadFailed', {
+            message: error instanceof Error ? error.message : t('common.tryAgain'),
+          })
+        );
       }
     } finally {
       if (requestId === videoRequestId.current) {
@@ -98,7 +104,11 @@ export function UploadPage() {
       }
     } catch (error) {
       if (requestId === thumbnailRequestId.current) {
-        setUploadError(`Thumbnail upload failed: ${error instanceof Error ? error.message : 'Please try again.'}`);
+        setUploadError(
+          t('upload.thumbnailUploadFailed', {
+            message: error instanceof Error ? error.message : t('common.tryAgain'),
+          })
+        );
       }
     } finally {
       if (requestId === thumbnailRequestId.current) {
@@ -127,14 +137,14 @@ export function UploadPage() {
 
       if (error) {
         const detail = (error as { detail?: string }).detail;
-        throw new Error(detail || 'Video submission failed. Please try again.');
+        throw new Error(detail || t('upload.submissionFailed'));
       }
 
       setPublishReady(true);
       navigate('/studio');
     } catch (error) {
       setPublishReady(false);
-      setUploadError(error instanceof Error ? error.message : 'Please try again.');
+      setUploadError(error instanceof Error ? error.message : t('common.tryAgain'));
     }
   }
 
@@ -159,15 +169,15 @@ export function UploadPage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8">
       <header className="mb-8">
-        <h1 className="text-2xl font-semibold">Upload video</h1>
+        <h1 className="text-2xl font-semibold">{t('upload.title')}</h1>
 
-        <p className="mt-1 text-sm text-muted-foreground">Add a new video to your channel</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t('upload.subtitle')}</p>
       </header>
 
       <div className="flex flex-col gap-8">
         <Card>
           <CardHeader>
-            <CardTitle>Video file</CardTitle>
+            <CardTitle>{t('upload.videoFileTitle')}</CardTitle>
           </CardHeader>
 
           <CardContent>
@@ -223,34 +233,34 @@ export function UploadPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Upload summary</CardTitle>
+            <CardTitle>{t('upload.summaryTitle')}</CardTitle>
           </CardHeader>
 
           <CardContent>
             <div className="flex flex-col gap-2 text-sm">
               <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Video</span>
+                <span className="text-muted-foreground">{t('upload.summaryVideo')}</span>
 
-                <span className="max-w-[60%] truncate text-right">{file?.name ?? 'No video selected'}</span>
+                <span className="max-w-[60%] truncate text-right">{file?.name ?? t('upload.noVideoSelected')}</span>
               </div>
 
               <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Thumbnail</span>
+                <span className="text-muted-foreground">{t('upload.summaryThumbnail')}</span>
                 <span className="max-w-[60%] truncate text-right">
-                  {thumbnailFile?.name ?? 'No thumbnail selected'}
+                  {thumbnailFile?.name ?? t('upload.noThumbnailSelected')}
                 </span>
               </div>
 
               <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Title</span>
+                <span className="text-muted-foreground">{t('upload.summaryTitleLabel')}</span>
 
-                <span className="max-w-[60%] truncate text-right">{title || 'No title'}</span>
+                <span className="max-w-[60%] truncate text-right">{title || t('upload.noTitle')}</span>
               </div>
 
               <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Visibility</span>
+                <span className="text-muted-foreground">{t('upload.summaryVisibility')}</span>
 
-                <span className="capitalize">{visibility}</span>
+                <span>{t(`upload.visibility.${visibility}.title`)}</span>
               </div>
             </div>
           </CardContent>
@@ -258,25 +268,25 @@ export function UploadPage() {
 
         {uploadError && (
           <Alert variant="destructive">
-            <AlertTitle>Upload failed</AlertTitle>
+            <AlertTitle>{t('upload.uploadFailedTitle')}</AlertTitle>
             <AlertDescription>{uploadError}</AlertDescription>
           </Alert>
         )}
 
         {publishReady && (
           <Alert>
-            <AlertTitle>Video submitted</AlertTitle>
-            <AlertDescription>Your video and thumbnail were uploaded successfully.</AlertDescription>
+            <AlertTitle>{t('upload.submittedTitle')}</AlertTitle>
+            <AlertDescription>{t('upload.submittedDescription')}</AlertDescription>
           </Alert>
         )}
 
         <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
           <Button type="button" variant="outline" onClick={handleCancel} disabled={createVideoMutation.isPending}>
-            Cancel
+            {t('common.cancel')}
           </Button>
 
           <Button type="button" disabled={!canPublish} onClick={handlePublish}>
-            {createVideoMutation.isPending ? 'Submitting…' : 'Submit video'}
+            {createVideoMutation.isPending ? t('upload.submitting') : t('upload.submitVideo')}
           </Button>
         </div>
       </div>
