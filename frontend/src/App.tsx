@@ -10,6 +10,7 @@ import { Profile } from './pages/Profile';
 import { UploadPage } from './pages/UploadPage';
 import { VideoPlayback } from './pages/VideoPlayback';
 import { VideoStudioPage } from './pages/VideoStudioPage';
+import { VideoStatisticsPage } from './pages/VideoStatisticsPage';
 import { SearchResults } from './pages/SearchResults';
 import { LikedVideos } from './pages/LikedVideos';
 import { EditVideoPage } from './pages/EditVideoPage';
@@ -36,6 +37,15 @@ function App() {
                   element={
                     <RequireAuth>
                       <VideoStudioPage />
+                    </RequireAuth>
+                  }
+                />
+
+                <Route
+                  path="/studio/videos/:videoId/stats"
+                  element={
+                    <RequireAuth>
+                      <VideoStatisticsPage />
                     </RequireAuth>
                   }
                 />

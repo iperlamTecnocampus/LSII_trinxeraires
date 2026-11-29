@@ -63,4 +63,36 @@ describe('SearchResults page', () => {
 
     expect(screen.getByText('No videos found for “missing”.')).toBeInTheDocument();
   });
+
+  it('prompts for a search term when the query parameter is blank', () => {
+    useSearchParamsMock.mockReturnValue([new URLSearchParams('query=   ')]);
+    useQueryMock.mockReturnValue({ data: undefined, error: undefined, isLoading: false });
+
+    render(<SearchResults />);
+
+    expect(useQueryMock).toHaveBeenCalledWith(
+      'get',
+      '/api/videos/search/{name}',
+      { params: { path: { name: '' } } },
+      { enabled: false }
+    );
+    expect(screen.getByRole('heading', { name: 'Search videos' })).toBeInTheDocument();
+    expect(screen.getByText('Enter a search term to find videos.')).toBeInTheDocument();
+  });
+
+  it('shows loading and error states while searching', () => {
+    useQueryMock.mockReturnValue({ data: undefined, error: undefined, isLoading: true });
+    const { rerender } = render(<SearchResults />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('Searching videos…');
+
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      error: new Error('Search service unavailable'),
+      isLoading: false,
+    });
+    rerender(<SearchResults />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not search videos: Search service unavailable');
+  });
 });

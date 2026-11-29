@@ -4,21 +4,27 @@ import com.tecnocampus.LS2.protube_back.model.Category;
 import com.tecnocampus.LS2.protube_back.model.Comment;
 import com.tecnocampus.LS2.protube_back.model.User;
 import com.tecnocampus.LS2.protube_back.model.Video;
+import com.tecnocampus.LS2.protube_back.model.View;
 import com.tecnocampus.LS2.protube_back.persistence.CategoryRepository;
 import com.tecnocampus.LS2.protube_back.persistence.CommentRepository;
 import com.tecnocampus.LS2.protube_back.persistence.UserRepository;
 import com.tecnocampus.LS2.protube_back.persistence.VideoRepository;
+import com.tecnocampus.LS2.protube_back.persistence.ViewRepository;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.CreateVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.in.EditVideoDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.CommentDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.StudioStatsDTO;
 import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoInfoDTO;
+import com.tecnocampus.LS2.protube_back.services.DTO.out.VideoStatisticsDTO;
 import com.tecnocampus.LS2.protube_back.services.exceptions.CategoryNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.CommentNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.UserNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.VideoNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.mappers.CategoryMapper;
 import com.tecnocampus.LS2.protube_back.services.mappers.CommentMapper;
+import com.tecnocampus.LS2.protube_back.services.mappers.StudioStatsMapper;
 import com.tecnocampus.LS2.protube_back.services.mappers.VideoMapper;
+import com.tecnocampus.LS2.protube_back.services.mappers.VideoStatisticsMapper;
 import com.tecnocampus.LS2.protube_back.services.mappers.VideoUserMapper;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -33,19 +39,26 @@ public class VideoService {
     private final UserRepository userRepository;
     private final CommentRepository commentRepository;
     private final CategoryRepository categoryRepository;
+    private final ViewRepository viewRepository;
 
     private final VideoMapper videoMapper;
     private final CommentMapper commentMapper;
-    public VideoService(VideoRepository videoRepository, UserRepository userRepository, CommentRepository commentRepository, CategoryRepository categoryRepository) {
+    private final StudioStatsMapper studioStatsMapper;
+    private final VideoStatisticsMapper videoStatisticsMapper;
+
+    public VideoService(VideoRepository videoRepository, UserRepository userRepository, CommentRepository commentRepository, CategoryRepository categoryRepository, ViewRepository viewRepository) {
         this.videoRepository = videoRepository;
         this.userRepository = userRepository;
         this.commentRepository = commentRepository;
         this.categoryRepository = categoryRepository;
+        this.viewRepository = viewRepository;
 
         VideoUserMapper videoUserMapper = new VideoUserMapper();
         commentMapper = new CommentMapper(videoUserMapper);
         CategoryMapper categoryMapper = new CategoryMapper();
         this.videoMapper = new VideoMapper(videoUserMapper, commentMapper, categoryMapper);
+        this.studioStatsMapper = new StudioStatsMapper();
+        this.videoStatisticsMapper = new VideoStatisticsMapper();
 
     }
     public List<VideoInfoDTO> getVideos(String currentUsername) {
@@ -204,6 +217,47 @@ public class VideoService {
         }
 
         return !userRepository.hasLikedComment(userName, commentId);
+    }
+
+    @Transactional
+    public long addView(UUID videoId, String currentUsername) {
+        Video video = videoRepository.findById(videoId)
+                .orElseThrow(() -> new VideoNotFoundException("Video not found"));
+        User user = currentUsername == null
+                ? null
+                : userRepository.findById(currentUsername)
+                        .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        View view = new View(user, video);
+        video.addView(view);
+        viewRepository.save(view);
+        return viewRepository.countByVideoUuid(videoId);
+    }
+
+    @Transactional(readOnly = true)
+    public StudioStatsDTO getStudioStats(String currentUsername) {
+        userRepository.findById(currentUsername)
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        List<Video> userVideos = videoRepository.findByAuthorUsername(currentUsername).stream()
+                .sorted(Comparator.comparing(Video::getUploadedAt, Comparator.nullsLast(Comparator.reverseOrder())))
+                .toList();
+
+        List<VideoInfoDTO> videoDTOs = userVideos.stream()
+                .map(video -> toDTO(video, currentUsername))
+                .toList();
+
+        return studioStatsMapper.toDTO(userVideos, videoDTOs);
+    }
+
+    @Transactional(readOnly = true)
+    public VideoStatisticsDTO getVideoStatistics(UUID videoId, String currentUsername) {
+        Video video = videoRepository.findById(videoId)
+                .orElseThrow(() -> new VideoNotFoundException("Video not found"));
+        ensureOwner(video, currentUsername);
+
+        List<View> views = viewRepository.findByVideoUuidOrderByTimestampAsc(videoId);
+        return videoStatisticsMapper.toDTO(video, views);
     }
 
     private static void ensureOwner(Video video, String currentUsername) {

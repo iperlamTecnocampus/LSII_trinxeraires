@@ -279,4 +279,23 @@ describe('authentication navigation', () => {
 
     expect(screen.getByTestId('redirect')).toHaveAttribute('data-to', '/');
   });
+
+  it('shows a session loading message and allows guest navigation on the login page', () => {
+    const { rerender } = render(
+      <AuthContext.Provider value={{ ...signedOutAuth, isLoading: true }}>
+        <LoginPage />
+      </AuthContext.Provider>
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent('Checking your session');
+
+    rerender(
+      <AuthContext.Provider value={signedOutAuth}>
+        <LoginPage />
+      </AuthContext.Provider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Continue without account' }));
+    expect(mockNavigate).toHaveBeenCalledWith('/');
+  });
 });
