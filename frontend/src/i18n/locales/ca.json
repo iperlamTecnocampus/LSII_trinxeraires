@@ -18,6 +18,12 @@
       "ca": "Català",
       "en": "English",
       "es": "Español"
+    },
+    "theme": "Tema",
+    "themes": {
+      "light": "Clar",
+      "dark": "Fosc",
+      "system": "Sistema"
     }
   },
   "header": {
