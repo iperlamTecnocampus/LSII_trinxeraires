@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
@@ -35,13 +36,16 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { $api } from '@/lib/api';
 import { getImageUrl } from '@/lib/fileApi';
+import i18n from '@/i18n';
 
 type ChartSeries = 'all' | 'authenticated' | 'anonymous';
 
-const numberFormatter = new Intl.NumberFormat('en');
+function getLocale() {
+  return i18n.resolvedLanguage ?? i18n.language ?? 'en';
+}
 
 function formatNumber(value: number) {
-  return numberFormatter.format(value);
+  return new Intl.NumberFormat(getLocale()).format(value);
 }
 
 function formatDate(date?: string) {
@@ -49,7 +53,7 @@ function formatDate(date?: string) {
     return '';
   }
 
-  return new Date(date).toLocaleDateString('en', {
+  return new Date(date).toLocaleDateString(getLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -65,6 +69,7 @@ function formatPercent(part: number, total: number) {
 }
 
 export function VideoStatisticsPage() {
+  const { t } = useTranslation();
   const { videoId } = useParams<{ videoId: string }>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -116,9 +121,7 @@ export function VideoStatisticsPage() {
       ]);
       navigate('/studio', { replace: true });
     } catch (mutationError) {
-      setDeleteError(
-        mutationError instanceof Error ? mutationError.message : 'Could not delete this video. Please try again.'
-      );
+      setDeleteError(mutationError instanceof Error ? mutationError.message : t('studio.deleteDialog.deleteError'));
     }
   }
 
@@ -127,7 +130,7 @@ export function VideoStatisticsPage() {
       <div
         className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6"
         role="status"
-        aria-label="Loading statistics"
+        aria-label={t('statistics.loadingAriaLabel')}
       >
         <Skeleton className="h-8 w-36" />
 
@@ -155,14 +158,12 @@ export function VideoStatisticsPage() {
       <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 sm:px-6">
         <Link to="/studio" className={buttonVariants({ variant: 'ghost', className: '-ml-2' })}>
           <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
-          Back to Studio
+          {t('statistics.backToStudio')}
         </Link>
 
         <Alert variant="destructive">
-          <AlertTitle>Could not load video statistics</AlertTitle>
-          <AlertDescription>
-            The video could not be found or you do not have permission to view its statistics.
-          </AlertDescription>
+          <AlertTitle>{t('statistics.loadErrorTitle')}</AlertTitle>
+          <AlertDescription>{t('statistics.loadErrorDescription')}</AlertDescription>
         </Alert>
       </div>
     );
@@ -188,33 +189,38 @@ export function VideoStatisticsPage() {
 
   const summaryCards = [
     {
-      label: 'Total views',
+      id: 'totalViews',
+      label: t('statistics.cards.totalViews'),
       value: formatNumber(totalViews),
-      subtitle: 'All recorded views',
+      subtitle: t('statistics.cards.allRecordedViews'),
       icon: ViewIcon,
     },
     {
-      label: 'Authenticated views',
+      id: 'authenticatedViews',
+      label: t('statistics.cards.authenticatedViews'),
       value: formatNumber(authenticatedViews),
-      subtitle: `${formatPercent(authenticatedViews, totalViews)} of total views`,
+      subtitle: t('statistics.cards.percentOfTotal', { percent: formatPercent(authenticatedViews, totalViews) }),
       icon: UserCheck01Icon,
     },
     {
-      label: 'Anonymous views',
+      id: 'anonymousViews',
+      label: t('statistics.cards.anonymousViews'),
       value: formatNumber(anonymousViews),
-      subtitle: `${formatPercent(anonymousViews, totalViews)} of total views`,
+      subtitle: t('statistics.cards.percentOfTotal', { percent: formatPercent(anonymousViews, totalViews) }),
       icon: UserIcon,
     },
     {
-      label: 'Likes',
+      id: 'likes',
+      label: t('statistics.cards.likes'),
       value: formatNumber(stats.likes ?? 0),
-      subtitle: 'Total likes',
+      subtitle: t('statistics.cards.totalLikes'),
       icon: ThumbsUpIcon,
     },
     {
-      label: 'Comments',
+      id: 'comments',
+      label: t('statistics.cards.comments'),
       value: formatNumber(stats.comments ?? 0),
-      subtitle: 'Total comments',
+      subtitle: t('statistics.cards.totalComments'),
       icon: Comment01Icon,
     },
   ];
@@ -225,7 +231,7 @@ export function VideoStatisticsPage() {
         <div>
           <Link to="/studio" className={buttonVariants({ variant: 'ghost', className: '-ml-2' })}>
             <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
-            Back to Studio
+            {t('statistics.backToStudio')}
           </Link>
         </div>
 
@@ -235,16 +241,20 @@ export function VideoStatisticsPage() {
               <AspectRatio ratio={16 / 9}>
                 <img
                   src={thumbnailUrl}
-                  alt={stats.title ?? 'Video thumbnail'}
+                  alt={stats.title ?? t('statistics.thumbnailAlt')}
                   className="h-full w-full rounded-lg bg-muted object-cover"
                 />
               </AspectRatio>
             </div>
 
             <div className="min-w-0 space-y-1.5">
-              <h1 className="text-2xl font-semibold tracking-tight">{stats.title ?? 'Untitled video'}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">{stats.title ?? t('studio.untitledVideo')}</h1>
 
-              {stats.uploadedAt && <Badge variant="secondary">Uploaded {formatDate(stats.uploadedAt)}</Badge>}
+              {stats.uploadedAt && (
+                <Badge variant="secondary">
+                  {t('statistics.uploadedDate', { date: formatDate(stats.uploadedAt) })}
+                </Badge>
+              )}
 
               {stats.description && <p className="line-clamp-2 text-sm text-muted-foreground">{stats.description}</p>}
             </div>
@@ -253,12 +263,12 @@ export function VideoStatisticsPage() {
           <div className="flex flex-wrap gap-2">
             <Link to={`/watch/${videoId}`} className={buttonVariants({ variant: 'outline' })}>
               <HugeiconsIcon icon={PlayIcon} size={16} />
-              Watch video
+              {t('statistics.watchVideo')}
             </Link>
 
             <Link to={`/studio/videos/${videoId}/edit`} className={buttonVariants({ variant: 'outline' })}>
               <HugeiconsIcon icon={PencilEdit01Icon} size={16} />
-              Edit video
+              {t('statistics.editVideo')}
             </Link>
 
             <Button
@@ -269,7 +279,7 @@ export function VideoStatisticsPage() {
               }}
             >
               <HugeiconsIcon icon={Delete02Icon} size={16} />
-              Delete video
+              {t('statistics.deleteVideo')}
             </Button>
           </div>
         </div>
@@ -279,7 +289,7 @@ export function VideoStatisticsPage() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {summaryCards.map((card) => (
-          <Card key={card.label} size="sm">
+          <Card key={card.id} size="sm">
             <CardContent className="flex items-start gap-3">
               <div className="rounded-md bg-muted p-2 text-muted-foreground">
                 <HugeiconsIcon icon={card.icon} size={20} />
@@ -297,27 +307,27 @@ export function VideoStatisticsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Audience breakdown</CardTitle>
-          <CardDescription>Comparison between authenticated accounts and anonymous visitors.</CardDescription>
+          <CardTitle>{t('statistics.audience.title')}</CardTitle>
+          <CardDescription>{t('statistics.audience.description')}</CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-4">
           <div
             className="flex h-4 w-full overflow-hidden rounded-full bg-muted"
             role="img"
-            aria-label="Audience breakdown bar"
+            aria-label={t('statistics.audience.barAriaLabel')}
           >
             {totalViews > 0 && (
               <>
                 <div
                   className="bg-primary transition-all"
                   style={{ width: `${authWidthPercent}%` }}
-                  title={`Authenticated: ${authenticatedViews}`}
+                  title={t('statistics.audience.authenticatedTooltip', { formattedCount: authenticatedViews })}
                 />
                 <div
                   className="bg-muted-foreground/40 transition-all"
                   style={{ width: `${anonWidthPercent}%` }}
-                  title={`Anonymous: ${anonymousViews}`}
+                  title={t('statistics.audience.anonymousTooltip', { formattedCount: anonymousViews })}
                 />
               </>
             )}
@@ -329,7 +339,7 @@ export function VideoStatisticsPage() {
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full bg-primary" />
               <span>
-                Authenticated users: <strong>{formatNumber(authenticatedViews)}</strong>
+                {t('statistics.audience.authenticatedUsers')} <strong>{formatNumber(authenticatedViews)}</strong>
               </span>
               <Badge variant="secondary">{formatPercent(authenticatedViews, totalViews)}</Badge>
             </div>
@@ -337,7 +347,7 @@ export function VideoStatisticsPage() {
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full bg-muted-foreground/40" />
               <span>
-                Anonymous users: <strong>{formatNumber(anonymousViews)}</strong>
+                {t('statistics.audience.anonymousUsers')} <strong>{formatNumber(anonymousViews)}</strong>
               </span>
               <Badge variant="outline">{formatPercent(anonymousViews, totalViews)}</Badge>
             </div>
@@ -348,22 +358,22 @@ export function VideoStatisticsPage() {
       <Card>
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <CardTitle>Views over time</CardTitle>
-            <CardDescription>Daily view counts split by authenticated and anonymous viewers.</CardDescription>
+            <CardTitle>{t('statistics.viewsOverTime.title')}</CardTitle>
+            <CardDescription>{t('statistics.viewsOverTime.description')}</CardDescription>
           </div>
 
           <Tabs value={chartSeries} onValueChange={(value) => setChartSeries(value as ChartSeries)}>
             <TabsList>
-              <TabsTrigger value="all">All</TabsTrigger>
-              <TabsTrigger value="authenticated">Authenticated</TabsTrigger>
-              <TabsTrigger value="anonymous">Anonymous</TabsTrigger>
+              <TabsTrigger value="all">{t('statistics.viewsOverTime.tabs.all')}</TabsTrigger>
+              <TabsTrigger value="authenticated">{t('statistics.viewsOverTime.tabs.authenticated')}</TabsTrigger>
+              <TabsTrigger value="anonymous">{t('statistics.viewsOverTime.tabs.anonymous')}</TabsTrigger>
             </TabsList>
           </Tabs>
         </CardHeader>
 
         <CardContent className="space-y-6">
           {viewsOverTime.length === 0 ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">No views recorded yet.</p>
+            <p className="py-8 text-center text-sm text-muted-foreground">{t('statistics.viewsOverTime.empty')}</p>
           ) : (
             <>
               <TooltipProvider>
@@ -412,8 +422,12 @@ export function VideoStatisticsPage() {
                         </TooltipTrigger>
 
                         <TooltipContent>
-                          {entry.date}: {formatNumber(dayTotal)} total ({formatNumber(dayAuth)} auth,{' '}
-                          {formatNumber(dayAnon)} anon)
+                          {t('statistics.viewsOverTime.tooltip', {
+                            date: entry.date,
+                            total: formatNumber(dayTotal),
+                            auth: formatNumber(dayAuth),
+                            anon: formatNumber(dayAnon),
+                          })}
                         </TooltipContent>
                       </Tooltip>
                     );
@@ -424,10 +438,10 @@ export function VideoStatisticsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date</TableHead>
-                    <TableHead className="text-right">Total views</TableHead>
-                    <TableHead className="text-right">Authenticated</TableHead>
-                    <TableHead className="text-right">Anonymous</TableHead>
+                    <TableHead>{t('statistics.viewsOverTime.table.date')}</TableHead>
+                    <TableHead className="text-right">{t('statistics.viewsOverTime.table.totalViews')}</TableHead>
+                    <TableHead className="text-right">{t('statistics.viewsOverTime.table.authenticated')}</TableHead>
+                    <TableHead className="text-right">{t('statistics.viewsOverTime.table.anonymous')}</TableHead>
                   </TableRow>
                 </TableHeader>
 
@@ -458,12 +472,12 @@ export function VideoStatisticsPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete video</DialogTitle>
+            <DialogTitle>{t('studio.deleteDialog.title')}</DialogTitle>
 
             <DialogDescription>
-              Are you sure you want to permanently delete{' '}
-              <span className="font-medium text-foreground">{stats.title ?? 'this video'}</span>? This action cannot be
-              undone.
+              {t('studio.deleteDialog.confirmPrefix')}{' '}
+              <span className="font-medium text-foreground">{stats.title ?? t('studio.deleteDialog.thisVideo')}</span>?{' '}
+              {t('studio.deleteDialog.confirmSuffix')}
             </DialogDescription>
           </DialogHeader>
 
@@ -482,7 +496,7 @@ export function VideoStatisticsPage() {
                 setDeleteError(null);
               }}
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
 
             <Button
@@ -490,7 +504,7 @@ export function VideoStatisticsPage() {
               disabled={deleteVideoMutation.isPending}
               onClick={() => void handleConfirmDelete()}
             >
-              {deleteVideoMutation.isPending ? 'Deleting...' : 'Delete'}
+              {deleteVideoMutation.isPending ? t('common.deleting') : t('common.delete')}
             </Button>
           </DialogFooter>
         </DialogContent>

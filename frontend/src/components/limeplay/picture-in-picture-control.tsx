@@ -2,6 +2,7 @@
 
 import { Slot } from '@radix-ui/react-slot';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { usePictureInPictureStore } from '@/hooks/limeplay/use-picture-in-picture';
@@ -25,6 +26,7 @@ export type PictureInPictureControlPropsDocs = Pick<PictureInPictureControlProps
 
 export const PictureInPictureControl = React.forwardRef<HTMLButtonElement, PictureInPictureControlProps>(
   (props, forwardedRef) => {
+    const { t } = useTranslation();
     const readyState = usePlaybackStore((state) => state.readyState);
     const isPictureInPictureActive = usePictureInPictureStore((state) => state.active);
     const isPictureInPictureSupported = usePictureInPictureStore((state) => state.supported);
@@ -53,8 +55,8 @@ export const PictureInPictureControl = React.forwardRef<HTMLButtonElement, Pictu
     const isDisabled = readyState < MediaReadyState.HAVE_METADATA || !isPictureInPictureSupported || userDisabled;
 
     const getDefaultAriaLabel = () => {
-      const shortcutText = shortcut ? ` (keyboard shortcut ${shortcut})` : '';
-      const label = isPictureInPictureActive ? 'Exit Picture-in-Picture' : 'Enter Picture-in-Picture';
+      const shortcutText = shortcut ? t('player.keyboardShortcut', { shortcut }) : '';
+      const label = isPictureInPictureActive ? t('player.exitPip') : t('player.enterPip');
       return `${label}${shortcutText}`;
     };
 

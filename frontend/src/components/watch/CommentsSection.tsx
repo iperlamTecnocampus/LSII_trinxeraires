@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,7 @@ interface CommentItemProps {
 }
 
 function CommentItem({ comment, isAuthenticated, onLikeChanged, onReplyAdded, isReply = false }: CommentItemProps) {
+  const { t } = useTranslation();
   const [showReplies, setShowReplies] = useState(false);
   const [showReplyForm, setShowReplyForm] = useState(false);
 
@@ -64,7 +66,7 @@ function CommentItem({ comment, isAuthenticated, onLikeChanged, onReplyAdded, is
               className="px-2 font-semibold"
               onClick={() => setShowReplyForm((value) => !value)}
             >
-              {showReplyForm ? 'Cancel reply' : 'Reply'}
+              {showReplyForm ? t('watch.cancelReply') : t('watch.reply')}
             </Button>
           )}
         </div>
@@ -88,9 +90,7 @@ function CommentItem({ comment, isAuthenticated, onLikeChanged, onReplyAdded, is
               className="px-2 font-semibold"
               onClick={() => setShowReplies((value) => !value)}
             >
-              {showReplies
-                ? 'Hide replies'
-                : `View ${comment.replies.length} ${comment.replies.length === 1 ? 'reply' : 'replies'}`}
+              {showReplies ? t('watch.hideReplies') : t('watch.viewReplies', { count: comment.replies.length })}
             </Button>
 
             {showReplies && (
@@ -119,6 +119,7 @@ interface ReplyComposerProps {
 }
 
 function ReplyComposer({ commentId, onReplyAdded }: ReplyComposerProps) {
+  const { t } = useTranslation();
   const [reply, setReply] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -146,7 +147,7 @@ function ReplyComposer({ commentId, onReplyAdded }: ReplyComposerProps) {
         return;
       }
       if (!response.ok) {
-        throw new Error(`Reply failed (${response.status}).`);
+        throw new Error(t('watch.replyFailed', { status: response.status }));
       }
       if ((await response.json()) === true) {
         setReply('');
@@ -154,7 +155,7 @@ function ReplyComposer({ commentId, onReplyAdded }: ReplyComposerProps) {
       }
     } catch (error) {
       console.error('Failed to post reply:', error);
-      setSubmitError(error instanceof Error ? error.message : 'Failed to post reply.');
+      setSubmitError(error instanceof Error ? error.message : t('watch.postReplyError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -165,7 +166,7 @@ function ReplyComposer({ commentId, onReplyAdded }: ReplyComposerProps) {
       <Textarea
         value={reply}
         onChange={(event) => setReply(event.target.value)}
-        placeholder="Add a reply..."
+        placeholder={t('watch.addReplyPlaceholder')}
         className="min-h-16 resize-none"
       />
       {submitError && (
@@ -175,7 +176,7 @@ function ReplyComposer({ commentId, onReplyAdded }: ReplyComposerProps) {
       )}
       <div className="mt-2 flex justify-end">
         <Button type="button" disabled={!reply.trim() || isSubmitting} onClick={handleSubmitReply}>
-          {isSubmitting ? 'Replying…' : 'Post reply'}
+          {isSubmitting ? t('watch.replying') : t('watch.postReply')}
         </Button>
       </div>
     </div>
@@ -189,6 +190,7 @@ export function CommentsSection({
   onCommentAdded,
   onLikeChanged,
 }: CommentsSectionProps) {
+  const { t } = useTranslation();
   const [newComment, setNewComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -220,7 +222,7 @@ export function CommentsSection({
         return;
       }
       if (!response.ok) {
-        throw new Error(`Comment failed (${response.status}).`);
+        throw new Error(t('watch.commentFailed', { status: response.status }));
       }
 
       if ((await response.json()) === true) {
@@ -235,7 +237,7 @@ export function CommentsSection({
       }
     } catch (error) {
       console.error('Failed to post comment:', error);
-      setSubmitError(error instanceof Error ? error.message : 'Failed to post comment.');
+      setSubmitError(error instanceof Error ? error.message : t('watch.postCommentError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -243,24 +245,28 @@ export function CommentsSection({
 
   return (
     <section className="mt-8">
-      <h2 className="text-xl font-semibold">{formatCount(commentCount)} comments</h2>
+      <h2 className="text-xl font-semibold">
+        {t('watch.commentsCount', { count: commentCount, formattedCount: formatCount(commentCount) })}
+      </h2>
 
       {authLoading ? (
         <div className="mt-5 text-sm text-muted-foreground" role="status">
-          Checking your session…
+          {t('common.checkingSession')}
         </div>
       ) : isAuthenticated ? (
         <div className="mt-5 flex gap-3">
           <Avatar className="h-10 w-10 shrink-0">
-            <AvatarImage src={getImageUrl(user?.pictureFid)} alt={user?.displayName || 'Current user'} />
-            <AvatarFallback>{(user?.displayName || user?.userName || 'You').slice(0, 2).toUpperCase()}</AvatarFallback>
+            <AvatarImage src={getImageUrl(user?.pictureFid)} alt={user?.displayName || t('watch.currentUser')} />
+            <AvatarFallback>
+              {(user?.displayName || user?.userName || t('header.you')).slice(0, 2).toUpperCase()}
+            </AvatarFallback>
           </Avatar>
 
           <div className="flex-1">
             <Textarea
               value={newComment}
               onChange={(event) => setNewComment(event.target.value)}
-              placeholder="Add a comment..."
+              placeholder={t('watch.addCommentPlaceholder')}
               className="min-h-20 resize-none"
             />
 
@@ -269,12 +275,12 @@ export function CommentsSection({
             <div className="mt-2 flex justify-end gap-2">
               {newComment && (
                 <Button type="button" variant="ghost" onClick={() => setNewComment('')}>
-                  Cancel
+                  {t('common.cancel')}
                 </Button>
               )}
 
               <Button type="button" disabled={!newComment.trim() || isSubmitting} onClick={handleSubmitComment}>
-                {isSubmitting ? 'Posting…' : 'Comment'}
+                {isSubmitting ? t('watch.posting') : t('watch.commentButton')}
               </Button>
             </div>
           </div>
@@ -282,9 +288,9 @@ export function CommentsSection({
       ) : (
         <p className="mt-5 text-sm text-muted-foreground">
           <Link to="/login" className="font-medium text-foreground underline">
-            Sign in
+            {t('watch.signInToCommentLink')}
           </Link>{' '}
-          to leave a comment.
+          {t('watch.signInToCommentText')}
         </p>
       )}
 

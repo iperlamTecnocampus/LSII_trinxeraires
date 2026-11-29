@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@/auth/useAuth';
 import { Button } from '@/components/ui/button';
@@ -19,6 +20,7 @@ export function CommentLikeButton({
   likedByCurrentUser = false,
   onLikeChanged,
 }: CommentLikeButtonProps) {
+  const { t } = useTranslation();
   const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const [localLikeState, setLocalLikeState] = useState<{ commentId: string; liked: boolean } | null>(null);
   const [likeError, setLikeError] = useState<string | null>(null);
@@ -47,22 +49,14 @@ export function CommentLikeButton({
       });
 
       if (!result) {
-        throw new Error(
-          isLiked
-            ? 'Could not remove the like from this comment. Please try again.'
-            : 'Could not like this comment. Please try again.'
-        );
+        throw new Error(isLiked ? t('watch.unlikeCommentError') : t('watch.likeCommentError'));
       }
 
       setLocalLikeState({ commentId, liked: !isLiked });
       onLikeChanged?.();
     } catch (error) {
       setLikeError(
-        error instanceof Error
-          ? error.message
-          : isLiked
-            ? 'Could not remove the like from this comment. Please try again.'
-            : 'Could not like this comment. Please try again.'
+        error instanceof Error ? error.message : isLiked ? t('watch.unlikeCommentError') : t('watch.likeCommentError')
       );
     }
   }
@@ -77,9 +71,9 @@ export function CommentLikeButton({
         onClick={handleToggleLike}
         disabled={isDisabled}
         aria-pressed={isLiked}
-        title={!isAuthLoading && !isAuthenticated ? 'Sign in to like comments' : undefined}
+        title={!isAuthLoading && !isAuthenticated ? t('watch.signInToLikeComment') : undefined}
       >
-        Like · {formatCount(displayedLikes)}
+        {t('watch.likeButton', { formattedCount: formatCount(displayedLikes) })}
       </Button>
       {likeError && (
         <p className="mt-1 text-sm text-destructive" role="alert">

@@ -1,5 +1,6 @@
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import React, { useImperativeHandle, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 import { MediaReadyState, usePlaybackStore } from '@/hooks/limeplay/use-playback';
@@ -12,6 +13,7 @@ export type TimelineRootPropsDocs = Pick<React.ComponentProps<typeof SliderPrimi
 export const Root = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof SliderPrimitive.Root>>(
   (props, ref) => {
     const internalRef = useRef<HTMLDivElement>(null) as React.RefObject<HTMLDivElement>;
+    const { t } = useTranslation();
     const { className, orientation = 'horizontal', ...etc } = props;
 
     const player = usePlayerStore((state) => state.instance);
@@ -84,7 +86,7 @@ export const Root = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof
 
     return (
       <SliderPrimitive.Root
-        aria-label="Timeline Slider"
+        aria-label={t('player.timelineSlider')}
         className={cn(
           `
           relative block

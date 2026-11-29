@@ -2,6 +2,7 @@
 
 import { RotateCwIcon } from 'lucide-react';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { VideoPlayerAsset } from '@/components/video-player/player';
 import type { PlayerSource, UseAssetOptions } from '@/hooks/limeplay/use-asset';
@@ -19,6 +20,7 @@ export interface PlayerErrorScreenProps {
 }
 
 export function PlayerErrorScreen({ initialIndex, loading, source, sourceKey }: PlayerErrorScreenProps) {
+  const { t } = useTranslation();
   const error = usePlaybackStore((s) => s.error);
   const status = usePlaybackStore((s) => s.status);
   const { currentItem, loadAsset, loadSource } = useAsset<VideoPlayerAsset>();
@@ -45,7 +47,7 @@ export function PlayerErrorScreen({ initialIndex, loading, source, sourceKey }: 
       {(currentItem || source !== undefined) && (
         <Button onClick={retryStream} size="sm">
           <RotateCwIcon />
-          Retry
+          {t('player.retry')}
         </Button>
       )}
     </ErrorScreen>

@@ -3,6 +3,7 @@
 import { composeRefs } from '@radix-ui/react-compose-refs';
 import { Slot } from '@radix-ui/react-slot';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 import { useMediaStore } from '@/hooks/limeplay/use-media';
@@ -46,6 +47,7 @@ export const RootContainer = React.forwardRef<HTMLDivElement, RootContainerProps
     width = 1920,
     ...etc
   } = props;
+  const { t } = useTranslation();
   const idle = useMediaStore((state) => state.idle);
   const forceIdle = useMediaStore((state) => state.forceIdle);
   const status = usePlaybackStore((state) => state.status);
@@ -60,7 +62,7 @@ export const RootContainer = React.forwardRef<HTMLDivElement, RootContainerProps
 
   return (
     <Component
-      aria-label="Media player"
+      aria-label={t('player.mediaPlayer')}
       className={cn(
         `
           group/root @container/root

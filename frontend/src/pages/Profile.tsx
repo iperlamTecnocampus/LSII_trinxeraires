@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { EditProfileDialog } from '@/components/profile/EditProfileDialog';
 import { ProfileHeader } from '@/components/profile/ProfileHeader';
@@ -16,6 +17,7 @@ interface ProfileProps {
 }
 
 export function Profile({ username: propUsername }: ProfileProps) {
+  const { t } = useTranslation();
   const { username: urlUsername } = useParams<{ username: string }>();
   const { user: currentUser, updateUser } = useAuth();
   const targetUsername = urlUsername || propUsername || currentUser?.userName;
@@ -60,7 +62,7 @@ export function Profile({ username: propUsername }: ProfileProps) {
   if (isLoading) {
     return (
       <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
-        <div>Loading profile...</div>
+        <div>{t('profile.loading')}</div>
       </div>
     );
   }
@@ -68,7 +70,7 @@ export function Profile({ username: propUsername }: ProfileProps) {
   if (error || !profile) {
     return (
       <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
-        <div>{error ? `An error has occurred: ${error.message}` : 'User not found'}</div>
+        <div>{error ? t('profile.error', { message: error.message }) : t('profile.notFound')}</div>
       </div>
     );
   }
@@ -87,7 +89,7 @@ export function Profile({ username: propUsername }: ProfileProps) {
         profile={profile}
         // Pass the loading state to disable the button while saving
         isSaving={editProfileMutation.isPending}
-        saveError={editProfileMutation.isError ? 'Could not save your profile. Please try again.' : null}
+        saveError={editProfileMutation.isError ? t('profile.saveError') : null}
         onSave={(updatedProfile) => {
           // Build the payload matching the EditUserDTO schema
           const payload: EditUserDTO = {

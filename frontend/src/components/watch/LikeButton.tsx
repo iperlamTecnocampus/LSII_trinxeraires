@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@/auth/useAuth';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ interface LikeButtonProps {
 }
 
 export function LikeButton({ videoId, likes, likedByCurrentUser, onLikeChanged }: LikeButtonProps) {
+  const { t } = useTranslation();
   const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const [localLikeState, setLocalLikeState] = useState<{ videoId: string; liked: boolean } | null>(null);
   const [likeError, setLikeError] = useState<string | null>(null);
@@ -40,22 +42,14 @@ export function LikeButton({ videoId, likes, likedByCurrentUser, onLikeChanged }
       });
 
       if (!result) {
-        throw new Error(
-          isLiked
-            ? 'Could not remove the like from this video. Please try again.'
-            : 'Could not like this video. Please try again.'
-        );
+        throw new Error(isLiked ? t('watch.unlikeVideoError') : t('watch.likeVideoError'));
       }
 
       setLocalLikeState({ videoId, liked: !isLiked });
       onLikeChanged?.();
     } catch (error) {
       setLikeError(
-        error instanceof Error
-          ? error.message
-          : isLiked
-            ? 'Could not remove the like from this video. Please try again.'
-            : 'Could not like this video. Please try again.'
+        error instanceof Error ? error.message : isLiked ? t('watch.unlikeVideoError') : t('watch.likeVideoError')
       );
     }
   }
@@ -69,9 +63,9 @@ export function LikeButton({ videoId, likes, likedByCurrentUser, onLikeChanged }
         onClick={handleToggleLike}
         disabled={isDisabled}
         aria-pressed={isLiked}
-        title={!isAuthLoading && !isAuthenticated ? 'Sign in to like videos' : undefined}
+        title={!isAuthLoading && !isAuthenticated ? t('watch.signInToLikeVideo') : undefined}
       >
-        Like · {formatCount(displayedLikes)}
+        {t('watch.likeButton', { formattedCount: formatCount(displayedLikes) })}
       </Button>
       {likeError && (
         <p className="mt-2 text-sm text-destructive" role="alert">

@@ -1,10 +1,12 @@
 import { ArrowsIn, ArrowsOut } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/video-player/components/button';
 import { usePlayerStore } from '@/hooks/limeplay/use-player';
 
 export function FullscreenControl() {
+  const { t } = useTranslation();
   const container = usePlayerStore((state) => state.containerRef);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -31,12 +33,12 @@ export function FullscreenControl() {
 
   return (
     <Button
-      aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+      aria-label={isFullscreen ? t('player.exitFullscreen') : t('player.enterFullscreen')}
       className="cursor-pointer"
       disabled={!container}
       onClick={() => void toggleFullscreen()}
       size="icon"
-      title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+      title={isFullscreen ? t('player.exitFullscreen') : t('player.enterFullscreen')}
       variant="glass"
     >
       {isFullscreen ? <ArrowsIn weight="bold" /> : <ArrowsOut weight="bold" />}

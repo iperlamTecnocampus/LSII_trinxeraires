@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -16,6 +17,7 @@ interface ShareVideoDialogProps {
 }
 
 export function ShareVideoDialog({ videoUrl }: ShareVideoDialogProps) {
+  const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
 
@@ -31,7 +33,7 @@ export function ShareVideoDialog({ videoUrl }: ShareVideoDialogProps) {
       await navigator.clipboard.writeText(videoUrl);
       setCopied(true);
     } catch {
-      setCopyError('Could not copy the link. Please try again.');
+      setCopyError(t('watch.copyLinkError'));
     }
   }
 
@@ -45,25 +47,25 @@ export function ShareVideoDialog({ videoUrl }: ShareVideoDialogProps) {
       }}
     >
       <DialogTrigger render={<Button type="button" variant="secondary" className="rounded-full" />}>
-        Share
+        {t('watch.share')}
       </DialogTrigger>
 
       <DialogContent overlayClassName="supports-backdrop-filter:backdrop-blur-none">
         <DialogHeader>
-          <DialogTitle>Share video</DialogTitle>
-          <DialogDescription>Copy this link to share the video.</DialogDescription>
+          <DialogTitle>{t('watch.shareTitle')}</DialogTitle>
+          <DialogDescription>{t('watch.shareDescription')}</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Input aria-label="Video link" readOnly value={videoUrl} className="min-w-0 flex-1" />
+          <Input aria-label={t('watch.videoLinkAriaLabel')} readOnly value={videoUrl} className="min-w-0 flex-1" />
           <Button type="button" onClick={() => void handleCopy()} className="shrink-0">
-            {copied ? 'Copied!' : 'Copy link'}
+            {copied ? t('watch.copied') : t('watch.copyLink')}
           </Button>
         </div>
 
         {copied && (
           <p className="text-sm text-muted-foreground" role="status">
-            Link copied to clipboard.
+            {t('watch.linkCopied')}
           </p>
         )}
         {copyError && (

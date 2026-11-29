@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useQueryClient, type QueryKey } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@/auth/useAuth';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,7 @@ interface SubscriptionSnapshot {
 export function SubscriptionButton({ username, disabled = false }: SubscriptionButtonProps) {
   const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [optimisticSubscription, setOptimisticSubscription] = useState<{
     username: string;
@@ -75,14 +77,14 @@ export function SubscriptionButton({ username, disabled = false }: SubscriptionB
 
   function handleMutationError(mutationError: unknown) {
     rollback();
-    setError(mutationError instanceof Error ? mutationError.message : 'Could not update this subscription.');
+    setError(mutationError instanceof Error ? mutationError.message : t('subscription.updateError'));
   }
 
   const subscribeMutation = $api.useMutation('post', '/api/users/subscribe', {
     onSuccess: (subscribed) => {
       if (!subscribed) {
         rollback();
-        setError('Could not subscribe to this channel.');
+        setError(t('subscription.subscribeError'));
         return;
       }
       snapshot.current = null;
@@ -161,7 +163,7 @@ export function SubscriptionButton({ username, disabled = false }: SubscriptionB
         onClick={handleToggle}
         disabled={isAuthLoading || isCurrentUserLoading || disabled || isMutationPending || isOwnChannel || !username}
       >
-        {isSubscribed ? 'Unsubscribe' : 'Subscribe'}
+        {isSubscribed ? t('subscription.unsubscribe') : t('subscription.subscribe')}
       </Button>
       {error && (
         <p className="text-sm text-destructive" role="alert">

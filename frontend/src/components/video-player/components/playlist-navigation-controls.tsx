@@ -1,10 +1,12 @@
 import { SkipForwardIcon } from '@phosphor-icons/react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/video-player/components/button';
 import { AssetSourceType, useAssetStore } from '@/hooks/limeplay/use-asset';
 import { usePlaylistStore } from '@/hooks/limeplay/use-playlist';
 
 export function PlaylistNextControl() {
+  const { t } = useTranslation();
   const next = usePlaylistStore((state) => state.next);
   const hasPlaylist = useAssetStore((state) => state.sourceType === AssetSourceType.Playlist);
   const hasNext = usePlaylistStore((state) => {
@@ -16,7 +18,7 @@ export function PlaylistNextControl() {
   if (!hasPlaylist) return null;
 
   return (
-    <Button aria-label="Next video" disabled={!hasNext} onClick={next} size="icon" variant="glass">
+    <Button aria-label={t('player.nextVideo')} disabled={!hasNext} onClick={next} size="icon" variant="glass">
       <SkipForwardIcon weight="fill" />
     </Button>
   );

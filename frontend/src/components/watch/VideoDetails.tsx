@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ interface VideoDetailsProps {
 }
 
 export function VideoDetails({ video, onLikeChanged }: VideoDetailsProps) {
+  const { t } = useTranslation();
   const videoId = video.videoId ?? '';
   const videoUrl = `${window.location.origin}/watch/${encodeURIComponent(videoId)}`;
 
@@ -33,7 +34,7 @@ export function VideoDetails({ video, onLikeChanged }: VideoDetailsProps) {
   const { data: authorData, isLoading: isAuthorLoading } = $api.useQuery('get', '/api/users/{username}', authorQuery, {
     enabled: Boolean(authorUsername),
   });
-  const channelName = video.author?.displayName || video.author?.userName || 'Unknown Channel';
+  const channelName = video.author?.displayName || video.author?.userName || t('watch.unknownChannel');
   const avatarUrl = getImageUrl(video.author?.pictureFid) || 'https://picsum.photos/256';
   const avatarFallback = channelName.charAt(0).toUpperCase();
   const subscriberCount = authorData?.suscribers ?? 0;
@@ -53,7 +54,9 @@ export function VideoDetails({ video, onLikeChanged }: VideoDetailsProps) {
           <div className="min-w-0">
             <p className="truncate font-semibold">{channelName}</p>
 
-            <p className="text-sm text-muted-foreground">{formatCount(subscriberCount)} subscribers</p>
+            <p className="text-sm text-muted-foreground">
+              {t('watch.subscribersCount', { count: subscriberCount, formattedCount: formatCount(subscriberCount) })}
+            </p>
           </div>
 
           {authorUsername && <SubscriptionButton username={authorUsername} disabled={isAuthorLoading} />}

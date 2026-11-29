@@ -2,6 +2,7 @@
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import React, { useImperativeHandle, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 import { MediaReadyState, usePlaybackStore } from '@/hooks/limeplay/use-playback';
@@ -133,17 +134,18 @@ interface ThumbProps extends React.ComponentPropsWithoutRef<typeof SliderPrimiti
 }
 
 export const Thumb = React.forwardRef<HTMLDivElement, ThumbProps>((props, ref) => {
+  const { t } = useTranslation();
   const { className, showVolumeText = true, ...etc } = props;
   const volume = useVolumeStore((state) => state.level);
   const displayValue = Number((volume * 100).toFixed(2));
 
   return (
     <SliderPrimitive.Thumb
-      aria-label="Volume"
+      aria-label={t('player.volume')}
       aria-valuemax={100}
       aria-valuemin={0}
       aria-valuenow={displayValue}
-      aria-valuetext={showVolumeText ? `${displayValue.toString()}% volume` : undefined}
+      aria-valuetext={showVolumeText ? t('player.volumePercent', { value: displayValue.toString() }) : undefined}
       className={cn(
         `
             block size-2 rounded-full bg-primary
