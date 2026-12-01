@@ -63,8 +63,8 @@ services:
       tail -f /dev/null
       "
   trinx_web:
-    image: protube-api
-    container_name: protube_api
+    image: trinx_protube-api
+    container_name: trinx_protube_api
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -84,8 +84,8 @@ services:
       GOOGLE_OAUTH_SECRET: ${GOOGLE_OAUTH_SECRET}
 
   trinx_fileapi:
-    image: file-api
-    container_name: file_api
+    image: trinx_file-api
+    container_name: trinx_file_api
     build:
       context: .
       dockerfile: fileapi/Dockerfile
