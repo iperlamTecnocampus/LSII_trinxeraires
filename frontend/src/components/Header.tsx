@@ -8,6 +8,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Searchbar } from './Searchbar';
+import { ThemeToggle } from './ThemeToggle';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -77,7 +78,7 @@ export function Header() {
             <img
               src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Logo_of_YouTube_(2013-2015).svg/3840px-Logo_of_YouTube_(2013-2015).svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
               alt={t('header.logoAlt')}
-              className="h-10"
+              className="h-10 dark:rounded-md dark:bg-white/95 dark:px-1.5 dark:py-0.5"
             />
           </Link>
 
@@ -86,6 +87,8 @@ export function Header() {
           <Searchbar />
 
           <div className="flex grow"></div>
+
+          <ThemeToggle />
 
           <LanguageSwitcher />
 
