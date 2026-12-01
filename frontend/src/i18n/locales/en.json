@@ -1,0 +1,433 @@
+{
+  "common": {
+    "appName": "ProTube",
+    "loading": "Loading...",
+    "errorOccurred": "An error occurred.",
+    "errorWithMessage": "An error occurred: {{message}}",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "saveChanges": "Save changes",
+    "saving": "Saving...",
+    "uploading": "Uploading…",
+    "checkingSession": "Checking your session…",
+    "checkingSessionShort": "Checking session…",
+    "tryAgain": "Please try again.",
+    "language": "Language",
+    "languages": {
+      "ca": "Català",
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "header": {
+    "logoAlt": "ProTube",
+    "yourProfile": "Your profile",
+    "you": "You",
+    "yourChannel": "Your channel",
+    "settings": "Settings",
+    "logOut": "Log out",
+    "signIn": "Sign in"
+  },
+  "sidebar": {
+    "home": "Home",
+    "likedVideos": "Liked videos",
+    "yourVideos": "Your videos",
+    "subscriptions": "Subscriptions",
+    "loadingSubscriptions": "Loading subscriptions...",
+    "noSubscriptions": "No subscriptions yet"
+  },
+  "search": {
+    "placeholder": "Search videos",
+    "ariaLabel": "Search videos",
+    "submitAriaLabel": "Search",
+    "heading": "Search videos",
+    "resultsHeading": "Search results for “{{query}}”",
+    "enterTerm": "Enter a search term to find videos.",
+    "error": "Could not search videos: {{message}}",
+    "loading": "Searching videos…",
+    "noResults": "No videos found for “{{query}}”."
+  },
+  "home": {
+    "error": "An error occurred: {{message}}"
+  },
+  "login": {
+    "title": "Log in to ProTube",
+    "description": "Continue with one of your existing accounts",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithoutAccount": "Continue without account",
+    "footerNote": "Authentication is handled securely by external providers."
+  },
+  "likedVideos": {
+    "title": "Liked videos",
+    "empty": "No liked videos yet"
+  },
+  "videoCard": {
+    "defaultTitle": "Good video title without clickbait",
+    "defaultChannel": "Username",
+    "viewsCount_one": "{{formattedCount}} view",
+    "viewsCount_other": "{{formattedCount}} views",
+    "defaultViews": "5k",
+    "defaultUploadedAt": "12h ago"
+  },
+  "subscription": {
+    "subscribe": "Subscribe",
+    "unsubscribe": "Unsubscribe",
+    "subscribeError": "Could not subscribe to this channel.",
+    "updateError": "Could not update this subscription."
+  },
+  "watch": {
+    "videoNotFound": "Video not found",
+    "anonymous": "Anonymous",
+    "unknownChannel": "Unknown Channel",
+    "subscribersCount_one": "{{formattedCount}} subscriber",
+    "subscribersCount_other": "{{formattedCount}} subscribers",
+    "relatedVideos": "Related videos",
+    "viewsCount_one": "{{formattedCount}} view",
+    "viewsCount_other": "{{formattedCount}} views",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "likeButton": "Like · {{formattedCount}}",
+    "signInToLikeVideo": "Sign in to like videos",
+    "signInToLikeComment": "Sign in to like comments",
+    "likeVideoError": "Could not like this video. Please try again.",
+    "unlikeVideoError": "Could not remove the like from this video. Please try again.",
+    "likeCommentError": "Could not like this comment. Please try again.",
+    "unlikeCommentError": "Could not remove the like from this comment. Please try again.",
+    "share": "Share",
+    "shareTitle": "Share video",
+    "shareDescription": "Copy this link to share the video.",
+    "videoLinkAriaLabel": "Video link",
+    "copied": "Copied!",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied to clipboard.",
+    "copyLinkError": "Could not copy the link. Please try again.",
+    "commentsCount_one": "{{formattedCount}} comment",
+    "commentsCount_other": "{{formattedCount}} comments",
+    "currentUser": "Current user",
+    "addCommentPlaceholder": "Add a comment...",
+    "posting": "Posting…",
+    "commentButton": "Comment",
+    "signInToCommentLink": "Sign in",
+    "signInToCommentText": "to leave a comment.",
+    "reply": "Reply",
+    "cancelReply": "Cancel reply",
+    "hideReplies": "Hide replies",
+    "viewReplies_one": "View {{count}} reply",
+    "viewReplies_other": "View {{count}} replies",
+    "addReplyPlaceholder": "Add a reply...",
+    "replying": "Replying…",
+    "postReply": "Post reply",
+    "commentFailed": "Comment failed ({{status}}).",
+    "postCommentError": "Failed to post comment.",
+    "replyFailed": "Reply failed ({{status}}).",
+    "postReplyError": "Failed to post reply."
+  },
+  "profile": {
+    "loading": "Loading profile...",
+    "error": "An error has occurred: {{message}}",
+    "notFound": "User not found",
+    "saveError": "Could not save your profile. Please try again.",
+    "userBannerAlt": "{{name}} banner",
+    "defaultUserName": "User",
+    "joined": "Joined {{date}}",
+    "uploadVideo": "Upload video",
+    "editProfile": "Edit profile",
+    "stats": {
+      "subscribers": "subscribers",
+      "videos": "videos",
+      "views": "views"
+    },
+    "tabs": {
+      "videos": "Videos",
+      "about": "About",
+      "activity": "Activity"
+    },
+    "about": {
+      "descriptionTitle": "Description",
+      "noDescription": "This user hasn't written a description yet.",
+      "detailsTitle": "Details",
+      "statsTitle": "Stats",
+      "subscribers": "Subscribers",
+      "totalViews": "Total views",
+      "videos": "Videos",
+      "likesReceived": "Likes received"
+    },
+    "activity": {
+      "empty": "No recent activity."
+    },
+    "editDialog": {
+      "title": "Edit profile",
+      "description": "Update how your channel appears to viewers.",
+      "bannerLabel": "Banner image",
+      "bannerAlt": "Banner",
+      "changeBanner": "Change banner",
+      "uploadingBanner": "Uploading banner…",
+      "pictureLabel": "Profile picture",
+      "uploadingPicture": "Uploading profile picture…",
+      "pictureHint": "Click the image to upload a new one.",
+      "displayNameLabel": "Display name",
+      "descriptionLabel": "Description",
+      "uploadFailed": "{{field}} upload failed: {{message}}"
+    }
+  },
+  "upload": {
+    "title": "Upload video",
+    "subtitle": "Add a new video to your channel",
+    "videoFileTitle": "Video file",
+    "videoUploadFailed": "Video upload failed: {{message}}",
+    "thumbnailUploadFailed": "Thumbnail upload failed: {{message}}",
+    "submissionFailed": "Video submission failed. Please try again.",
+    "summaryTitle": "Upload summary",
+    "summaryVideo": "Video",
+    "noVideoSelected": "No video selected",
+    "summaryThumbnail": "Thumbnail",
+    "noThumbnailSelected": "No thumbnail selected",
+    "summaryTitleLabel": "Title",
+    "noTitle": "No title",
+    "summaryVisibility": "Visibility",
+    "uploadFailedTitle": "Upload failed",
+    "submittedTitle": "Video submitted",
+    "submittedDescription": "Your video and thumbnail were uploaded successfully.",
+    "submitting": "Submitting…",
+    "submitVideo": "Submit video",
+    "dropzone": {
+      "unsupportedFile": "{{fileName}} is not supported. Drop an MP4 video or an image thumbnail.",
+      "uploadingStatus": "Uploading",
+      "selectedStatus": "Selected",
+      "change": "Change",
+      "remove": "Remove",
+      "removeVideoAriaLabel": "Remove selected video",
+      "dropPrompt": "Drop your MP4 video and image thumbnail here",
+      "browsePrompt": "or click to browse for a video",
+      "acceptedFormats": "MP4 video · Any image format for the thumbnail",
+      "uploadingBoth": "Uploading video and thumbnail…",
+      "uploadingVideo": "Uploading video…",
+      "uploadingThumbnail": "Uploading thumbnail…"
+    },
+    "details": {
+      "heading": "Video details",
+      "subheading": "Add information that helps viewers understand your video.",
+      "titleLabel": "Title",
+      "titlePlaceholder": "My new video",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Tell viewers about your video...",
+      "categoryLabel": "Category",
+      "none": "None",
+      "categoriesError": "Could not load categories.",
+      "languageLabel": "Language",
+      "selectLanguage": "Select language",
+      "languages": {
+        "English": "English",
+        "Spanish": "Spanish",
+        "Catalan": "Catalan",
+        "French": "French"
+      }
+    },
+    "thumbnail": {
+      "invalidFile": "Thumbnail must be an image.",
+      "heading": "Thumbnail",
+      "subheading": "Upload an image in any format or drop one in the video dropzone.",
+      "previewAlt": "Selected video thumbnail",
+      "uploaded": "Uploaded",
+      "selected": "Selected",
+      "change": "Change",
+      "remove": "Remove",
+      "removeAriaLabel": "Remove selected thumbnail",
+      "uploadButton": "Upload thumbnail"
+    },
+    "visibility": {
+      "heading": "Visibility",
+      "subheading": "Choose who can watch your video",
+      "public": {
+        "title": "Public",
+        "description": "Everyone can watch your video."
+      },
+      "unlisted": {
+        "title": "Unlisted",
+        "description": "Anyone with the link can watch your video."
+      },
+      "private": {
+        "title": "Private",
+        "description": "Only you can watch your video."
+      }
+    }
+  },
+  "studio": {
+    "title": "Video Studio",
+    "subtitle": "Manage your videos and track their performance",
+    "uploadVideo": "Upload video",
+    "loadErrorTitle": "Could not load studio",
+    "loadErrorDescription": "Please refresh the page or try again later.",
+    "stats": {
+      "videos": "Videos",
+      "views": "Views",
+      "likes": "Likes",
+      "comments": "Comments"
+    },
+    "yourVideos": "Your videos",
+    "searchPlaceholder": "Search your videos",
+    "allCategories": "All categories",
+    "emptyTitle": "No videos uploaded yet",
+    "emptyDescription": "Upload your first video to see statistics here.",
+    "noMatchTitle": "No videos found",
+    "noMatchDescription": "Try changing your search or filters.",
+    "table": {
+      "video": "Video",
+      "categories": "Categories",
+      "views": "Views",
+      "likes": "Likes",
+      "comments": "Comments"
+    },
+    "untitledVideo": "Untitled video",
+    "noDescription": "No description",
+    "actionsAriaLabel": "Actions for {{title}}",
+    "viewStatistics": "View statistics",
+    "editDetails": "Edit details",
+    "watchVideo": "Watch video",
+    "deleteVideo": "Delete video",
+    "deleteDialog": {
+      "title": "Delete video",
+      "confirmPrefix": "Are you sure you want to permanently delete",
+      "confirmSuffix": "This action cannot be undone.",
+      "thisVideo": "this video",
+      "deleteError": "Could not delete this video. Please try again."
+    }
+  },
+  "statistics": {
+    "loadingAriaLabel": "Loading statistics",
+    "backToStudio": "Back to Studio",
+    "loadErrorTitle": "Could not load video statistics",
+    "loadErrorDescription": "The video could not be found or you do not have permission to view its statistics.",
+    "thumbnailAlt": "Video thumbnail",
+    "uploadedDate": "Uploaded {{date}}",
+    "watchVideo": "Watch video",
+    "editVideo": "Edit video",
+    "deleteVideo": "Delete video",
+    "cards": {
+      "totalViews": "Total views",
+      "allRecordedViews": "All recorded views",
+      "authenticatedViews": "Authenticated views",
+      "anonymousViews": "Anonymous views",
+      "percentOfTotal": "{{percent}} of total views",
+      "likes": "Likes",
+      "totalLikes": "Total likes",
+      "comments": "Comments",
+      "totalComments": "Total comments"
+    },
+    "audience": {
+      "title": "Audience breakdown",
+      "description": "Comparison between authenticated accounts and anonymous visitors.",
+      "barAriaLabel": "Audience breakdown bar",
+      "authenticatedTooltip": "Authenticated: {{formattedCount}}",
+      "anonymousTooltip": "Anonymous: {{formattedCount}}",
+      "authenticatedUsers": "Authenticated users:",
+      "anonymousUsers": "Anonymous users:"
+    },
+    "viewsOverTime": {
+      "title": "Views over time",
+      "description": "Daily view counts split by authenticated and anonymous viewers.",
+      "tabs": {
+        "all": "All",
+        "authenticated": "Authenticated",
+        "anonymous": "Anonymous"
+      },
+      "empty": "No views recorded yet.",
+      "tooltip": "{{date}}: {{total}} total ({{auth}} auth, {{anon}} anon)",
+      "table": {
+        "date": "Date",
+        "totalViews": "Total views",
+        "authenticated": "Authenticated",
+        "anonymous": "Anonymous"
+      }
+    }
+  },
+  "editVideo": {
+    "title": "Edit video",
+    "subtitle": "Update your video information",
+    "loadingAriaLabel": "Loading video details",
+    "notFoundTitle": "Video not found",
+    "notFoundDescription": "We could not load this video for editing.",
+    "backToStudio": "Back to Studio",
+    "detailsTitle": "Video details",
+    "detailsDescription": "Update the title and description of your video.",
+    "titleLabel": "Title",
+    "titlePlaceholder": "My video title",
+    "titleRequired": "Title is required.",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Tell viewers about your video...",
+    "descriptionHint": "Describe the contents of your video for viewers.",
+    "previewTitle": "Current thumbnail & categories",
+    "previewDescription": "Preview of the video metadata currently stored.",
+    "thumbnailAlt": "Video thumbnail",
+    "updateError": "Could not update this video."
+  },
+  "player": {
+    "mediaPlayer": "Media player",
+    "retry": "Retry",
+    "playbackRate": "Playback Rate",
+    "enterFullscreen": "Enter fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "nextVideo": "Next video",
+    "openPlaylist": "Open Playlist",
+    "playlist": "Playlist",
+    "playlistPosterAlt": "Playlist item poster",
+    "captions": "Captions",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "enterPip": "Enter Picture-in-Picture",
+    "exitPip": "Exit Picture-in-Picture",
+    "play": "Play",
+    "replay": "Replay",
+    "pause": "Pause",
+    "keyboardShortcut": " (keyboard shortcut {{shortcut}})",
+    "timelineSlider": "Timeline Slider",
+    "elapsed": "Elapsed",
+    "remaining": "Remaining",
+    "duration": "Duration",
+    "seekTo": "Seek To:",
+    "liveLatency": "Live Latency:",
+    "volume": "Volume",
+    "volumePercent": "{{value}}% volume",
+    "errors": {
+      "codeLabel": "Error code: {{code}}",
+      "unknownTitle": "Something went wrong",
+      "unknownDescription": "Something went wrong during playback. Please try again or check your connection.",
+      "abortedTitle": "Playback aborted",
+      "networkTitle": "Unable to connect",
+      "decodeTitle": "Playback error",
+      "formatTitle": "Format not supported",
+      "networkDescription": "There was an issue connecting with the stream. Please check your internet connection and try again.",
+      "playbackDescription": "This content could not be played. Try a different stream or check your connection.",
+      "shakaCategoryDescription": "A {{category}} occurred while loading content. Try a different stream or check your connection.",
+      "shakaCategory": {
+        "1": "Network error",
+        "2": "Text error",
+        "3": "Media error",
+        "4": "Manifest error",
+        "5": "Streaming error",
+        "6": "DRM error",
+        "7": "Player error",
+        "8": "Cast error",
+        "9": "Storage error"
+      },
+      "categoryFallback": "Category {{category}}"
+    }
+  },
+  "time": {
+    "today": "today",
+    "justNow": "just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "weeksAgo_one": "{{count}} week ago",
+    "weeksAgo_other": "{{count}} weeks ago",
+    "monthsAgo_one": "{{count}} month ago",
+    "monthsAgo_other": "{{count}} months ago",
+    "yearsAgo_one": "{{count}} year ago",
+    "yearsAgo_other": "{{count}} years ago"
+  }
+}

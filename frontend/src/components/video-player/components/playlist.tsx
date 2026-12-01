@@ -2,6 +2,7 @@
 
 import { CardsThreeIcon, PlayIcon } from '@phosphor-icons/react';
 import { useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { VideoPlayerAsset } from '@/components/video-player/player';
 
@@ -20,6 +21,7 @@ import { usePlayerStore } from '@/hooks/limeplay/use-player';
 import { usePlaylistStore } from '@/hooks/limeplay/use-playlist';
 
 export function Playlist() {
+  const { t } = useTranslation();
   const currentItem = usePlaylistStore(
     (state) => state.currentItem as null | { id: string; properties: VideoPlayerAsset }
   );
@@ -60,7 +62,7 @@ export function Playlist() {
 
   return (
     <DropdownMenu onOpenChange={setForceIdle}>
-      <Button aria-label="Open Playlist" size="icon" variant="glass" render={<DropdownMenuTrigger />}>
+      <Button aria-label={t('player.openPlaylist')} size="icon" variant="glass" render={<DropdownMenuTrigger />}>
         <CardsThreeIcon weight="fill" />
       </Button>
       <DropdownMenuContent
@@ -72,7 +74,7 @@ export function Playlist() {
         {...dropdownCollisionProps}
       >
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Playlist</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('player.playlist')}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <div className="space-y-1">
             {orderedItems.map((item) => {
@@ -92,7 +94,7 @@ export function Playlist() {
                   <div className="flex w-full items-center gap-3 p-2">
                     <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded-sm">
                       <img
-                        alt={asset.title ?? 'Playlist item poster'}
+                        alt={asset.title ?? t('player.playlistPosterAlt')}
                         className="object-cover"
                         loading="lazy"
                         sizes="80px"

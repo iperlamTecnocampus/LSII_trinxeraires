@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { formatDate } from './format';
 
 // Re-definim el tipus d'activitat temporalment fins que existeixi al backend
@@ -12,11 +13,12 @@ interface ProfileActivityListProps {
 }
 
 export function ProfileActivityList({ items }: ProfileActivityListProps) {
+  const { t } = useTranslation();
   // Si items és undefined, ho fallbackejem a array buit
   const safeItems = items || [];
 
   if (safeItems.length === 0) {
-    return <p className="py-16 text-center text-muted-foreground">No recent activity.</p>;
+    return <p className="py-16 text-center text-muted-foreground">{t('profile.activity.empty')}</p>;
   }
 
   return (

@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { MediaReadyState, usePlaybackStore } from '@/hooks/limeplay/use-playback';
@@ -14,6 +15,7 @@ export interface MuteControlProps extends React.ButtonHTMLAttributes<HTMLButtonE
 export type MuteControlPropsDocs = Pick<MuteControlProps, 'asChild' | 'render' | 'shortcut'>;
 
 export const MuteControl = React.forwardRef<HTMLButtonElement, MuteControlProps>((props, forwardedRef) => {
+  const { t } = useTranslation();
   const readyState = usePlaybackStore((state) => state.readyState);
   const muted = useVolumeStore((state) => state.muted);
   const toggleMute = useVolumeStore((state) => state.toggleMute);
@@ -41,8 +43,8 @@ export const MuteControl = React.forwardRef<HTMLButtonElement, MuteControlProps>
   const isDisabled = readyState < MediaReadyState.HAVE_METADATA || userDisabled;
 
   const getDefaultAriaLabel = () => {
-    const shortcutText = shortcut ? ` (keyboard shortcut ${shortcut})` : '';
-    const label = muted ? 'Unmute' : 'Mute';
+    const shortcutText = shortcut ? t('player.keyboardShortcut', { shortcut }) : '';
+    const label = muted ? t('player.unmute') : t('player.mute');
     return `${label}${shortcutText}`;
   };
 

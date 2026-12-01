@@ -1,9 +1,11 @@
 import { useSearchParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { VideoGrid } from '../components/VideoGrid';
 import { $api } from '../lib/api';
 
 export function SearchResults() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const query = searchParams.get('query')?.trim() ?? '';
   const { data, error, isLoading } = $api.useQuery(
@@ -15,15 +17,17 @@ export function SearchResults() {
 
   return (
     <section>
-      <h1 className="mb-4 text-xl font-semibold">{query ? `Search results for “${query}”` : 'Search videos'}</h1>
+      <h1 className="mb-4 text-xl font-semibold">
+        {query ? t('search.resultsHeading', { query }) : t('search.heading')}
+      </h1>
       {!query ? (
-        <p>Enter a search term to find videos.</p>
+        <p>{t('search.enterTerm')}</p>
       ) : error ? (
-        <p role="alert">Could not search videos: {error.message}</p>
+        <p role="alert">{t('search.error', { message: error.message })}</p>
       ) : isLoading ? (
-        <p role="status">Searching videos…</p>
+        <p role="status">{t('search.loading')}</p>
       ) : data?.length === 0 ? (
-        <p>No videos found for “{query}”.</p>
+        <p>{t('search.noResults', { query })}</p>
       ) : (
         <VideoGrid videos={data ?? []} />
       )}

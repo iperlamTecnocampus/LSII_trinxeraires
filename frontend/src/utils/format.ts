@@ -1,24 +1,26 @@
+import i18n from '@/i18n';
+
 export function timeAgo(date: string | Date): string {
   const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
 
-  if (seconds < 60) return 'just now';
+  if (seconds < 60) return i18n.t('time.justNow');
 
   const intervals = [
-    { label: 'year', seconds: 31536000 },
-    { label: 'month', seconds: 2592000 },
-    { label: 'week', seconds: 604800 },
-    { label: 'day', seconds: 86400 },
-    { label: 'hour', seconds: 3600 },
-    { label: 'minute', seconds: 60 },
-  ];
+    { key: 'time.yearsAgo', seconds: 31536000 },
+    { key: 'time.monthsAgo', seconds: 2592000 },
+    { key: 'time.weeksAgo', seconds: 604800 },
+    { key: 'time.daysAgo', seconds: 86400 },
+    { key: 'time.hoursAgo', seconds: 3600 },
+    { key: 'time.minutesAgo', seconds: 60 },
+  ] as const;
 
   for (const interval of intervals) {
     const count = Math.floor(seconds / interval.seconds);
 
     if (count >= 1) {
-      return `${count} ${interval.label}${count > 1 ? 's' : ''} ago`;
+      return i18n.t(interval.key, { count });
     }
   }
 
-  return 'just now';
+  return i18n.t('time.justNow');
 }

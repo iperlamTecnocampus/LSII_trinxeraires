@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { $api } from '../lib/api';
 
 function CategoryBadge({ children, url }: { children: ReactNode; url: string }) {
@@ -14,9 +15,10 @@ function CategoryBadge({ children, url }: { children: ReactNode; url: string }) 
 }
 
 export function CategoryList() {
+  const { t } = useTranslation();
   const { data, error, isLoading } = $api.useQuery('get', '/api/categories/');
 
-  if (error) return `An error occured: ${error.message}`;
+  if (error) return t('home.error', { message: error.message });
 
   if (isLoading) {
     return;

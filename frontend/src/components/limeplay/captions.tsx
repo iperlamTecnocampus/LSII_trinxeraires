@@ -1,6 +1,7 @@
 import { composeRefs } from '@radix-ui/react-compose-refs';
 import { Slot } from '@radix-ui/react-slot';
 import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,7 @@ export interface CaptionsControlProps extends React.ButtonHTMLAttributes<HTMLBut
 export type CaptionsControlPropsDocs = Pick<CaptionsControlProps, 'asChild' | 'render' | 'shortcut'>;
 
 export const CaptionsControl = React.forwardRef<HTMLButtonElement, CaptionsControlProps>((props, forwardedRef) => {
+  const { t } = useTranslation();
   const textTracks = useCaptionsStore((state) => state.tracks);
   const { toggleVisibility } = useCaptions();
 
@@ -50,8 +52,8 @@ export const CaptionsControl = React.forwardRef<HTMLButtonElement, CaptionsContr
   const isDisabled = !textTracks || textTracks.length === 0 || userDisabled;
 
   const getDefaultAriaLabel = () => {
-    const shortcutText = shortcut ? ` (keyboard shortcut ${shortcut})` : '';
-    return `Captions${shortcutText}`;
+    const shortcutText = shortcut ? t('player.keyboardShortcut', { shortcut }) : '';
+    return `${t('player.captions')}${shortcutText}`;
   };
 
   return (

@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { MediaReadyState, usePlaybackStore } from '@/hooks/limeplay/use-playback';
@@ -19,6 +20,7 @@ interface PlaybackControlProps extends React.ButtonHTMLAttributes<HTMLButtonElem
 }
 
 export const PlaybackControl = React.forwardRef<HTMLButtonElement, PlaybackControlProps>((props, forwardedRef) => {
+  const { t } = useTranslation();
   const status = usePlaybackStore((state) => state.status);
   const readyState = usePlaybackStore((state) => state.readyState);
   const togglePaused = usePlaybackStore((state) => state.togglePaused);
@@ -46,11 +48,11 @@ export const PlaybackControl = React.forwardRef<HTMLButtonElement, PlaybackContr
   const isDisabled = readyState < MediaReadyState.HAVE_CURRENT_DATA || userDisabled;
 
   const getDefaultAriaLabel = () => {
-    const shortcutText = shortcut ? ` (keyboard shortcut ${shortcut})` : '';
+    const shortcutText = shortcut ? t('player.keyboardShortcut', { shortcut }) : '';
     const labels = {
-      default: 'Play',
-      ended: 'Replay',
-      playing: 'Pause',
+      default: t('player.play'),
+      ended: t('player.replay'),
+      playing: t('player.pause'),
     };
 
     const label = status === 'ended' ? labels.ended : status === 'playing' ? labels.playing : labels.default;

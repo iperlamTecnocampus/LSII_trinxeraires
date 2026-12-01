@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -16,7 +17,7 @@ interface VideoDetailsFormProps {
   onLanguageChange: (value: string) => void;
 }
 
-const languages = ['English', 'Spanish', 'Catalan', 'French'];
+const languages = ['English', 'Spanish', 'Catalan', 'French'] as const;
 const NO_CATEGORY_VALUE = '__no_category__';
 
 export function VideoDetailsForm({
@@ -32,19 +33,21 @@ export function VideoDetailsForm({
   onCategoryChange,
   onLanguageChange,
 }: VideoDetailsFormProps) {
+  const { t } = useTranslation();
+
   return (
     <section>
       <div className="mb-4">
-        <h3 className="font-semibold">Video details</h3>
+        <h3 className="font-semibold">{t('upload.details.heading')}</h3>
 
-        <p className="text-sm text-muted-foreground">Add information that helps viewers understand your video.</p>
+        <p className="text-sm text-muted-foreground">{t('upload.details.subheading')}</p>
       </div>
 
       <div className="flex flex-col gap-5">
         <div>
           <div className="mb-2 flex items-center justify-between gap-4">
             <label htmlFor="video-title" className="text-sm font-medium">
-              Title
+              {t('upload.details.titleLabel')}
             </label>
 
             <span className="text-xs text-muted-foreground">{title.length}/100</span>
@@ -54,20 +57,20 @@ export function VideoDetailsForm({
             id="video-title"
             value={title}
             maxLength={100}
-            placeholder="My new video"
+            placeholder={t('upload.details.titlePlaceholder')}
             onChange={(event) => onTitleChange(event.target.value)}
           />
         </div>
 
         <div>
           <label htmlFor="video-description" className="mb-2 block text-sm font-medium">
-            Description
+            {t('upload.details.descriptionLabel')}
           </label>
 
           <Textarea
             id="video-description"
             value={description}
-            placeholder="Tell viewers about your video..."
+            placeholder={t('upload.details.descriptionPlaceholder')}
             className="min-h-36 resize-y"
             onChange={(event) => onDescriptionChange(event.target.value)}
           />
@@ -75,7 +78,7 @@ export function VideoDetailsForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-2 block text-sm font-medium">Category</label>
+            <label className="mb-2 block text-sm font-medium">{t('upload.details.categoryLabel')}</label>
 
             <Select
               value={category || NO_CATEGORY_VALUE}
@@ -87,17 +90,17 @@ export function VideoDetailsForm({
               }}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="None">
+                <SelectValue placeholder={t('upload.details.none')}>
                   {(value: string | null) =>
                     value === NO_CATEGORY_VALUE
-                      ? 'None'
-                      : (categories.find((item) => item.id === value)?.name ?? 'None')
+                      ? t('upload.details.none')
+                      : (categories.find((item) => item.id === value)?.name ?? t('upload.details.none'))
                   }
                 </SelectValue>
               </SelectTrigger>
 
               <SelectContent>
-                <SelectItem value={NO_CATEGORY_VALUE}>None</SelectItem>
+                <SelectItem value={NO_CATEGORY_VALUE}>{t('upload.details.none')}</SelectItem>
                 {categories.map((item) => (
                   <SelectItem key={item.id} value={item.id}>
                     {item.name}
@@ -105,11 +108,11 @@ export function VideoDetailsForm({
                 ))}
               </SelectContent>
             </Select>
-            {categoriesError && <p className="mt-1 text-xs text-destructive">Could not load categories.</p>}
+            {categoriesError && <p className="mt-1 text-xs text-destructive">{t('upload.details.categoriesError')}</p>}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium">Language</label>
+            <label className="mb-2 block text-sm font-medium">{t('upload.details.languageLabel')}</label>
 
             <Select
               value={language}
@@ -120,13 +123,18 @@ export function VideoDetailsForm({
               }}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select language" />
+                <SelectValue placeholder={t('upload.details.selectLanguage')}>
+                  {(value: string | null) => {
+                    const lang = languages.find((item) => item === value);
+                    return lang ? t(`upload.details.languages.${lang}`) : t('upload.details.selectLanguage');
+                  }}
+                </SelectValue>
               </SelectTrigger>
 
               <SelectContent>
                 {languages.map((item) => (
                   <SelectItem key={item} value={item}>
-                    {item}
+                    {t(`upload.details.languages.${item}`)}
                   </SelectItem>
                 ))}
               </SelectContent>

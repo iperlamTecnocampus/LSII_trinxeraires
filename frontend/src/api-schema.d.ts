@@ -76,6 +76,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/videos/{id}/views': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Add a view to a video
+     * @description Records a view for a specific video and returns its updated view count.
+     */
+    post: operations['addView'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/videos/{id}/comments': {
     parameters: {
       query?: never;
@@ -246,6 +266,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/videos/studio': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get video studio summary
+     * @description Retrieves account-level video totals and the authenticated user's uploaded videos.
+     */
+    get: operations['getStudioStats'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/videos/{id}/stats': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get video statistics
+     * @description Retrieves total, authenticated, anonymous, and time-series view statistics for a video owned by the authenticated user.
+     */
+    get: operations['getVideoStatistics'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/users/{username}': {
     parameters: {
       query?: never;
@@ -352,6 +412,47 @@ export interface components {
       /** Format: int64 */
       views?: number;
       likedByCurrentUser?: boolean;
+    };
+    StudioStatsDTO: {
+      /** Format: int64 */
+      totalVideos?: number;
+      /** Format: int64 */
+      totalViews?: number;
+      /** Format: int64 */
+      totalLikes?: number;
+      /** Format: int64 */
+      totalComments?: number;
+      videos?: components['schemas']['VideoInfoDTO'][];
+    };
+    ViewsOverTimeDTO: {
+      /** Format: date */
+      date?: string;
+      /** Format: int64 */
+      totalViews?: number;
+      /** Format: int64 */
+      authenticatedViews?: number;
+      /** Format: int64 */
+      anonymousViews?: number;
+    };
+    VideoStatisticsDTO: {
+      /** Format: uuid */
+      videoId?: string;
+      title?: string;
+      description?: string;
+      thumbnailFid?: string;
+      /** Format: date-time */
+      uploadedAt?: string;
+      /** Format: int64 */
+      totalViews?: number;
+      /** Format: int64 */
+      authenticatedViews?: number;
+      /** Format: int64 */
+      anonymousViews?: number;
+      /** Format: int64 */
+      likes?: number;
+      /** Format: int64 */
+      comments?: number;
+      viewsOverTime?: components['schemas']['ViewsOverTimeDTO'][];
     };
     VideoUserDTO: {
       pictureFid?: string;
@@ -575,6 +676,39 @@ export interface operations {
         };
         content: {
           '*/*': boolean;
+        };
+      };
+      /** @description User or Video not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  addView: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Unique UUID of the viewed video
+         * @example 123e4567-e89b-12d3-a456-426614174000
+         */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description View recorded successfully */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': number;
         };
       };
       /** @description User or Video not found */
@@ -964,6 +1098,66 @@ export interface operations {
         content: {
           '*/*': components['schemas']['VideoInfoDTO'][];
         };
+      };
+    };
+  };
+  getStudioStats: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Studio summary successfully retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['StudioStatsDTO'];
+        };
+      };
+    };
+  };
+  getVideoStatistics: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Unique UUID of the video
+         * @example 123e4567-e89b-12d3-a456-426614174000
+         */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Video statistics successfully retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['VideoStatisticsDTO'];
+        };
+      };
+      /** @description Not the owner of this video */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Video not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

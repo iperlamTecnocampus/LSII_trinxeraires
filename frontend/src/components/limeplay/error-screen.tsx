@@ -3,28 +3,42 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item';
+import i18n from '@/i18n';
 import { cn } from '@/lib/utils';
 
-const MEDIA_ERROR_MAP: Partial<Record<number, { code: string; title: string }>> = {
-  1: { code: 'MEDIA_ERR_ABORTED', title: 'Playback aborted' },
-  2: { code: 'MEDIA_ERR_NETWORK', title: 'Unable to connect' },
-  3: { code: 'MEDIA_ERR_DECODE', title: 'Playback error' },
-  4: { code: 'MEDIA_ERR_SRC_NOT_SUPPORTED', title: 'Format not supported' },
+const MEDIA_ERROR_MAP: Partial<
+  Record<
+    number,
+    {
+      code: string;
+      titleKey:
+        | 'player.errors.abortedTitle'
+        | 'player.errors.networkTitle'
+        | 'player.errors.decodeTitle'
+        | 'player.errors.formatTitle';
+    }
+  >
+> = {
+  1: { code: 'MEDIA_ERR_ABORTED', titleKey: 'player.errors.abortedTitle' },
+  2: { code: 'MEDIA_ERR_NETWORK', titleKey: 'player.errors.networkTitle' },
+  3: { code: 'MEDIA_ERR_DECODE', titleKey: 'player.errors.decodeTitle' },
+  4: { code: 'MEDIA_ERR_SRC_NOT_SUPPORTED', titleKey: 'player.errors.formatTitle' },
 };
 
-const SHAKA_CATEGORY_MAP: Record<number, string> = {
-  1: 'Network error',
-  2: 'Text error',
-  3: 'Media error',
-  4: 'Manifest error',
-  5: 'Streaming error',
-  6: 'DRM error',
-  7: 'Player error',
-  8: 'Cast error',
-  9: 'Storage error',
-};
+const SHAKA_CATEGORY_KEY_MAP = {
+  1: 'player.errors.shakaCategory.1',
+  2: 'player.errors.shakaCategory.2',
+  3: 'player.errors.shakaCategory.3',
+  4: 'player.errors.shakaCategory.4',
+  5: 'player.errors.shakaCategory.5',
+  6: 'player.errors.shakaCategory.6',
+  7: 'player.errors.shakaCategory.7',
+  8: 'player.errors.shakaCategory.8',
+  9: 'player.errors.shakaCategory.9',
+} as const;
 
 const SHAKA_DOCS_BASE = 'https://shaka-player-demo.appspot.com/docs/api/shaka.util.Error.html';
 
@@ -54,6 +68,7 @@ interface MediaErrorLike {
 
 export const ErrorScreen = React.forwardRef<HTMLDivElement, ErrorScreenProps>(
   ({ children, className, description, error, message, ...props }, ref) => {
+    const { t } = useTranslation();
     const details = getErrorDetails(error);
 
     return (
@@ -93,7 +108,7 @@ export const ErrorScreen = React.forwardRef<HTMLDivElement, ErrorScreenProps>(
                 sm:text-sm
               `}
             >
-              Error code: {details.code}
+              {t('player.errors.codeLabel', { code: details.code })}
             </ItemDescription>
             <ItemDescription
               className={`
@@ -115,8 +130,8 @@ export function getErrorDetails(error: unknown): ErrorDetails {
   if (!error) {
     return {
       code: 'ERR_UNKNOWN',
-      description: 'Something went wrong during playback. Please try again or check your connection.',
-      title: 'Something went wrong',
+      description: i18n.t('player.errors.unknownDescription'),
+      title: i18n.t('player.errors.unknownTitle'),
     };
   }
 
@@ -126,31 +141,32 @@ export function getErrorDetails(error: unknown): ErrorDetails {
     return {
       code: mapped?.code ?? `MEDIA_ERR_${error.code}`,
       description:
-        error.code === 2
-          ? 'There was an issue connecting with the stream. Please check your internet connection and try again.'
-          : 'This content could not be played. Try a different stream or check your connection.',
-      title: mapped?.title ?? 'Playback error',
+        error.code === 2 ? i18n.t('player.errors.networkDescription') : i18n.t('player.errors.playbackDescription'),
+      title: mapped ? i18n.t(mapped.titleKey) : i18n.t('player.errors.decodeTitle'),
     };
   }
 
   if (isShakaError(error)) {
-    const categoryLabel = SHAKA_CATEGORY_MAP[error.category] ?? `Category ${error.category}`;
+    const categoryKey = SHAKA_CATEGORY_KEY_MAP[error.category as keyof typeof SHAKA_CATEGORY_KEY_MAP];
+    const categoryLabel = categoryKey
+      ? i18n.t(categoryKey)
+      : i18n.t('player.errors.categoryFallback', { category: error.category });
     const isNetwork = error.category === 1;
 
     return {
       code: `SHAKA-${error.category}_${error.code}`,
       description: isNetwork
-        ? 'There was an issue connecting with the stream. Please check your internet connection and try again.'
-        : `A ${categoryLabel.toLowerCase()} occurred while loading content. Try a different stream or check your connection.`,
+        ? i18n.t('player.errors.networkDescription')
+        : i18n.t('player.errors.shakaCategoryDescription', { category: categoryLabel.toLowerCase() }),
       shakaDocsUrl: `${SHAKA_DOCS_BASE}#:~:text=${error.code}`,
-      title: isNetwork ? 'Unable to connect' : categoryLabel,
+      title: isNetwork ? i18n.t('player.errors.networkTitle') : categoryLabel,
     };
   }
 
   return {
     code: 'ERR_PLAYBACK',
-    description: 'This content could not be played. Try a different stream or check your connection.',
-    title: 'Playback error',
+    description: i18n.t('player.errors.playbackDescription'),
+    title: i18n.t('player.errors.decodeTitle'),
   };
 }
 

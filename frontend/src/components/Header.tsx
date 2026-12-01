@@ -1,10 +1,12 @@
 import { Link, useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Logout01Icon } from '@hugeicons/core-free-icons';
 
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Searchbar } from './Searchbar';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import {
@@ -22,22 +24,25 @@ import type { CurrentUser } from '@/lib/api';
 function AvatarMenu({ user }: { user: CurrentUser }) {
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const { t } = useTranslation();
   const avatarSrc = getImageUrl(user.pictureFid) || null;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="rounded-full p-0">
         <Avatar className="cursor-pointer">
-          <AvatarImage src={avatarSrc} alt={user.displayName || user.userName || 'Your profile'} />
-          <AvatarFallback>{(user.displayName || user.userName || 'You').slice(0, 2).toUpperCase()}</AvatarFallback>
+          <AvatarImage src={avatarSrc} alt={user.displayName || user.userName || t('header.yourProfile')} />
+          <AvatarFallback>
+            {(user.displayName || user.userName || t('header.you')).slice(0, 2).toUpperCase()}
+          </AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuItem render={<Link to="/profile" />}>Your channel</DropdownMenuItem>
+          <DropdownMenuItem render={<Link to="/profile" />}>{t('header.yourChannel')}</DropdownMenuItem>
 
-          <DropdownMenuItem render={<Link to="/settings" />}>Settings</DropdownMenuItem>
+          <DropdownMenuItem render={<Link to="/settings" />}>{t('header.settings')}</DropdownMenuItem>
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
@@ -50,7 +55,7 @@ function AvatarMenu({ user }: { user: CurrentUser }) {
           }}
         >
           <HugeiconsIcon icon={Logout01Icon} size={18} />
-          Log out
+          {t('header.logOut')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -60,6 +65,7 @@ function AvatarMenu({ user }: { user: CurrentUser }) {
 export function Header() {
   const { user, isLoading } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <header className="bg-card sticky top-0 z-50 border-b w-full h-fit">
@@ -70,7 +76,7 @@ export function Header() {
           <Link to="/">
             <img
               src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Logo_of_YouTube_(2013-2015).svg/3840px-Logo_of_YouTube_(2013-2015).svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
-              alt="logo"
+              alt={t('header.logoAlt')}
               className="h-10"
             />
           </Link>
@@ -81,15 +87,17 @@ export function Header() {
 
           <div className="flex grow"></div>
 
+          <LanguageSwitcher />
+
           {isLoading ? (
             <Button type="button" variant="outline" disabled>
-              Checking session…
+              {t('common.checkingSessionShort')}
             </Button>
           ) : user ? (
             <AvatarMenu user={user} />
           ) : (
             <Button type="button" variant="outline" onClick={() => navigate('/login')}>
-              Sign in
+              {t('header.signIn')}
             </Button>
           )}
         </div>

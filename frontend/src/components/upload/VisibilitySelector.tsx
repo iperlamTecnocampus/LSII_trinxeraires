@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
@@ -8,35 +9,17 @@ interface VisibilitySelectorProps {
   onChange: (value: Visibility) => void;
 }
 
-const options: {
-  value: Visibility;
-  title: string;
-  description: string;
-}[] = [
-  {
-    value: 'public',
-    title: 'Public',
-    description: 'Everyone can watch your video.',
-  },
-  {
-    value: 'unlisted',
-    title: 'Unlisted',
-    description: 'Anyone with the link can watch your video.',
-  },
-  {
-    value: 'private',
-    title: 'Private',
-    description: 'Only you can watch your video.',
-  },
-];
+const visibilityValues: Visibility[] = ['public', 'unlisted', 'private'];
 
 export function VisibilitySelector({ value, onChange }: VisibilitySelectorProps) {
+  const { t } = useTranslation();
+
   return (
     <section>
       <div className="mb-3">
-        <h3 className="font-semibold">Visibility</h3>
+        <h3 className="font-semibold">{t('upload.visibility.heading')}</h3>
 
-        <p className="text-sm text-muted-foreground">Choose who can watch your video</p>
+        <p className="text-sm text-muted-foreground">{t('upload.visibility.subheading')}</p>
       </div>
 
       <RadioGroup
@@ -44,20 +27,22 @@ export function VisibilitySelector({ value, onChange }: VisibilitySelectorProps)
         onValueChange={(newValue) => onChange(newValue as Visibility)}
         className="flex flex-col gap-3"
       >
-        {options.map((option) => {
-          const id = `visibility-${option.value}`;
+        {visibilityValues.map((optionValue) => {
+          const id = `visibility-${optionValue}`;
 
           return (
             <div
-              key={option.value}
+              key={optionValue}
               className="flex items-start gap-3 rounded-lg border p-4 transition-colors hover:bg-muted/50"
             >
-              <RadioGroupItem id={id} value={option.value} className="mt-1" />
+              <RadioGroupItem id={id} value={optionValue} className="mt-1" />
 
               <Label htmlFor={id} className="flex cursor-pointer flex-col items-start gap-1">
-                <span className="font-medium">{option.title}</span>
+                <span className="font-medium">{t(`upload.visibility.${optionValue}.title`)}</span>
 
-                <span className="text-sm font-normal text-muted-foreground">{option.description}</span>
+                <span className="text-sm font-normal text-muted-foreground">
+                  {t(`upload.visibility.${optionValue}.description`)}
+                </span>
               </Label>
             </div>
           );

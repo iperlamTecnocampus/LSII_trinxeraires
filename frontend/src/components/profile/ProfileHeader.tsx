@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Calendar03Icon, Edit02Icon } from '@hugeicons/core-free-icons';
+import { useTranslation } from 'react-i18next';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -20,6 +21,7 @@ interface ProfileHeaderProps {
 
 export function ProfileHeader({ profile, onEdit }: ProfileHeaderProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const bannerSrc = getImageUrl(profile.bannerFid);
   const pictureSrc = getImageUrl(profile.pictureFid);
 
@@ -29,7 +31,9 @@ export function ProfileHeader({ profile, onEdit }: ProfileHeaderProps) {
         {bannerSrc && (
           <img
             src={bannerSrc}
-            alt={`${profile.displayName || profile.userName || 'User'} banner`}
+            alt={t('profile.userBannerAlt', {
+              name: profile.displayName || profile.userName || t('profile.defaultUserName'),
+            })}
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
@@ -55,7 +59,7 @@ export function ProfileHeader({ profile, onEdit }: ProfileHeaderProps) {
             {profile.joinDate && (
               <span className="flex items-center gap-1">
                 <HugeiconsIcon icon={Calendar03Icon} size={14} />
-                Joined {formatDate(profile.joinDate)}
+                {t('profile.joined', { date: formatDate(profile.joinDate) })}
               </span>
             )}
           </div>
@@ -75,12 +79,12 @@ export function ProfileHeader({ profile, onEdit }: ProfileHeaderProps) {
               size="lg"
               onClick={() => navigate('/upload')}
             >
-              Upload video
+              {t('profile.uploadVideo')}
             </Button>
 
             <Button type="button" onClick={onEdit} className="w-full rounded-full md:w-auto" size="lg">
               <HugeiconsIcon icon={Edit02Icon} size={18} />
-              Edit profile
+              {t('profile.editProfile')}
             </Button>
           </div>
         )}

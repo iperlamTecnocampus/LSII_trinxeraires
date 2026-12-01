@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Camera01Icon } from '@hugeicons/core-free-icons';
@@ -55,6 +56,7 @@ export function EditProfileDialog({
   saveError,
   onSave,
 }: EditProfileDialogProps) {
+  const { t } = useTranslation();
   const [draft, setDraft] = useState<UserDTO>(profile);
   const [picturePreview, setPicturePreview] = useState<string | null>(null);
   const [bannerPreview, setBannerPreview] = useState<string | null>(null);
@@ -126,9 +128,13 @@ export function EditProfileDialog({
       }
     } catch (error) {
       if (requestId === requestIds.current[field]) {
-        const imageName = field === 'pictureFid' ? 'Profile picture' : 'Banner image';
-        const message = error instanceof Error ? error.message : 'Please try again.';
-        setUploadErrors((current) => ({ ...current, [field]: `${imageName} upload failed: ${message}` }));
+        const imageName =
+          field === 'pictureFid' ? t('profile.editDialog.pictureLabel') : t('profile.editDialog.bannerLabel');
+        const message = error instanceof Error ? error.message : t('common.tryAgain');
+        setUploadErrors((current) => ({
+          ...current,
+          [field]: t('profile.editDialog.uploadFailed', { field: imageName, message }),
+        }));
       }
     } finally {
       if (requestId === requestIds.current[field]) {
@@ -159,24 +165,24 @@ export function EditProfileDialog({
     >
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Update how your channel appears to viewers.</DialogDescription>
+          <DialogTitle>{t('profile.editDialog.title')}</DialogTitle>
+          <DialogDescription>{t('profile.editDialog.description')}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-5">
           {/* Banner image upload section */}
           <div>
-            <Label className="mb-2 block">Banner image</Label>
+            <Label className="mb-2 block">{t('profile.editDialog.bannerLabel')}</Label>
             <label className="group relative block aspect-[4/1] cursor-pointer overflow-hidden rounded-xl bg-muted">
               {bannerSrc ? (
-                <img src={bannerSrc} alt="Banner" className="h-full w-full object-cover" />
+                <img src={bannerSrc} alt={t('profile.editDialog.bannerAlt')} className="h-full w-full object-cover" />
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-muted to-primary/10" />
               )}
 
               <span className="absolute inset-0 flex items-center justify-center gap-2 bg-black/60 text-sm font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
                 <HugeiconsIcon icon={Camera01Icon} size={18} />
-                Change banner
+                {t('profile.editDialog.changeBanner')}
               </span>
 
               <input
@@ -186,7 +192,9 @@ export function EditProfileDialog({
                 onChange={(event) => void handleImageChange('bannerFid', event)}
               />
             </label>
-            {uploading.bannerFid && <p className="mt-1 text-xs text-muted-foreground">Uploading banner…</p>}
+            {uploading.bannerFid && (
+              <p className="mt-1 text-xs text-muted-foreground">{t('profile.editDialog.uploadingBanner')}</p>
+            )}
           </div>
 
           <div className="flex items-center gap-4">
@@ -209,15 +217,15 @@ export function EditProfileDialog({
             </label>
 
             <div className="text-sm">
-              <p className="font-semibold">Profile picture</p>
+              <p className="font-semibold">{t('profile.editDialog.pictureLabel')}</p>
               <p className="text-muted-foreground">
-                {uploading.pictureFid ? 'Uploading profile picture…' : 'Click the image to upload a new one.'}
+                {uploading.pictureFid ? t('profile.editDialog.uploadingPicture') : t('profile.editDialog.pictureHint')}
               </p>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="name">Display name</Label>
+            <Label htmlFor="name">{t('profile.editDialog.displayNameLabel')}</Label>
             {}
             <Input
               id="name"
@@ -227,7 +235,7 @@ export function EditProfileDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">{t('profile.editDialog.descriptionLabel')}</Label>
             <Textarea
               id="description"
               rows={3}
@@ -250,11 +258,11 @@ export function EditProfileDialog({
 
         <DialogFooter className="gap-2">
           <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={isSaving || isUploading}>
-            Cancel
+            {t('common.cancel')}
           </Button>
 
           <Button disabled={!canSubmit} onClick={() => onSave(draft)}>
-            {isSaving ? 'Saving...' : isUploading ? 'Uploading…' : 'Save changes'}
+            {isSaving ? t('common.saving') : isUploading ? t('common.uploading') : t('common.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

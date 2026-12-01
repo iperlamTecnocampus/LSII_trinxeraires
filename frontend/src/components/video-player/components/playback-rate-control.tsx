@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import * as Select from '@/components/ui/select';
 import * as PlaybackRate from '@/components/limeplay/playback-rate';
@@ -6,6 +7,8 @@ import * as PlaybackRate from '@/components/limeplay/playback-rate';
 import { Button } from './button';
 
 export function PlaybackRateControl() {
+  const { t } = useTranslation();
+
   return (
     <PlaybackRate.SelectRoot>
       <Button
@@ -30,7 +33,7 @@ export function PlaybackRateControl() {
         } as React.ComponentProps<typeof Select.SelectContent>)}
       >
         <PlaybackRate.SelectGroup className={`tracking-wider`}>
-          <Select.SelectLabel className="whitespace-nowrap">Playback Rate</Select.SelectLabel>
+          <Select.SelectLabel className="whitespace-nowrap">{t('player.playbackRate')}</Select.SelectLabel>
         </PlaybackRate.SelectGroup>
       </Select.SelectContent>
     </PlaybackRate.SelectRoot>
