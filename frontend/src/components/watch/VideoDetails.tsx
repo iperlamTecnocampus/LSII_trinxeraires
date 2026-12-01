@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -46,16 +47,36 @@ export function VideoDetails({ video, onLikeChanged }: VideoDetailsProps) {
 
       <div className="mt-4 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex items-center gap-3">
-          <Avatar className="h-10 w-10">
-            <AvatarImage src={avatarUrl} alt={channelName} />
-            <AvatarFallback>{avatarFallback}</AvatarFallback>
-          </Avatar>
+          {authorUsername ? (
+            <Link
+              to={`/profile/${encodeURIComponent(authorUsername)}`}
+              className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={avatarUrl} alt={channelName} />
+                <AvatarFallback>{avatarFallback}</AvatarFallback>
+              </Avatar>
 
-          <div className="min-w-0">
-            <p className="truncate font-semibold">{channelName}</p>
+              <div className="min-w-0">
+                <p className="truncate font-semibold">{channelName}</p>
 
-            <p className="text-sm text-muted-foreground">{formatCount(subscriberCount)} subscribers</p>
-          </div>
+                <p className="text-sm text-muted-foreground">{formatCount(subscriberCount)} subscribers</p>
+              </div>
+            </Link>
+          ) : (
+            <>
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={avatarUrl} alt={channelName} />
+                <AvatarFallback>{avatarFallback}</AvatarFallback>
+              </Avatar>
+
+              <div className="min-w-0">
+                <p className="truncate font-semibold">{channelName}</p>
+
+                <p className="text-sm text-muted-foreground">{formatCount(subscriberCount)} subscribers</p>
+              </div>
+            </>
+          )}
 
           {authorUsername && <SubscriptionButton username={authorUsername} disabled={isAuthorLoading} />}
         </div>

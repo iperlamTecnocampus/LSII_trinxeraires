@@ -21,6 +21,14 @@ jest.mock('@/components/SubscriptionButton', () => ({
   SubscriptionButton: () => null,
 }));
 
+jest.mock('react-router', () => ({
+  Link: ({ children, to, ...props }: React.ComponentProps<'a'> & { to: string }) => (
+    <a href={to} {...props}>
+      {children}
+    </a>
+  ),
+}));
+
 jest.mock('@/components/ui/avatar', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   return {
@@ -59,6 +67,22 @@ beforeEach(() => {
     mutateAsync,
     isPending: false,
   } as never);
+});
+
+describe('VideoDetails author profile link', () => {
+  it('links the author picture and name to their profile', () => {
+    render(<VideoDetails video={video} />);
+
+    const profileLink = screen.getByRole('link', { name: /creator/i });
+    expect(profileLink).toHaveAttribute('href', '/profile/creator');
+    expect(profileLink).toContainElement(screen.getByRole('img', { name: 'Creator' }));
+  });
+
+  it('does not render a profile link when the author has no username', () => {
+    render(<VideoDetails video={{ ...video, author: { displayName: 'Creator' } }} />);
+
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
 });
 
 describe('VideoDetails likes', () => {
