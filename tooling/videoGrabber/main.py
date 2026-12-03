@@ -1,5 +1,3 @@
-#! /usr/bin/env python
-
 import os
 import subprocess
 import json
@@ -143,6 +141,7 @@ def grab_videos():
             sys.stdout.flush()
             grab_video(video, id)
         except FileNotFoundError as e:
+            print(e)
             print(f"Error with video: {video} -- Skipped")
 
     print(f"Picking your videos... done")
@@ -186,7 +185,7 @@ if __name__ == "__main__":
         sys.exit(-1)
 
     if not os.path.exists(STORE_DIR):
-        os.mkdir(STORE_DIR)
+        os.makedirs(STORE_DIR)
     else:
         if not os.path.isdir(STORE_DIR):
             print('Error: store parameter is not a directory')
