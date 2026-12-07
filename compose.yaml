@@ -60,8 +60,30 @@ services:
       until (/usr/bin/rc alias set rustfs http://trinxrustfs:9000 admin admin) do echo '...waiting...' && sleep 1; done;
       /usr/bin/rc mb rustfs/protube;
       echo 'RustFS initialization complete';
-      tail -f /dev/null
       "
+    restart: "no"
+
+  trinx_mock_data_loader:
+    image: trinx_mock_data_loader
+    build:
+      context: .
+      dockerfile: tooling/mockDataLoader/Dockerfile
+    environment:
+      MOCK_DATA_DIR: /mock-data
+      FILEAPI_URL: http://trinx_fileapi:8000
+      ENV_PROTUBE_DB_HOST: trinx_db
+      ENV_PROTUBE_DB: ${ENV_PROTUBE_DB}
+      ENV_PROTUBE_DB_USER: ${ENV_PROTUBE_DB_USER}
+      ENV_PROTUBE_DB_PASS: ${ENV_PROTUBE_DB_PASS}
+    volumes:
+      - ${MOCK_DATA_DIR:?Set MOCK_DATA_DIR to the host directory containing videoGrabber files}:/mock-data:ro
+    depends_on:
+      trinx_db:
+        condition: service_healthy
+      trinx_fileapi:
+        condition: service_healthy
+    restart: "no"
+
   trinx_web:
     image: trinx_protube-api
     container_name: trinx_protube_api
@@ -74,6 +96,8 @@ services:
     depends_on:
       trinx_db:
         condition: service_healthy
+      trinx_mock_data_loader:
+        condition: service_completed_successfully
     environment:
       ENV_PROTUBE_DB_USER: ${ENV_PROTUBE_DB_USER}
       ENV_PROTUBE_DB_PASS: ${ENV_PROTUBE_DB_PASS}
@@ -95,8 +119,14 @@ services:
     environment:
         S3_ENDPOINT_URL: http://trinxrustfs:9000
     depends_on:
-      trinxrustfs:
-        condition: service_healthy
+      trinx_rustfs-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
 
 volumes:
   trinx_postgres_data:
