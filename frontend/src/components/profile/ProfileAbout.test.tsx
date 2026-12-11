@@ -35,7 +35,7 @@ describe('ProfileAbout', () => {
 
     render(<ProfileAbout profile={profile} />);
 
-    expect(screen.getByText('No description provided.')).toBeInTheDocument();
+    expect(screen.getByText("This user hasn't written a description yet.")).toBeInTheDocument();
     expect(screen.getByText('@new_user')).toBeInTheDocument();
     expect(screen.queryByText(/Joined/)).not.toBeInTheDocument();
     expect(screen.getAllByText('0').length).toBeGreaterThanOrEqual(3);
