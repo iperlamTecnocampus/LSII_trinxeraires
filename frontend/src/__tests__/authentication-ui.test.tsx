@@ -205,7 +205,9 @@ describe('authentication navigation', () => {
   it('does not use the OAuth profile URL, and shows the dropdown and private sidebar entries while logged in', async () => {
     renderNavigation(signedInAuth);
 
-    expect(screen.getByRole('link', { name: 'ProTube' }).querySelector('svg')).toBeInTheDocument();
+    const logoLink = screen.getByRole('link', { name: 'ProTube' });
+    expect(logoLink.querySelector('svg')).toBeInTheDocument();
+    expect(logoLink.querySelector('span')).toHaveClass('hidden', 'sm:inline');
     expect(screen.getByRole('img', { name: 'Alice' })).not.toHaveAttribute('src');
     expect(screen.getByText('Liked videos')).toBeInTheDocument();
     expect(screen.getByText('Your videos')).toBeInTheDocument();
