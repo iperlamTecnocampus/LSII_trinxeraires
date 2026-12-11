@@ -165,7 +165,12 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
           {t('common.cancel')}
         </Button>
 
-        <Button type="button" disabled={editVideoMutation.isPending} onClick={() => void handleSave()}>
+        <Button
+          type="button"
+          disabled={editVideoMutation.isPending}
+          data-testid="edit-video-save"
+          onClick={() => void handleSave()}
+        >
           {editVideoMutation.isPending ? t('common.saving') : t('common.saveChanges')}
         </Button>
       </div>

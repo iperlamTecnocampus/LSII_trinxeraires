@@ -55,6 +55,7 @@ export function LoginPage() {
             <Button
               nativeButton={false}
               role="link"
+              data-testid="google-login-button"
               render={<a href="/oauth2/authorization/google" />}
               variant="outline"
               className="h-12 w-full justify-start gap-3 rounded-full px-5"
@@ -68,7 +69,13 @@ export function LoginPage() {
             <Separator />
           </div>
 
-          <Button type="button" variant="ghost" className="w-full" onClick={handleGuestAccess}>
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full"
+            data-testid="guest-access-button"
+            onClick={handleGuestAccess}
+          >
             {t('login.continueWithoutAccount')}
           </Button>
 

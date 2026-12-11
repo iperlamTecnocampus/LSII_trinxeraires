@@ -31,11 +31,12 @@ export function Searchbar() {
       <ButtonGroup className="w-full">
         <Input
           aria-label={t('search.ariaLabel')}
+          data-testid="search-input"
           placeholder={t('search.placeholder')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <Button type="submit" variant="outline" aria-label={t('search.submitAriaLabel')}>
+        <Button type="submit" variant="outline" aria-label={t('search.submitAriaLabel')} data-testid="search-submit">
           <HugeiconsIcon icon={SearchIcon} strokeWidth={2} />
         </Button>
       </ButtonGroup>

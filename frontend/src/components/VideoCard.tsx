@@ -52,6 +52,7 @@ export function VideoCard({
 
   return (
     <Link
+      data-testid="video-card"
       className={
         variant === 'compact'
           ? 'flex w-full gap-2 rounded-md p-2 transition-colors hover:bg-accent'

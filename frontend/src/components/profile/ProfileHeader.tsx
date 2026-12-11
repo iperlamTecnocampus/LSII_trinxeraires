@@ -82,7 +82,13 @@ export function ProfileHeader({ profile, onEdit }: ProfileHeaderProps) {
               {t('profile.uploadVideo')}
             </Button>
 
-            <Button type="button" onClick={onEdit} className="w-full rounded-full md:w-auto" size="lg">
+            <Button
+              type="button"
+              onClick={onEdit}
+              data-testid="edit-profile-button"
+              className="w-full rounded-full md:w-auto"
+              size="lg"
+            >
               <HugeiconsIcon icon={Edit02Icon} size={18} />
               {t('profile.editProfile')}
             </Button>

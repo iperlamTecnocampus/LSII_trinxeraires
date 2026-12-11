@@ -30,7 +30,7 @@ function AvatarMenu({ user }: { user: CurrentUser }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="rounded-full p-0">
+      <DropdownMenuTrigger className="rounded-full p-0" data-testid="user-menu-trigger">
         <Avatar className="cursor-pointer">
           <AvatarImage src={avatarSrc} alt={user.displayName || user.userName || t('header.yourProfile')} />
           <AvatarFallback>
@@ -41,12 +41,15 @@ function AvatarMenu({ user }: { user: CurrentUser }) {
 
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuItem render={<Link to="/profile" />}>{t('header.yourChannel')}</DropdownMenuItem>
+          <DropdownMenuItem render={<Link to="/profile" />} data-testid="user-menu-profile">
+            {t('header.yourChannel')}
+          </DropdownMenuItem>
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
 
         <DropdownMenuItem
+          data-testid="user-menu-logout"
           onClick={() => {
             void logout()
               .then(() => navigate('/'))
@@ -96,7 +99,7 @@ export function Header() {
           ) : user ? (
             <AvatarMenu user={user} />
           ) : (
-            <Button type="button" variant="outline" onClick={() => navigate('/login')}>
+            <Button type="button" variant="outline" data-testid="header-sign-in" onClick={() => navigate('/login')}>
               {t('header.signIn')}
             </Button>
           )}

@@ -94,6 +94,8 @@ export function ThumbnailSelector({
 
       <input
         ref={inputRef}
+        id="thumbnail-file"
+        data-testid="thumbnail-file-input"
         type="file"
         accept="image/*"
         className="sr-only"
