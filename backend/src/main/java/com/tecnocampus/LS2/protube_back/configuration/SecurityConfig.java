@@ -25,6 +25,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
+                                "/index.html",
                                 "/assets/**",
                                 "/oauth2/**",
                                 "/login/**",
@@ -48,6 +49,7 @@ public class SecurityConfig {
                                 "/",
                                 "/about",
                                 "/search",
+                                "/category/*",
                                 "/studio",
                                 "/studio/videos/*/stats",
                                 "/studio/videos/*/edit",
