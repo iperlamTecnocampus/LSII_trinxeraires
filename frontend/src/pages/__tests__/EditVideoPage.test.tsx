@@ -174,4 +174,47 @@ describe('EditVideoPage', () => {
     expect(screen.getByText('Video not found')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to Studio' })).toHaveAttribute('href', '/studio');
   });
+
+  it('handles missing videoId param, sparse video fields, and pending save state', () => {
+    useParamsMock.mockReturnValue({});
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      error: undefined,
+    });
+
+    const { rerender } = renderPage();
+    expect(useQueryMock).toHaveBeenCalledWith(
+      'get',
+      '/api/videos/{id}',
+      { params: { path: { id: '' } } },
+      { enabled: false }
+    );
+    expect(screen.getByText('Video not found')).toBeInTheDocument();
+
+    useParamsMock.mockReturnValue({ videoId: 'vid-sparse' });
+    useQueryMock.mockReturnValue({
+      data: {
+        categories: [{ name: 'NoIdCategory' }],
+      },
+      isLoading: false,
+      error: undefined,
+    });
+    useMutationMock.mockReturnValue({
+      mutateAsync: editMutateAsync,
+      isPending: true,
+    });
+
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <EditVideoPage />
+      </QueryClientProvider>
+    );
+
+    expect(screen.getByLabelText('Title')).toHaveValue('');
+    expect(screen.getByLabelText('Description')).toHaveValue('');
+    expect(screen.getByRole('img', { name: 'Video thumbnail' })).toBeInTheDocument();
+    expect(screen.getByText('NoIdCategory')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Saving...' })).toBeDisabled();
+  });
 });

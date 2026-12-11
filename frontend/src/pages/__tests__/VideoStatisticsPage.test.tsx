@@ -203,4 +203,65 @@ describe('VideoStatisticsPage', () => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
   });
+
+  it('handles sparse statistics fields, non-Error delete failure, missing videoId, and pending delete state', async () => {
+    useParamsMock.mockReturnValue({});
+    useQueryMock.mockReturnValue({
+      data: {
+        viewsOverTime: [{ date: '2026-11-29' }],
+      } as VideoStatisticsDTO,
+      isLoading: false,
+      error: undefined,
+    });
+
+    const { rerender } = renderPage();
+    expect(useQueryMock).toHaveBeenCalledWith(
+      'get',
+      '/api/videos/{id}/stats',
+      { params: { path: { id: '' } } },
+      { enabled: false }
+    );
+    expect(screen.getByRole('heading', { name: 'Untitled video' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Video thumbnail' })).toBeInTheDocument();
+
+    // Switch through all chart tabs with undefined daily counts
+    fireEvent.click(screen.getByRole('tab', { name: 'Authenticated' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Anonymous' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'All' }));
+
+    // Attempt delete with missing videoId -> guard returns early
+    fireEvent.click(screen.getByRole('button', { name: /delete video/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(deleteMutateAsync).not.toHaveBeenCalled();
+
+    // Close dialog via Escape key (exercises Dialog onOpenChange)
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    // Now provide videoId and test non-Error rejection fallback message + pending button label
+    useParamsMock.mockReturnValue({ videoId: 'vid-123' });
+    deleteMutateAsync.mockRejectedValueOnce('unexpected failure');
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <VideoStatisticsPage />
+      </QueryClientProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /delete video/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Could not delete this video. Please try again.')).toBeInTheDocument();
+
+    useMutationMock.mockReturnValue({
+      mutateAsync: deleteMutateAsync,
+      isPending: true,
+    });
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <VideoStatisticsPage />
+      </QueryClientProvider>
+    );
+    expect(screen.getByRole('button', { name: 'Deleting...' })).toBeDisabled();
+  });
 });
