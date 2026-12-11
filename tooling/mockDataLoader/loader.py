@@ -139,7 +139,7 @@ def load_manifest(data_dir: Path) -> list[dict[str, Any]]:
     )
     if not json_files:
         print(f"No JSON metadata files found in {data_dir}")
-        return
+        return []
 
     videos: list[dict[str, Any]] = []
     for json_path in json_files:
