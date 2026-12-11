@@ -1,9 +1,7 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 import { $api } from '@/lib/api';
 import { SubscriptionButton } from '@/components/SubscriptionButton';
 
@@ -37,8 +35,8 @@ export function VideoDetails({ video, onLikeChanged }: VideoDetailsProps) {
     enabled: Boolean(authorUsername),
   });
   const channelName = video.author?.displayName || video.author?.userName || t('watch.unknownChannel');
-  const avatarUrl = getImageUrl(video.author?.pictureFid) || 'https://picsum.photos/256';
-  const avatarFallback = channelName.charAt(0).toUpperCase();
+  const avatarUrl = getImageUrl(video.author?.pictureFid);
+  const avatarFallback = channelName.slice(0, 2).toUpperCase();
   const subscriberCount = authorData?.suscribers ?? 0;
   const baseLikes = video.likes ?? 0;
 

@@ -57,6 +57,31 @@ describe('VideoGrid', () => {
 });
 
 describe('VideoCard', () => {
+  it('shows the author initials when their profile picture is missing', () => {
+    render(
+      <VideoCard
+        video={{ videoId: 'video-123', author: { userName: 'ana', displayName: 'Ana' } }}
+        thumbnail="/thumbnail.jpg"
+      />
+    );
+
+    expect(screen.getByText('AN')).toBeInTheDocument();
+  });
+
+  it('uses the author profile picture when available', () => {
+    render(
+      <VideoCard
+        video={{
+          videoId: 'video-123',
+          author: { userName: 'ana', displayName: 'Ana', pictureFid: 'profile-123' },
+        }}
+        thumbnail="/thumbnail.jpg"
+      />
+    );
+
+    expect(screen.getByRole('img', { name: 'Ana' })).toHaveAttribute('src', 'https://files.example/images/profile-123');
+  });
+
   it('uses a compact layout without an avatar', () => {
     render(
       <VideoCard

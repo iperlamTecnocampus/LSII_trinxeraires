@@ -116,10 +116,14 @@ export function AppSidebar() {
             <SidebarGroup>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton>
+                  <div
+                    role="heading"
+                    aria-level={2}
+                    className="flex h-9 w-full items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-2 text-left text-sm font-medium"
+                  >
                     {t('sidebar.subscriptions')}
                     <HugeiconsIcon icon={ChevronRightIcon} strokeWidth={2} />
-                  </SidebarMenuButton>
+                  </div>
                 </SidebarMenuItem>
 
                 {subscriptionsLoading && (

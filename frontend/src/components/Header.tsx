@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Logout01Icon } from '@hugeicons/core-free-icons';
+import { Logout01Icon, PlayCircle02Icon } from '@hugeicons/core-free-icons';
 
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
@@ -42,8 +42,6 @@ function AvatarMenu({ user }: { user: CurrentUser }) {
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuItem render={<Link to="/profile" />}>{t('header.yourChannel')}</DropdownMenuItem>
-
-          <DropdownMenuItem render={<Link to="/settings" />}>{t('header.settings')}</DropdownMenuItem>
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
@@ -75,11 +73,10 @@ export function Header() {
           <SidebarTrigger />
 
           <Link to="/">
-            <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Logo_of_YouTube_(2013-2015).svg/3840px-Logo_of_YouTube_(2013-2015).svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
-              alt={t('header.logoAlt')}
-              className="h-10 dark:rounded-md dark:bg-white/95 dark:px-1.5 dark:py-0.5"
-            />
+            <div className="flex items-center gap-2">
+              <HugeiconsIcon icon={PlayCircle02Icon} size={32} aria-hidden="true" />
+              <span className="text-xl font-semibold">{t('common.appName')}</span>
+            </div>
           </Link>
 
           <Separator orientation="vertical" />

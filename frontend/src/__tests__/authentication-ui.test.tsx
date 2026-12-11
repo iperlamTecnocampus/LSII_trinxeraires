@@ -205,10 +205,13 @@ describe('authentication navigation', () => {
   it('does not use the OAuth profile URL, and shows the dropdown and private sidebar entries while logged in', async () => {
     renderNavigation(signedInAuth);
 
+    expect(screen.getByRole('link', { name: 'ProTube' }).querySelector('svg')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Alice' })).not.toHaveAttribute('src');
     expect(screen.getByText('Liked videos')).toBeInTheDocument();
     expect(screen.getByText('Your videos')).toBeInTheDocument();
     expect(screen.getByText('Subscriptions')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Subscriptions' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Subscriptions' })).not.toBeInTheDocument();
 
     expect(screen.getByText('Bob')).toBeInTheDocument();
 
@@ -216,6 +219,7 @@ describe('authentication navigation', () => {
 
     fireEvent.click(screen.getByRole('img', { name: 'Alice' }));
     expect(await screen.findByText('Your channel')).toBeInTheDocument();
+    expect(screen.queryByText('Settings')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Log out' }));
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/'));
     expect(signedInAuth.logout).toHaveBeenCalled();
