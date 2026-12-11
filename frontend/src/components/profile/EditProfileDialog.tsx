@@ -261,7 +261,7 @@ export function EditProfileDialog({
             {t('common.cancel')}
           </Button>
 
-          <Button disabled={!canSubmit} onClick={() => onSave(draft)}>
+          <Button disabled={!canSubmit} data-testid="save-profile-button" onClick={() => onSave(draft)}>
             {isSaving ? t('common.saving') : isUploading ? t('common.uploading') : t('common.saveChanges')}
           </Button>
         </DialogFooter>

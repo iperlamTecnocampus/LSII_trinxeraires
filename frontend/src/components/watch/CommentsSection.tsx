@@ -36,7 +36,7 @@ function CommentItem({ comment, isAuthenticated, onLikeChanged, onReplyAdded, is
   const [showReplyForm, setShowReplyForm] = useState(false);
 
   return (
-    <div className="flex gap-3">
+    <div className="flex gap-3" data-testid={isReply ? 'comment-reply-item' : 'comment-item'}>
       <Avatar className="h-10 w-10 shrink-0">
         <AvatarImage src={getImageUrl(comment.avatar)} alt={comment.username} />
         <AvatarFallback>{comment.username.charAt(1).toUpperCase()}</AvatarFallback>
@@ -64,6 +64,7 @@ function CommentItem({ comment, isAuthenticated, onLikeChanged, onReplyAdded, is
               variant="ghost"
               size="sm"
               className="px-2 font-semibold"
+              data-testid="comment-reply-toggle"
               onClick={() => setShowReplyForm((value) => !value)}
             >
               {showReplyForm ? t('watch.cancelReply') : t('watch.reply')}
@@ -88,6 +89,7 @@ function CommentItem({ comment, isAuthenticated, onLikeChanged, onReplyAdded, is
               variant="ghost"
               size="sm"
               className="px-2 font-semibold"
+              data-testid="toggle-replies-button"
               onClick={() => setShowReplies((value) => !value)}
             >
               {showReplies ? t('watch.hideReplies') : t('watch.viewReplies', { count: comment.replies.length })}
@@ -167,6 +169,7 @@ function ReplyComposer({ commentId, onReplyAdded }: ReplyComposerProps) {
         value={reply}
         onChange={(event) => setReply(event.target.value)}
         placeholder={t('watch.addReplyPlaceholder')}
+        data-testid="reply-textarea"
         className="min-h-16 resize-none"
       />
       {submitError && (
@@ -175,7 +178,12 @@ function ReplyComposer({ commentId, onReplyAdded }: ReplyComposerProps) {
         </p>
       )}
       <div className="mt-2 flex justify-end">
-        <Button type="button" disabled={!reply.trim() || isSubmitting} onClick={handleSubmitReply}>
+        <Button
+          type="button"
+          disabled={!reply.trim() || isSubmitting}
+          data-testid="reply-submit-button"
+          onClick={handleSubmitReply}
+        >
           {isSubmitting ? t('watch.replying') : t('watch.postReply')}
         </Button>
       </div>
@@ -267,6 +275,7 @@ export function CommentsSection({
               value={newComment}
               onChange={(event) => setNewComment(event.target.value)}
               placeholder={t('watch.addCommentPlaceholder')}
+              data-testid="comment-textarea"
               className="min-h-20 resize-none"
             />
 
@@ -279,14 +288,19 @@ export function CommentsSection({
                 </Button>
               )}
 
-              <Button type="button" disabled={!newComment.trim() || isSubmitting} onClick={handleSubmitComment}>
+              <Button
+                type="button"
+                disabled={!newComment.trim() || isSubmitting}
+                data-testid="comment-submit-button"
+                onClick={handleSubmitComment}
+              >
                 {isSubmitting ? t('watch.posting') : t('watch.commentButton')}
               </Button>
             </div>
           </div>
         </div>
       ) : (
-        <p className="mt-5 text-sm text-muted-foreground">
+        <p className="mt-5 text-sm text-muted-foreground" data-testid="comment-signin-prompt">
           <Link to="/login" className="font-medium text-foreground underline">
             {t('watch.signInToCommentLink')}
           </Link>{' '}

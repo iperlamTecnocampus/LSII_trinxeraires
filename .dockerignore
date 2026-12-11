@@ -3,4 +3,7 @@ tooling/videoGrabber/__pycache__/
 frontend/node_modules
 frontend/dist
 backend/target
+e2e/node_modules
+e2e/cypress/screenshots
+e2e/cypress/videos
 **/.git

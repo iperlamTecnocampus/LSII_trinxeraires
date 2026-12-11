@@ -1,0 +1,16 @@
+{
+  "title": "Seeded Alpine Documentary",
+  "user": "Alpine Studio",
+  "meta": {
+    "channel": "Alpine Studio",
+    "description": "A deterministic E2E test video about alpine mountains and wildlife.",
+    "categories": ["Documentary"],
+    "comments": [
+      {
+        "author": "Mountain Fan",
+        "text": "Stunning mountain scenery!",
+        "like_count": 3
+      }
+    ]
+  }
+}

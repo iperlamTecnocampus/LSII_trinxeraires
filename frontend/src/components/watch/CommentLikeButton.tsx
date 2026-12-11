@@ -68,6 +68,7 @@ export function CommentLikeButton({
         size="sm"
         className="h-8 px-2"
         variant={isLiked ? 'default' : 'ghost'}
+        data-testid="comment-like-button"
         onClick={handleToggleLike}
         disabled={isDisabled}
         aria-pressed={isLiked}

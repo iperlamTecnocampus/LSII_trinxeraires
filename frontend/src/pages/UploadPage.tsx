@@ -285,7 +285,7 @@ export function UploadPage() {
             {t('common.cancel')}
           </Button>
 
-          <Button type="button" disabled={!canPublish} onClick={handlePublish}>
+          <Button type="button" disabled={!canPublish} data-testid="upload-submit-button" onClick={handlePublish}>
             {createVideoMutation.isPending ? t('upload.submitting') : t('upload.submitVideo')}
           </Button>
         </div>
