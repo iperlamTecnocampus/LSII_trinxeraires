@@ -26,6 +26,20 @@ MAX_COMMENT_LENGTH = 2000
 MAX_DESCRIPTION_LENGTH = 5000
 HTTP_ATTEMPTS = 6
 HTTP_TIMEOUT = (10, 600)
+EXAMPLE_CATEGORIES = (
+    "Comedy",
+    "Education",
+    "Entertainment",
+    "Film & Animation",
+    "Food & Cooking",
+    "Gaming",
+    "How-to & Style",
+    "Music",
+    "News & Politics",
+    "Science & Technology",
+    "Sports",
+    "Travel & Events",
+)
 
 
 DDL = (
@@ -461,7 +475,9 @@ def import_metadata(
 
             # Categories are shared across videos. Keep existing application
             # records intact if the category already exists.
-            category_names: dict[str, str] = {}
+            category_names: dict[str, str] = {
+                category_id(name): name for name in EXAMPLE_CATEGORIES
+            }
             for item in videos:
                 for name in item["meta"].get("categories") or []:
                     if isinstance(name, str) and name.strip():
