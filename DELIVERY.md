@@ -78,9 +78,12 @@ The application will be available at: http://localhost:8080
 ###  More than 90% of test coverage
 ![Frontend test coverage](resources/coverage-frontend.jpeg)
 
-The project maintains high test coverage, with more than 90% coverage in statements, functions and lines.
+The project maintains high test coverage, with more than 90% coverage in statements, functions and lines; both in frontend and backend.
 
 Coverage reports are automatically generated and validated through the GitHub Actions CI pipeline.
+
+End to End testing Cypress videos are available in ./e2e/cypress/videos/
+![Cypress example](e2e/cypress/videos/upload-and-playback.cy.ts.gif)
 
 ### Agile
 
