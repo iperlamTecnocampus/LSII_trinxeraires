@@ -75,10 +75,10 @@ export function Header() {
         <div className="flex items-center gap-4 w-full">
           <SidebarTrigger />
 
-          <Link to="/">
+          <Link to="/" aria-label={t('common.appName')}>
             <div className="flex items-center gap-2">
               <HugeiconsIcon icon={PlayCircle02Icon} size={32} aria-hidden="true" />
-              <span className="text-xl font-semibold">{t('common.appName')}</span>
+              <span className="hidden text-xl font-semibold sm:inline">{t('common.appName')}</span>
             </div>
           </Link>
 
