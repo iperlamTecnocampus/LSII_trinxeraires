@@ -57,6 +57,12 @@
   "home": {
     "error": "S'ha produït un error: {{message}}"
   },
+  "category": {
+    "loading": "S'estan carregant els vídeos de la categoria…",
+    "error": "No s'han pogut carregar els vídeos de la categoria: {{message}}",
+    "notFound": "No s'ha trobat la categoria.",
+    "noVideos": "Encara no hi ha vídeos en aquesta categoria."
+  },
   "login": {
     "title": "Inicia la sessió a ProTube",
     "description": "Continua amb un dels teus comptes existents",

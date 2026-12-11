@@ -14,6 +14,7 @@ import { VideoStatisticsPage } from './pages/VideoStatisticsPage';
 import { SearchResults } from './pages/SearchResults';
 import { LikedVideos } from './pages/LikedVideos';
 import { EditVideoPage } from './pages/EditVideoPage';
+import { CategoryVideos } from './pages/CategoryVideos';
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
                 <Route index element={<Home />} />
                 <Route path="/about" element={<Home />} />
                 <Route path="/search" element={<SearchResults />} />
+                <Route path="/category/:categoryId" element={<CategoryVideos />} />
 
                 <Route
                   path="/studio"

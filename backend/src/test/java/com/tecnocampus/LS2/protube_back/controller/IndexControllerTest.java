@@ -26,6 +26,13 @@ class IndexControllerTest {
     }
 
     @Test
+    void categoryRouteForwardsToFrontendEntryPoint() throws Exception {
+        mockMvc.perform(get("/category/music"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+    }
+
+    @Test
     void unknownApiRouteIsNotForwardedToFrontend() throws Exception {
         mockMvc.perform(get("/api/unknown"))
                 .andExpect(status().isNotFound());

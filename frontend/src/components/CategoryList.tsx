@@ -4,17 +4,17 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { $api } from '../lib/api';
 
-function CategoryBadge({ children, url }: { children: ReactNode; url: string }) {
+function CategoryBadge({ children, url, selected }: { children: ReactNode; url: string; selected: boolean }) {
   return (
-    <Link to={url}>
-      <Badge variant="secondary" className="p-4">
+    <Link to={url} aria-current={selected ? 'page' : undefined}>
+      <Badge variant={selected ? 'default' : 'secondary'} className="p-4">
         {children}
       </Badge>
     </Link>
   );
 }
 
-export function CategoryList() {
+export function CategoryList({ selectedCategoryId }: { selectedCategoryId?: string } = {}) {
   const { t } = useTranslation();
   const { data, error, isLoading } = $api.useQuery('get', '/api/categories/');
 
@@ -26,9 +26,17 @@ export function CategoryList() {
 
   return (
     <div className="flex flex-row gap-2 w-full scroll-fade-e overflow-x-auto scrollbar-none">
-      {data.map((category) => (
-        <CategoryBadge url={'/category/' + category.id}>{category.name}</CategoryBadge>
-      ))}
+      {(data ?? []).map((category) => {
+        if (!category.id) return null;
+
+        const selected = category.id === selectedCategoryId;
+
+        return (
+          <CategoryBadge key={category.id} url={selected ? '/' : `/category/${category.id}`} selected={selected}>
+            {category.name}
+          </CategoryBadge>
+        );
+      })}
     </div>
   );
 }
