@@ -12,6 +12,6 @@ This has been added to the gitignore, so each team member can have an specific c
 
 
 # Here you have your own path
-YT_DLP_BIN="downloaded/"
+YT_DLP_BIN="/home/lluna/Documents/GitHub/LSII_trinxeraires/tooling/videoGrabber/venv/bin/yt-dlp"
 FFMPEG_BIN="ffmpeg"
 FFPROBE_BIN="ffprobe"
