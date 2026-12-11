@@ -27,7 +27,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(value = AuthController.class, properties = "pro_tube.frontend.url=http://localhost:5173")
+@WebMvcTest(
+        value = {AuthController.class, IndexController.class},
+        properties = "pro_tube.frontend.url=http://localhost:5173"
+)
 @Import({SecurityConfig.class, DomainExceptionHandler.class})
 class AuthControllerSecurityTest {
     @Autowired
@@ -47,10 +50,23 @@ class AuthControllerSecurityTest {
 
     @Test
     void frontendRoutesCanBeLoadedWithoutAuthenticating() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+
         mockMvc.perform(get("/watch/42"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/category/music"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
 
         mockMvc.perform(get("/studio"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/index.html"))
                 .andExpect(status().isNotFound());
     }
 

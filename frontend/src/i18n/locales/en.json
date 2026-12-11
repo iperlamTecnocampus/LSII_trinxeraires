@@ -57,6 +57,12 @@
   "home": {
     "error": "An error occurred: {{message}}"
   },
+  "category": {
+    "loading": "Loading category videos…",
+    "error": "Could not load category videos: {{message}}",
+    "notFound": "Category not found.",
+    "noVideos": "No videos in this category yet."
+  },
   "login": {
     "title": "Log in to ProTube",
     "description": "Continue with one of your existing accounts",
