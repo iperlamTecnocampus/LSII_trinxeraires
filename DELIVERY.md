@@ -82,6 +82,9 @@ The project maintains high test coverage, with more than 90% coverage in stateme
 
 Coverage reports are automatically generated and validated through the GitHub Actions CI pipeline.
 
+Cypress videos are available in ./e2e/cypress/videos/
+![Cypress example](e2e/cypress/videos/upload-and-playback.cy.ts.gif)
+
 ### Agile
 
 | Feature                                                                | Done | Comments | Links |
