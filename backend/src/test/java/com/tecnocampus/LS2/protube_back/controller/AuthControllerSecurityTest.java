@@ -46,6 +46,21 @@ class AuthControllerSecurityTest {
     }
 
     @Test
+    void frontendRoutesCanBeLoadedWithoutAuthenticating() throws Exception {
+        mockMvc.perform(get("/watch/42"))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(get("/studio"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void privateApiEndpointsRemainProtected() throws Exception {
+        mockMvc.perform(get("/api/videos/liked"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void currentSessionEndpointReturnsAuthenticatedAccountAndGooglePicture() throws Exception {
         when(userService.getUser("alice")).thenReturn(new UserDTO(
                 null, null, "alice", "Alice", null, "alice@example.com",
