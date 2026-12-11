@@ -18,6 +18,7 @@ public class IndexController {
             "/profile",
             "/profile/{username}",
             "/upload",
+            "/category/{categoryId}",
             "/watch/{videoId}"
     })
     public String frontend() {
