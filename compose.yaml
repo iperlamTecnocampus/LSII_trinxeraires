@@ -76,7 +76,7 @@ services:
       ENV_PROTUBE_DB_USER: ${ENV_PROTUBE_DB_USER}
       ENV_PROTUBE_DB_PASS: ${ENV_PROTUBE_DB_PASS}
     volumes:
-      - ${MOCK_DATA_DIR:?Set MOCK_DATA_DIR to the host directory containing videoGrabber files}:/mock-data:ro
+      - ${ENV_PROTUBE_STORE_DIR:?Set ENV_PROTUBE_STORE_DIR to the host directory containing videoGrabber files}:/mock-data:ro
     depends_on:
       trinx_db:
         condition: service_healthy
