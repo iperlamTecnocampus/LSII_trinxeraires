@@ -141,4 +141,30 @@ describe('VideoDetails likes', () => {
     fireEvent.click(likeButton);
     expect(mutateAsync).not.toHaveBeenCalled();
   });
+
+  it('handles unliking from initial liked state and non-Error/false failures in both states', async () => {
+    mutateAsync.mockRejectedValueOnce('plain-like-fail');
+    const { rerender } = render(<LikeButton videoId="video-123" likes={12} likedByCurrentUser={false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 12' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not like this video. Please try again.');
+
+    mutateAsync.mockResolvedValueOnce(false);
+    rerender(<LikeButton videoId="video-123" likes={12} likedByCurrentUser />);
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 12' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not remove the like from this video. Please try again.'
+    );
+
+    mutateAsync.mockRejectedValueOnce('plain-unlike-fail');
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 12' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not remove the like from this video. Please try again.'
+    );
+
+    mutateAsync.mockResolvedValueOnce(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 12' }));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Like · 11' })).toHaveAttribute('aria-pressed', 'false');
+    });
+  });
 });

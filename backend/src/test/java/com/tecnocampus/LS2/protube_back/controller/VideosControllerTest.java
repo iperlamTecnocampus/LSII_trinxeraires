@@ -73,6 +73,13 @@ class VideosControllerTest {
                 .andExpect(status().isOk());
 
         verify(videoService).getVideos(null);
+
+        when(videoService.getVideos(SESSION_USERNAME)).thenReturn(List.of());
+        mockMvc.perform(get("/api/videos/")
+                        .with(authentication(authenticatedUser(SESSION_USERNAME))))
+                .andExpect(status().isOk());
+
+        verify(videoService).getVideos(SESSION_USERNAME);
     }
 
     @Test
@@ -86,6 +93,36 @@ class VideosControllerTest {
                 .andExpect(status().isOk());
 
         verify(videoService).getVideoInfo(videoId, SESSION_USERNAME);
+
+        when(videoService.getVideoInfo(videoId, null)).thenReturn(
+                new VideoInfoDTO(videoId, null, null, "Video", null, null, null,
+                        List.of(), List.of(), 0L, 0L, false));
+        mockMvc.perform(get("/api/videos/{id}", videoId))
+                .andExpect(status().isOk());
+
+        verify(videoService).getVideoInfo(videoId, null);
+    }
+
+    @Test
+    void searchVideoWorksForAnonymousAndAuthenticatedUsersAndLikeVideoUsesPrincipal() throws Exception {
+        when(videoService.searchVideo("java", null)).thenReturn(List.of());
+        mockMvc.perform(get("/api/videos/search/{name}", "java"))
+                .andExpect(status().isOk());
+        verify(videoService).searchVideo("java", null);
+
+        when(videoService.searchVideo("java", SESSION_USERNAME)).thenReturn(List.of());
+        mockMvc.perform(get("/api/videos/search/{name}", "java")
+                        .with(authentication(authenticatedUser(SESSION_USERNAME))))
+                .andExpect(status().isOk());
+        verify(videoService).searchVideo("java", SESSION_USERNAME);
+
+        when(videoService.likeVideo(SESSION_USERNAME, videoId)).thenReturn(true);
+        mockMvc.perform(post("/api/videos/{id}/likes", videoId)
+                        .with(authentication(authenticatedUser(SESSION_USERNAME)))
+                        .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+        verify(videoService).likeVideo(SESSION_USERNAME, videoId);
     }
 
     @Test

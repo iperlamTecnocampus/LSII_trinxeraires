@@ -43,6 +43,68 @@ class ProTubeOAuth2UserServiceAdditionalTest {
 
     @Test
     @SuppressWarnings("unchecked")
+    void rejectsNullEmailAndNullOrBlankSubjectAttributes() {
+        UserRepository repository = mock(UserRepository.class);
+        OAuth2UserRequest request = mock(OAuth2UserRequest.class);
+        OAuth2UserService<OAuth2UserRequest, OAuth2User> delegate = mock(OAuth2UserService.class);
+        ProTubeOAuth2UserService service = new ProTubeOAuth2UserService(repository, delegate);
+
+        // Null email (non-string value)
+        when(delegate.loadUser(request)).thenReturn(oauthUser(Map.of(
+                "sub", "google-id",
+                "email", 123,
+                "email_verified", true
+        )));
+        assertThrows(OAuth2AuthenticationException.class, () -> service.loadUser(request));
+
+        // Blank subject
+        when(delegate.loadUser(request)).thenReturn(oauthUser(Map.of(
+                "sub", "   ",
+                "email", "alice@example.com",
+                "email_verified", true
+        )));
+        assertThrows(OAuth2AuthenticationException.class, () -> service.loadUser(request));
+
+        // Null subject (using custom OAuth2User with non-string sub)
+        OAuth2User nullSubUser = mock(OAuth2User.class);
+        Map<String, Object> attrs = new HashMap<>();
+        attrs.put("email", "alice@example.com");
+        attrs.put("sub", null);
+        attrs.put("email_verified", true);
+        when(nullSubUser.getAttributes()).thenReturn(attrs);
+        when(delegate.loadUser(request)).thenReturn(nullSubUser);
+        assertThrows(OAuth2AuthenticationException.class, () -> service.loadUser(request));
+
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void handlesEmailWithoutAtSymbolAndMultipleUsernameCollisions() {
+        UserRepository repository = mock(UserRepository.class);
+        OAuth2UserRequest request = mock(OAuth2UserRequest.class);
+        OAuth2UserService<OAuth2UserRequest, OAuth2User> delegate = mock(OAuth2UserService.class);
+        ProTubeOAuth2UserService service = new ProTubeOAuth2UserService(repository, delegate);
+
+        when(delegate.loadUser(request)).thenReturn(oauthUser(Map.of(
+                "sub", "collision-sub",
+                "email", "plainuser",
+                "email_verified", true,
+                "name", "Plain User"
+        )));
+        when(repository.findByEmailIgnoreCase("plainuser")).thenReturn(Optional.empty());
+        when(repository.existsById("plainuser")).thenReturn(true);
+        when(repository.existsById(argThat(id -> id != null && id.startsWith("plainuser-") && !id.endsWith("-2")))).thenReturn(true);
+        when(repository.existsById(argThat(id -> id != null && id.endsWith("-2")))).thenReturn(false);
+        when(repository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        OAuth2User result = service.loadUser(request);
+
+        assertTrue(result.getName().matches("plainuser-[0-9a-f]{10}-2"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
     void createsSanitizedCollisionSafeUsernameAndDefaultDisplayNameAndAuthority() {
         UserRepository repository = mock(UserRepository.class);
         OAuth2UserRequest request = mock(OAuth2UserRequest.class);

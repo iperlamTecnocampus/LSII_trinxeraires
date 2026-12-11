@@ -209,6 +209,61 @@ class VideoServiceTest {
 
             verify(videoRepository, times(1)).delete(sampleVideo);
         }
+
+        @Test
+        void deleteVideoByIdThrowsWhenNotFoundOrOwnerIsNull() {
+            when(videoRepository.findById(videoId)).thenReturn(Optional.empty());
+            assertThrows(VideoNotFoundException.class, () -> videoService.deleteVideoById(videoId, username));
+
+            Video orphanVideo = new Video("Orphan", "No author", null);
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(orphanVideo));
+            assertThrows(AccessDeniedException.class, () -> videoService.deleteVideoById(videoId, username));
+        }
+
+        @Test
+        void getVideoInfoHandlesAnonymousUserNullCommentsNullRepliesAndReplyLikes() {
+            // Anonymous user with reply liked state and null comments/replies branches
+            Comment reply = new Comment("A reply", author, sampleVideo);
+            ReflectionTestUtils.setField(reply, "id", 2L);
+            sampleComment.addReply(reply);
+            sampleVideo.addComment(sampleComment);
+            sampleVideo.addComment(reply);
+
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            when(userRepository.hasLiked(username, videoId)).thenReturn(false);
+            when(userRepository.hasLikedComment(username, commentId)).thenReturn(false);
+            when(userRepository.hasLikedComment(username, 2L)).thenReturn(true);
+
+            VideoInfoDTO authDto = videoService.getVideoInfo(videoId, username);
+            assertEquals(1, authDto.comments().size());
+            assertEquals(1, authDto.comments().get(0).replies().size());
+            assertTrue(authDto.comments().get(0).replies().get(0).likedByCurrentUser());
+
+            VideoInfoDTO anonDto = videoService.getVideoInfo(videoId, null);
+            assertFalse(anonDto.likedByCurrentUser());
+            assertFalse(anonDto.comments().get(0).replies().get(0).likedByCurrentUser());
+
+            // Null replies on comment
+            ReflectionTestUtils.setField(sampleComment, "replies", null);
+            VideoInfoDTO nullRepliesDto = videoService.getVideoInfo(videoId, null);
+            assertTrue(nullRepliesDto.comments().get(0).replies().isEmpty());
+
+            // Null comments on video
+            ReflectionTestUtils.setField(sampleVideo, "comments", null);
+            VideoInfoDTO nullCommentsDto = videoService.getVideoInfo(videoId, null);
+            assertTrue(nullCommentsDto.comments().isEmpty());
+        }
+
+        @Test
+        void getCommentsByVideoIdThrowsWhenVideoNotFound() {
+            when(videoRepository.findById(videoId)).thenReturn(Optional.empty());
+            assertThrows(VideoNotFoundException.class, () -> videoService.getCommentsByVideoId(videoId));
+        }
+
+        @Test
+        void replyToCommentRejectsNullReplyText() {
+            assertThrows(IllegalArgumentException.class, () -> videoService.replyToComment(username, commentId, null));
+        }
     }
 
     // =========================================================================
@@ -302,6 +357,36 @@ class VideoServiceTest {
             verify(userRepository, never()).save(any(User.class));
             verify(videoRepository, never()).save(any(Video.class));
         }
+
+        @Test
+        void editVideoHandlesNullFieldsAndMissingVideo() {
+            when(videoRepository.findById(videoId)).thenReturn(Optional.empty());
+            assertThrows(VideoNotFoundException.class,
+                    () -> videoService.editVideo(videoId, new EditVideoDTO("T", "D"), username));
+
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            when(videoRepository.save(any(Video.class))).thenReturn(sampleVideo);
+
+            VideoInfoDTO unchanged = videoService.editVideo(videoId, new EditVideoDTO(null, null), username);
+            assertEquals("Tutorial de Java", unchanged.title());
+            assertEquals("Descripción del tutorial", unchanged.description());
+        }
+
+        @Test
+        void likeAndUnlikeVideoHandleMissingEntitiesAndStillLikedReturnValue() {
+            when(userRepository.findById(username)).thenReturn(Optional.empty());
+            assertThrows(UserNotFoundException.class, () -> videoService.likeVideo(username, videoId));
+            assertThrows(UserNotFoundException.class, () -> videoService.unlikeVideo(username, videoId));
+
+            when(userRepository.findById(username)).thenReturn(Optional.of(author));
+            when(videoRepository.findById(videoId)).thenReturn(Optional.empty());
+            assertThrows(VideoNotFoundException.class, () -> videoService.likeVideo(username, videoId));
+            assertThrows(VideoNotFoundException.class, () -> videoService.unlikeVideo(username, videoId));
+
+            when(videoRepository.findById(videoId)).thenReturn(Optional.of(sampleVideo));
+            when(userRepository.hasLiked(username, videoId)).thenReturn(true, true);
+            assertFalse(videoService.unlikeVideo(username, videoId));
+        }
     }
 
     @Nested
@@ -380,6 +465,20 @@ class VideoServiceTest {
 
             assertThrows(CommentNotFoundException.class, () -> videoService.likeComment(username, commentId));
             verify(userRepository, never()).hasLikedComment(anyString(), anyLong());
+        }
+
+        @Test
+        void unlikeCommentThrowsOnMissingUserOrCommentAndReturnsFalseIfStillLiked() {
+            when(userRepository.findById(username)).thenReturn(Optional.empty());
+            assertThrows(UserNotFoundException.class, () -> videoService.unlikeComment(username, commentId));
+
+            when(userRepository.findById(username)).thenReturn(Optional.of(author));
+            when(commentRepository.findById(commentId)).thenReturn(Optional.empty());
+            assertThrows(CommentNotFoundException.class, () -> videoService.unlikeComment(username, commentId));
+
+            when(commentRepository.findById(commentId)).thenReturn(Optional.of(sampleComment));
+            when(userRepository.hasLikedComment(username, commentId)).thenReturn(true, true);
+            assertFalse(videoService.unlikeComment(username, commentId));
         }
     }
 

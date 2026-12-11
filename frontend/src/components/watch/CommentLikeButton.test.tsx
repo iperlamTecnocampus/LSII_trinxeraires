@@ -88,4 +88,30 @@ describe('CommentLikeButton', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Request failed');
     expect(screen.getByRole('button', { name: 'Like · 7' })).toBeEnabled();
   });
+
+  it('handles unliking from initial liked state and non-Error/false failures in both states', async () => {
+    mutateAsync.mockRejectedValueOnce('plain-like-fail');
+    const { rerender } = render(<CommentLikeButton commentId="42" likes={7} likedByCurrentUser={false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 7' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not like this comment. Please try again.');
+
+    mutateAsync.mockResolvedValueOnce(false);
+    rerender(<CommentLikeButton commentId="42" likes={7} likedByCurrentUser />);
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 7' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not remove the like from this comment. Please try again.'
+    );
+
+    mutateAsync.mockRejectedValueOnce('plain-unlike-fail');
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 7' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not remove the like from this comment. Please try again.'
+    );
+
+    mutateAsync.mockResolvedValueOnce(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Like · 7' }));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Like · 6' })).toHaveAttribute('aria-pressed', 'false');
+    });
+  });
 });

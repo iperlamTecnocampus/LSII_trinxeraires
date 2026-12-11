@@ -1,6 +1,7 @@
 package com.tecnocampus.LS2.protube_back.controller;
 
 import com.tecnocampus.LS2.protube_back.controller.exceptionHandler.DomainExceptionHandler;
+import com.tecnocampus.LS2.protube_back.services.exceptions.CommentNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.UserAlreadyExistsException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.UserNotFoundException;
 import com.tecnocampus.LS2.protube_back.services.exceptions.VideoNotFoundException;
@@ -17,6 +18,7 @@ class DomainExceptionHandlerTest {
     void mapsNotFoundAndConflictExceptionsToProblemDetails() {
         ProblemDetail userNotFound = handler.handleUserNotFoundException(new UserNotFoundException("missing user"));
         ProblemDetail videoNotFound = handler.handleVideoNotFoundException(new VideoNotFoundException("missing video"));
+        ProblemDetail commentNotFound = handler.handleCommentNotFoundException(new CommentNotFoundException("missing comment"));
         ProblemDetail userConflict = handler.handleUserAlreadyExistsException(
                 new UserAlreadyExistsException("duplicate user"));
 
@@ -25,6 +27,9 @@ class DomainExceptionHandlerTest {
         assertEquals("missing user", userNotFound.getDetail());
         assertEquals(HttpStatus.NOT_FOUND.value(), videoNotFound.getStatus());
         assertEquals("Video Not Found", videoNotFound.getTitle());
+        assertEquals(HttpStatus.NOT_FOUND.value(), commentNotFound.getStatus());
+        assertEquals("Comment Not Found", commentNotFound.getTitle());
+        assertEquals("missing comment", commentNotFound.getDetail());
         assertEquals(HttpStatus.CONFLICT.value(), userConflict.getStatus());
         assertEquals("User Already Exists", userConflict.getTitle());
     }

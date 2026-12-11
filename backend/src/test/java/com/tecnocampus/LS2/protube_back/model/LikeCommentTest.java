@@ -15,5 +15,12 @@ class LikeCommentTest {
 
         assertSame(user, like.getUser());
         assertSame(comment, like.getComment());
+
+        LikeComment empty = new LikeComment();
+        empty.setUser(user);
+        empty.setComment(comment);
+        assertSame(user, empty.getUser());
+        assertSame(comment, empty.getComment());
+        org.junit.jupiter.api.Assertions.assertNull(empty.getId());
     }
 }

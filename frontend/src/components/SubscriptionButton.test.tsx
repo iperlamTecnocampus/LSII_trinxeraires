@@ -16,8 +16,10 @@ jest.mock('@/lib/api', () => ({
   },
 }));
 
+const mockNavigate = jest.fn();
+
 jest.mock('react-router', () => ({
-  useNavigate: () => jest.fn(),
+  useNavigate: () => mockNavigate,
 }));
 
 const authorQueryKey = ['get', '/api/users/{username}', { params: { path: { username: 'creator' } } }] as const;
@@ -173,5 +175,66 @@ describe('SubscriptionButton', () => {
     expect(screen.getByRole('button', { name: 'Unsubscribe' })).toBeEnabled();
     expect(subscriberCount()).toBe(10);
     expect(screen.getByRole('alert')).toHaveTextContent('Network unavailable');
+  });
+
+  it('redirects unauthenticated visitors to login on click', () => {
+    mockNavigate.mockReset();
+    jest.mocked(useAuth).mockReturnValue({
+      user: undefined,
+      isAuthenticated: false,
+      isLoading: false,
+      error: null,
+      refresh: jest.fn(),
+      logout: jest.fn(),
+    });
+
+    renderButton();
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+
+    expect(mockNavigate).toHaveBeenCalledWith('/login');
+    expect(mutate).not.toHaveBeenCalled();
+  });
+
+  it('rolls back and shows error when subscribe returns false or fails with non-Error', () => {
+    renderButton();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+    act(() => mutationOptions.post.onSuccess(false));
+
+    expect(screen.getByRole('button', { name: 'Subscribe' })).toBeEnabled();
+    expect(subscriberCount()).toBe(10);
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not subscribe to this channel.');
+
+    // Direct error without snapshot and non-Error value
+    act(() => (mutationOptions.post.onError as unknown as (err: unknown) => void)('boom'));
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not update this subscription.');
+  });
+
+  it('handles missing cached author and sparse currentUser query data gracefully', () => {
+    queryClient.clear();
+    ($api.useQuery as jest.Mock).mockReturnValue({
+      data: undefined,
+      isLoading: false,
+    });
+
+    const { rerender } = renderButton();
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+    expect(mutate).toHaveBeenCalledTimes(1);
+
+    // Now test with author having undefined suscribers and currentUser having undefined subscribedTo
+    queryClient.setQueryData(authorQueryKey, { userName: 'creator' });
+    queryClient.setQueryData(currentUserQueryKey, { userName: 'viewer' });
+    act(() => mutationOptions.post.onSuccess(false));
+
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <SubscriptionButton username="creator" />
+      </QueryClientProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+    expect(subscriberCount()).toBe(1);
+    expect(
+      queryClient.getQueryData<{ subscribedTo?: { userName?: string }[] }>(currentUserQueryKey)?.subscribedTo
+    ).toEqual([{ userName: 'creator' }]);
   });
 });
