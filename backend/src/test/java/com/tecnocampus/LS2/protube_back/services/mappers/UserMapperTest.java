@@ -54,6 +54,33 @@ class UserMapperTest {
     @Test
     void toDtoReturnsNullWhenUserIsNull() {
         assertNull(mapper.toDTO(null));
+        assertNull(mapper.toDTO(null, java.util.List.of(), java.util.List.of()));
+        assertNull(mapper.toDTOBasic(null));
+        assertNull(mapper.toEntity(null));
+    }
+
+    @Test
+    void toDtoHandlesNullCollectionsAndSubscribers() {
+        User user = new User("johndoe", "john@example.com");
+        user.setVideos(null);
+        user.setSubscribedTo(null);
+        user.setSubscribers(null);
+
+        UserDTO fromEntity = mapper.toDTO(user);
+        assertNotNull(fromEntity);
+        assertTrue(fromEntity.videos().isEmpty());
+        assertTrue(fromEntity.subscribedTo().isEmpty());
+        assertEquals(0L, fromEntity.suscribers());
+
+        UserDTO fromOverload = mapper.toDTO(user, null, null);
+        assertNotNull(fromOverload);
+        assertTrue(fromOverload.videos().isEmpty());
+        assertTrue(fromOverload.subscribedTo().isEmpty());
+        assertEquals(0L, fromOverload.suscribers());
+
+        UserDTO basic = mapper.toDTOBasic(user);
+        assertNotNull(basic);
+        assertEquals(0L, basic.suscribers());
     }
 
 }

@@ -293,4 +293,67 @@ describe('CommentsSection comment engagement', () => {
       expect(screen.queryByPlaceholderText('Add a reply...')).not.toBeInTheDocument();
     });
   });
+
+  it('handles reply 401 redirect, reply errors, false reply response, query invalidation fallback, and comment cancel', async () => {
+    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      render(<CommentsSection comments={comments} commentCount={1} />);
+
+      // Comment cancel clears textarea
+      const commentInput = screen.getByPlaceholderText('Add a comment...');
+      fireEvent.change(commentInput, { target: { value: 'Draft comment' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      expect(commentInput).toHaveValue('');
+
+      // Non-Error comment rejection uses fallback message
+      jest.mocked(apiFetch).mockRejectedValueOnce('plain error');
+      fireEvent.change(commentInput, { target: { value: 'Will fail' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Comment' }));
+      expect(await screen.findByText('Failed to post comment.')).toBeInTheDocument();
+
+      // Open reply composer and handle 401
+      fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+      const replyInput = screen.getByPlaceholderText('Add a reply...');
+      jest.mocked(apiFetch).mockResolvedValueOnce({ status: 401, ok: false } as Response);
+      fireEvent.change(replyInput, { target: { value: 'Unauth reply' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Post reply' }));
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/login'));
+
+      // Non-ok 500 reply response shows status error
+      jest.mocked(apiFetch).mockResolvedValueOnce({ status: 500, ok: false } as Response);
+      fireEvent.click(screen.getByRole('button', { name: 'Post reply' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent('Reply failed (500).');
+
+      // Non-Error reply rejection shows fallback message
+      jest.mocked(apiFetch).mockRejectedValueOnce('reply network drop');
+      fireEvent.click(screen.getByRole('button', { name: 'Post reply' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent('Failed to post reply.');
+
+      // False JSON reply leaves composer open
+      jest.mocked(apiFetch).mockResolvedValueOnce({
+        status: 200,
+        ok: true,
+        json: async () => false,
+      } as Response);
+      fireEvent.click(screen.getByRole('button', { name: 'Post reply' }));
+      await waitFor(() => expect(apiFetch).toHaveBeenCalledTimes(5));
+      const postReplyButton = await screen.findByRole('button', { name: 'Post reply' });
+      expect(screen.getByPlaceholderText('Add a reply...')).toBeInTheDocument();
+
+      // Successful reply without onCommentAdded invalidates video query using route param videoId
+      jest.mocked(apiFetch).mockResolvedValueOnce({
+        status: 200,
+        ok: true,
+        json: async () => true,
+      } as Response);
+      fireEvent.click(postReplyButton);
+      await waitFor(() => {
+        expect(mockInvalidateQueries).toHaveBeenCalledWith({
+          queryKey: ['get', '/api/videos/{id}', { params: { path: { id: 'video-123' } } }],
+        });
+      });
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
 });

@@ -85,6 +85,26 @@ class UserControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isUnauthorized());
+
+        CreateUserDTO wrongUsername = new CreateUserDTO(
+                "other-user", "Other", null, SESSION_USERNAME + "@example.com", null, null
+        );
+        mockMvc.perform(post("/api/users/")
+                        .with(authentication(authenticatedUser(SESSION_USERNAME)))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(wrongUsername)))
+                .andExpect(status().isForbidden());
+
+        CreateUserDTO wrongEmail = new CreateUserDTO(
+                SESSION_USERNAME, "Session User", null, "wrong@example.com", null, null
+        );
+        mockMvc.perform(post("/api/users/")
+                        .with(authentication(authenticatedUser(SESSION_USERNAME)))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(wrongEmail)))
+                .andExpect(status().isForbidden());
     }
 
     @Test

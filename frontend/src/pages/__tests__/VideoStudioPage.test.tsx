@@ -321,4 +321,86 @@ describe('VideoStudioPage', () => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
   });
+
+  it('handles sparse video metadata, non-Error delete failure, Escape close, and pending delete state', async () => {
+    deleteMutateAsync.mockRejectedValueOnce('plain failure');
+    useQueryMock.mockReturnValue({
+      data: {
+        totalVideos: 2,
+        totalViews: 0,
+        totalLikes: 0,
+        totalComments: 0,
+        videos: [
+          {
+            categories: [{ name: 'UncategorizedTag' }],
+          },
+          {
+            videoId: 'vid-20',
+            title: 'Named Video',
+            categories: [{ id: 'music', name: 'Music' }],
+          },
+        ],
+      },
+      isLoading: false,
+      error: undefined,
+    });
+
+    const { rerender } = renderPage();
+
+    expect(screen.getByText('Untitled video')).toBeInTheDocument();
+    expect(screen.getByText('UncategorizedTag')).toBeInTheDocument();
+
+    // Clicking the link stops propagation (does not trigger row navigate)
+    const link = screen.getByRole('link', { name: /named video/i });
+    link.addEventListener('click', (event) => event.preventDefault());
+    fireEvent.click(link);
+    expect(mockNavigate).not.toHaveBeenCalled();
+
+    // Filter by category when another video has categories without matching id
+    fireEvent.click(screen.getByRole('combobox'));
+    const musicOption = await screen.findByRole('option', { name: 'Music' });
+    fireEvent.pointerDown(musicOption);
+    fireEvent.click(musicOption);
+    await waitFor(() => {
+      expect(screen.queryByText('Untitled video')).not.toBeInTheDocument();
+    });
+
+    // Reset category filter to All
+    fireEvent.click(screen.getByRole('combobox'));
+    const allOption = await screen.findByRole('option', { name: 'All categories' });
+    fireEvent.pointerDown(allOption);
+    fireEvent.click(allOption);
+
+    // Try deleting the untitled video without videoId -> guard prevents mutation
+    const actionsBtn = await screen.findByRole('button', { name: 'Actions for Untitled video' });
+    fireEvent.click(actionsBtn.closest('td')!);
+    fireEvent.click(actionsBtn);
+    fireEvent.click(await screen.findByText('Delete video'));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(deleteMutateAsync).not.toHaveBeenCalled();
+
+    // Close dialog via Escape
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    // Open delete dialog for video with id and trigger non-Error failure
+    fireEvent.click(screen.getByRole('button', { name: 'Actions for Named Video' }));
+    fireEvent.click(await screen.findByText('Delete video'));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Could not delete this video. Please try again.')).toBeInTheDocument();
+
+    // Pending state renders "Deleting..."
+    useMutationMock.mockReturnValue({
+      mutateAsync: deleteMutateAsync,
+      isPending: true,
+    });
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <VideoStudioPage />
+      </QueryClientProvider>
+    );
+    expect(screen.getByRole('button', { name: 'Deleting...' })).toBeDisabled();
+  });
 });

@@ -41,6 +41,23 @@ class CommentTest {
         assertTrue(parent.getReplies().contains(reply));
         assertSame(parent, reply.getParentComment());
         assertThrows(IllegalArgumentException.class, () -> reply.addReply(new Comment("Nested", user, video)));
+
+        parent.removeReply(reply);
+        assertTrue(parent.getReplies().isEmpty());
+        assertNull(reply.getParentComment());
+
+        parent.setReplies(new java.util.HashSet<>());
+        assertTrue(parent.getReplies().isEmpty());
+
+        LikeComment like = new LikeComment(user, parent);
+        parent.addLike(like);
+        assertEquals(1, parent.getLikes().size());
+        parent.removeLike(like);
+        assertTrue(parent.getLikes().isEmpty());
+        assertNull(like.getComment());
+
+        parent.setLikes(new java.util.HashSet<>());
+        assertTrue(parent.getLikes().isEmpty());
     }
 
     private Object fieldValue(Object target, String fieldName) throws Exception {
