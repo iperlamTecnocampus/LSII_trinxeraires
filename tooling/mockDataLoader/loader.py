@@ -130,14 +130,16 @@ def env_value(name: str) -> str:
 
 def load_manifest(data_dir: Path) -> list[dict[str, Any]]:
     if not data_dir.is_dir():
-        raise ImportError(f"Video-grabber directory does not exist: {data_dir}")
+        print(f"Video-grabber directory does not exist: {data_dir}")
+        return []
 
     json_files = sorted(
         data_dir.glob("*.json"),
         key=lambda path: (not path.stem.isdigit(), int(path.stem) if path.stem.isdigit() else path.stem),
     )
     if not json_files:
-        raise ImportError(f"No JSON metadata files found in {data_dir}")
+        print(f"No JSON metadata files found in {data_dir}")
+        return
 
     videos: list[dict[str, Any]] = []
     for json_path in json_files:
