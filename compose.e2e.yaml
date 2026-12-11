@@ -1,12 +1,12 @@
 services:
   trinx_rustfs_perms:
-    volumes: !reset
+    volumes: !override
       - trinx_e2e_rustfs_data:/fix_path/data
       - trinx_e2e_rustfs_logs:/fix_path/logs
     command: chown -R 10001:10001 /fix_path/data /fix_path/logs
 
   trinxrustfs:
-    volumes: !reset
+    volumes: !override
       - trinx_e2e_rustfs_data:/data
       - trinx_e2e_rustfs_logs:/var/log/rustfs/
 

@@ -43,8 +43,11 @@ describe('Authentication and route guards', () => {
     cy.location('pathname').should('eq', '/liked');
     cy.get('[data-testid="user-menu-trigger"]').should('be.visible');
 
+    cy.visit('/');
+    cy.intercept('POST', '/api/auth/logout').as('logout');
     cy.get('[data-testid="user-menu-trigger"]').click();
     cy.get('[data-testid="user-menu-logout"]').click();
+    cy.wait('@logout').its('response.statusCode').should('eq', 204);
 
     cy.location('pathname').should('eq', '/');
     cy.get('[data-testid="header-sign-in"]').should('be.visible');
