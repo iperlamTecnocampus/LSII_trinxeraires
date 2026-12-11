@@ -1,0 +1,16 @@
+{
+  "name": "protube-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cypress E2E test suite for ProTube",
+  "scripts": {
+    "wait": "node scripts/wait-for-stack.mjs",
+    "test:e2e": "cypress run",
+    "test:e2e:open": "cypress open",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "cypress": "^14.5.4",
+    "typescript": "^5.9.2"
+  }
+}
