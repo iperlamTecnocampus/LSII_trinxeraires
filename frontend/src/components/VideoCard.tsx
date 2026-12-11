@@ -55,13 +55,21 @@ export function VideoCard({
       data-testid="video-card"
       className={
         variant === 'compact'
-          ? 'flex w-full gap-2 rounded-md p-2 transition-colors hover:bg-accent'
-          : 'flex w-full flex-col gap-2 rounded-md p-2 transition-colors hover:bg-accent sm:w-[40%] lg:w-[30%] xl:w-[24%]'
+          ? 'flex w-full min-w-0 items-start gap-2 rounded-md p-2 transition-colors hover:bg-accent'
+          : 'flex w-full min-w-0 flex-col gap-2 rounded-md p-2 transition-colors hover:bg-accent sm:w-[40%] lg:w-[30%] xl:w-[24%]'
       }
       to={to}
     >
-      <AspectRatio ratio={16 / 9} className={variant === 'compact' ? 'w-40 shrink-0' : 'w-full'}>
-        <img className="h-full w-full rounded-md object-cover" src={thumbnail} alt={resolvedTitle} loading="lazy" />
+      <AspectRatio
+        ratio={16 / 9}
+        className={variant === 'compact' ? 'w-40 shrink-0 rounded-md' : 'w-full shrink-0 rounded-md'}
+      >
+        <img
+          className="absolute inset-0 h-full w-full rounded-md object-cover"
+          src={thumbnail}
+          alt={resolvedTitle}
+          loading="lazy"
+        />
       </AspectRatio>
 
       <div className="flex min-w-0 flex-row gap-2">

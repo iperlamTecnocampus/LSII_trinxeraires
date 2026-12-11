@@ -7,7 +7,11 @@ import { VideoCard } from '../VideoCard';
 import type { components } from '@/api-schema.d.ts';
 
 jest.mock('react-router', () => ({
-  Link: ({ children, to }: { children: ReactNode; to: string }) => <a href={to}>{children}</a>,
+  Link: ({ children, to, className }: { children: ReactNode; to: string; className?: string }) => (
+    <a href={to} className={className}>
+      {children}
+    </a>
+  ),
 }));
 
 jest.mock('@/utils/Env', () => ({
@@ -110,5 +114,25 @@ describe('VideoCard', () => {
     expect(screen.queryByText('US')).not.toBeInTheDocument();
     expect(screen.getByText('Creator')).toBeInTheDocument();
     expect(screen.getByText('42 views · today')).toBeInTheDocument();
+  });
+
+  it('constrains thumbnails to a fixed 16:9 frame across grid and compact variants', () => {
+    const { rerender } = render(
+      <VideoCard title="Four by three thumbnail" thumbnail="/4x3-thumbnail.webp" to="/watch/1" />
+    );
+
+    const gridThumbnail = screen.getByRole('img', { name: 'Four by three thumbnail' });
+    const gridFrame = gridThumbnail.closest('[data-slot="aspect-ratio"]');
+
+    expect(gridFrame).toHaveClass('overflow-hidden', 'w-full', 'shrink-0', '*:absolute', '*:inset-0');
+    expect(gridThumbnail).toHaveClass('absolute', 'inset-0', 'h-full', 'w-full', 'object-cover');
+
+    rerender(<VideoCard variant="compact" title="Compact thumbnail" thumbnail="/4x3-thumbnail.webp" to="/watch/1" />);
+
+    const compactLink = screen.getByRole('link', { name: /compact thumbnail/i });
+    const compactFrame = screen.getByRole('img', { name: 'Compact thumbnail' }).closest('[data-slot="aspect-ratio"]');
+
+    expect(compactLink).toHaveClass('items-start');
+    expect(compactFrame).toHaveClass('overflow-hidden', 'w-40', 'shrink-0');
   });
 });
