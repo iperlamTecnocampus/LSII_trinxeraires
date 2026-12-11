@@ -14,7 +14,7 @@ import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ChevronRightIcon, HomeIcon, ThumbsUpIcon, VideoReplayIcon } from '@hugeicons/core-free-icons';
+import { HomeIcon, ThumbsUpIcon, VideoReplayIcon } from '@hugeicons/core-free-icons';
 
 import { useAuth } from '@/auth/useAuth';
 import { $api } from '@/lib/api';
@@ -122,7 +122,6 @@ export function AppSidebar() {
                     className="flex h-9 w-full items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-2 text-left text-sm font-medium"
                   >
                     {t('sidebar.subscriptions')}
-                    <HugeiconsIcon icon={ChevronRightIcon} strokeWidth={2} />
                   </div>
                 </SidebarMenuItem>
 

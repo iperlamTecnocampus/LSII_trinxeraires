@@ -14,12 +14,3 @@ export interface UserProfile {
   location?: string;
   website?: string;
 }
-
-export type ActivityType = 'upload' | 'update' | 'milestone' | 'comment';
-
-export interface ProfileActivity {
-  id: string;
-  type: ActivityType;
-  text: string;
-  date: string;
-}

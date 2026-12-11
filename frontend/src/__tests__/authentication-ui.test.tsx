@@ -210,7 +210,9 @@ describe('authentication navigation', () => {
     expect(screen.getByText('Liked videos')).toBeInTheDocument();
     expect(screen.getByText('Your videos')).toBeInTheDocument();
     expect(screen.getByText('Subscriptions')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Subscriptions' })).toBeInTheDocument();
+    const subscriptionsHeading = screen.getByRole('heading', { name: 'Subscriptions' });
+    expect(subscriptionsHeading).toBeInTheDocument();
+    expect(subscriptionsHeading.querySelector('svg')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Subscriptions' })).not.toBeInTheDocument();
 
     expect(screen.getByText('Bob')).toBeInTheDocument();
