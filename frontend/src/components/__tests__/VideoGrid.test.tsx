@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 import { VideoGrid } from '../VideoGrid';
 import { VideoCard } from '../VideoCard';
@@ -13,6 +13,16 @@ jest.mock('react-router', () => ({
 jest.mock('@/utils/Env', () => ({
   getEnv: () => ({ FILE_API_BASE_URL: 'https://files.example' }),
 }));
+
+jest.mock('@/components/ui/avatar', () => {
+  const actual = jest.requireActual('@/components/ui/avatar');
+
+  return {
+    ...actual,
+    // JSDOM does not load remote images, so render the image directly to test its URL.
+    AvatarImage: (props: ComponentProps<'img'>) => <img {...props} />,
+  };
+});
 
 describe('VideoGrid', () => {
   it('renders placeholder cards when no video list is provided', () => {
@@ -57,6 +67,31 @@ describe('VideoGrid', () => {
 });
 
 describe('VideoCard', () => {
+  it('shows the author initials when their profile picture is missing', () => {
+    render(
+      <VideoCard
+        video={{ videoId: 'video-123', author: { userName: 'ana', displayName: 'Ana' } }}
+        thumbnail="/thumbnail.jpg"
+      />
+    );
+
+    expect(screen.getByText('AN')).toBeInTheDocument();
+  });
+
+  it('uses the author profile picture when available', () => {
+    render(
+      <VideoCard
+        video={{
+          videoId: 'video-123',
+          author: { userName: 'ana', displayName: 'Ana', pictureFid: 'profile-123' },
+        }}
+        thumbnail="/thumbnail.jpg"
+      />
+    );
+
+    expect(screen.getByRole('img', { name: 'Ana' })).toHaveAttribute('src', 'https://files.example/images/profile-123');
+  });
+
   it('uses a compact layout without an avatar', () => {
     render(
       <VideoCard

@@ -78,6 +78,13 @@ describe('VideoDetails author profile link', () => {
     expect(profileLink).toContainElement(screen.getByRole('img', { name: 'Creator' }));
   });
 
+  it('shows the author initials instead of a stock image when no profile picture is set', () => {
+    render(<VideoDetails video={video} />);
+
+    expect(screen.getByText('CR')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Creator' })).not.toHaveAttribute('src');
+  });
+
   it('does not render a profile link when the author has no username', () => {
     render(<VideoDetails video={{ ...video, author: { displayName: 'Creator' } }} />);
 

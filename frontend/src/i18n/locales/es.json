@@ -152,8 +152,7 @@
     },
     "tabs": {
       "videos": "Vídeos",
-      "about": "Información",
-      "activity": "Actividad"
+      "about": "Información"
     },
     "about": {
       "descriptionTitle": "Descripción",
@@ -164,9 +163,6 @@
       "totalViews": "Visualizaciones totales",
       "videos": "Vídeos",
       "likesReceived": "Me gusta recibidos"
-    },
-    "activity": {
-      "empty": "Sin actividad reciente."
     },
     "editDialog": {
       "title": "Editar perfil",

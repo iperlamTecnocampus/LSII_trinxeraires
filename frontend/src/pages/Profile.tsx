@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { EditProfileDialog } from '@/components/profile/EditProfileDialog';
 import { ProfileHeader } from '@/components/profile/ProfileHeader';
 import { ProfileTabs } from '@/components/profile/ProfileTabs';
-import { mockActivity } from '@/components/profile/mock-data';
 import { $api } from '../lib/api';
 import { useAuth } from '@/auth/useAuth';
 
@@ -81,7 +80,7 @@ export function Profile({ username: propUsername }: ProfileProps) {
     <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
       <ProfileHeader profile={profile} onEdit={isOwnProfile ? () => setEditing(true) : undefined} />
 
-      <ProfileTabs profile={profile} activity={mockActivity} />
+      <ProfileTabs profile={profile} />
 
       <EditProfileDialog
         open={editing}

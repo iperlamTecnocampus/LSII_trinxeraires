@@ -39,6 +39,9 @@ export function VideoCard({
   const resolvedTitle = title ?? video?.title ?? t('videoCard.defaultTitle');
   const resolvedChannelName =
     channelName ?? (video?.author?.displayName || video?.author?.userName || t('videoCard.defaultChannel'));
+  const avatarFallback = (video?.author?.displayName || video?.author?.userName || resolvedChannelName)
+    .slice(0, 2)
+    .toUpperCase();
   const resolvedViews =
     views ??
     (video?.views !== undefined
@@ -64,7 +67,7 @@ export function VideoCard({
         {variant === 'grid' && (
           <Avatar>
             <AvatarImage src={avatar} alt={resolvedChannelName} />
-            <AvatarFallback>US</AvatarFallback>
+            <AvatarFallback>{avatarFallback}</AvatarFallback>
           </Avatar>
         )}
 

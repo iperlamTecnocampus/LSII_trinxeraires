@@ -1,7 +1,7 @@
 import avatar from '@/assets/profile-avatar.jpg';
 import banner from '@/assets/profile-banner.jpg';
 
-import type { ProfileActivity, UserProfile } from './types';
+import type { UserProfile } from './types';
 
 export const mockProfile: UserProfile = {
   id: 'u_1',
@@ -20,30 +20,3 @@ export const mockProfile: UserProfile = {
   location: 'Barcelona, Spain',
   website: 'alexmorgan.dev',
 };
-
-export const mockActivity: ProfileActivity[] = [
-  {
-    id: 'a1',
-    type: 'upload',
-    text: 'Uploaded “Building a Full-Stack App with React & TypeScript in 2026”',
-    date: '2026-10-08',
-  },
-  {
-    id: 'a2',
-    type: 'comment',
-    text: 'Received 248 new comments on “My Minimal Desk Setup for Deep Work”',
-    date: '2026-10-02',
-  },
-  {
-    id: 'a3',
-    type: 'update',
-    text: 'Updated the thumbnail of “Tailwind CSS v4: Everything That Changed”',
-    date: '2026-09-20',
-  },
-  {
-    id: 'a4',
-    type: 'milestone',
-    text: 'Reached 10,000 subscribers',
-    date: '2026-09-11',
-  },
-];
