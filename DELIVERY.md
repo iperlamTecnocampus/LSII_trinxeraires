@@ -88,9 +88,9 @@ Coverage reports are automatically generated and validated through the GitHub Ac
 |------------------------------------------------------------------------|:----:|----------|-----|
 | Keeping all ceremonies on every sprint                                 |  ✅   |          |    |
 | Use of Gitflow or other similar branching model                        |  ❌   |          |    |
-| Use of Jira, Trello or other similar tool to manage the project        |  ✅   | GitHub Projects | https://github.com/users/iperlamTecnocampus/projects/1  |
+| Use of Jira, Trello or other similar tool to manage the project        |  ✅   | GitHub Projects | https://github.com/users/iperlamTecnocampus/projects/1/views/2  |
 | Use of Confluence or other similar tool to document the project        |  ❌   |          |    |
 | Use of Slack or other similar tool to communicate with the team        |  ✅   | Discord  |    |
 | Use of Miro or other similar tool to create diagrams, flowcharts, etc. |  ✅   |Excalidraw|    |
 | Use of Figma or other similar tool to create mockups, wireframes, etc. |  ❌   |          |    |
-| Creating a good backlog with user stories, tasks, etc.                 |  ✅   |          |    |
+| Creating a good backlog with user stories, tasks, etc.                 |  ✅   | GitHub Projects | https://github.com/users/iperlamTecnocampus/projects/1 |
