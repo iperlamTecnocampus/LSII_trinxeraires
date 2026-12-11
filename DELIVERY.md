@@ -1,14 +1,11 @@
-## Delivery of Trinxeraires
+# Delivery of Trinxeraires
 
 * Irvin Perla (iperlam@edu.tecnocampus.cat)
 * Lluna de Gea (lldegear@edu.tecnocampus.cat)
 * Pere Masutier (pmasutierc@edu.tecnocampus.cat)
 * David Riera (driera@edu.tecnocampus.cat)
 
-
-
-
-### MVP
+## MVP
 
 | Feature                                                                                | Done | Comments |
 |----------------------------------------------------------------------------------------|:----:|----------|
@@ -28,7 +25,7 @@
 | Validation of the changes via a CI pipeline (Github Actions)                           |  ✅   |          |
 | **EVERYTHING** has to be well tested and have more than 50% of coverage                |  ✅   |          |
 
-#### Env variables configuration
+### Env variables configuration
 * ENV_PROTUBE_DB
 * ENV_PROTUBE_DB_USER
 * ENV_PROTUBE_DB_PASS
@@ -36,22 +33,23 @@
 * GOOGLE_OAUTH_ID
 * GOOGLE_OAUTH_SECRET
 
-In case we need some other different ENV Variables to run the project, please document it here.
+**IMPORTANT!** Beware the oauth related variables do NOT have the "ENV_" prefix.
 
-#### How to run the project
-The application is available at:
+### How to run the project
+Fill the required environment variables in .env, then run:
 ```shell
 docker compose up --build
+```
 
-http://localhost:8080
+The application will be available at: http://localhost:8080
 
-### Improvements
+## Improvements
 
-**Product:**
+### Product
 
 | Feature                                           | Done | Comments |
 |---------------------------------------------------|:----:|----------|
-| Authentication with OAuth or other similar system |  ✅   |          |
+| Authentication with OAuth or other similar system |  ✅   | Google OAuth |
 | Rating videos                                     |  ❌   |          |
 | Mobile/Responsiveness                             |  ✅   |          |
 | Favorite videos                                   |  ✅   |          |
@@ -61,35 +59,36 @@ http://localhost:8080
 | Accessibility (a11y)                              |  ❌   |          |
 
 
-**Engineering:**
+### Engineering
 
 | Feature                                                          | Done | Comments |
 |------------------------------------------------------------------|:----:|----------|
-| Code quality toolings (SonarQube, ESLint, etc.)                  |  ✅   |          |
+| Code quality toolings (SonarQube, ESLint, etc.)                  |  ✅   | ESLint |
 | More than 90% of test coverage                                   |  ✅   |          |
-| Use a static server to save resources (Cloudinary, AWS S3, etc.) |  ✅   |          |
+| Use a static server to save resources (Cloudinary, AWS S3, etc.) |  ✅   | RustFS (S3) |
 | Use of a caching system (Redis, Memcached, etc.)                 |  ❌   |          |
 | Use of design patterns                                           |  ✅   |          |
-| Documentation (Swagger, JSDocs etc.)                             |  ✅   |          |
+| Documentation (Swagger, JSDocs etc.)                             |  ✅   | Swagger |
 | Use of microservices architecture                                |  ✅   |          |
 | Hexagonal architecture                                           |  ❌   |          |
 | Kubernetes deployment                                            |  ❌   |          |
 | Deploy app on a hyperscaler (AWS, Azure, GCP, etc.)              |  ❌   |          |
-| Video streaming with HLS                                         |  ❌   |          |
+| **New:** Video streaming with HLS                                         |  ✅   |          |
 
-####  More than 90% of test coverage
+###  More than 90% of test coverage
 ![Frontend test coverage](resources/coverage-frontend.jpeg)
+
 The project maintains high test coverage, with more than 90% coverage in statements, functions and lines.
 
 Coverage reports are automatically generated and validated through the GitHub Actions CI pipeline.
 
-**Agile:**
+### Agile
 
 | Feature                                                                | Done | Comments | Links |
 |------------------------------------------------------------------------|:----:|----------|-----|
 | Keeping all ceremonies on every sprint                                 |  ✅   |          |    |
 | Use of Gitflow or other similar branching model                        |  ❌   |          |    |
-| Use of Jira, Trello or other similar tool to manage the project        |  ✅   | GitHub projects | https://github.com/users/iperlamTecnocampus/projects/1  |
+| Use of Jira, Trello or other similar tool to manage the project        |  ✅   | GitHub Projects | https://github.com/users/iperlamTecnocampus/projects/1  |
 | Use of Confluence or other similar tool to document the project        |  ❌   |          |    |
 | Use of Slack or other similar tool to communicate with the team        |  ✅   | Discord  |    |
 | Use of Miro or other similar tool to create diagrams, flowcharts, etc. |  ✅   |Excalidraw|    |
