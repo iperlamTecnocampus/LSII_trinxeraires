@@ -59,6 +59,38 @@ class UserTest {
         assertTrue(Arrays.asList(mapping.cascade()).contains(CascadeType.MERGE));
     }
 
+    @Test
+    void settersAndSelectiveLikeRemovalPreserveOtherLikes() {
+        User user = new User("alice", "alice@example.com");
+        user.setEmail("new@example.com");
+        user.setJoinDate(LocalDate.of(2025, 5, 1));
+        user.setSubscribers(new java.util.HashSet<>());
+        user.setVideos(new java.util.HashSet<>());
+        user.setLikedVideos(new java.util.HashSet<>());
+        user.setLikedComments(new java.util.HashSet<>());
+
+        assertEquals("new@example.com", user.getEmail());
+        assertEquals(LocalDate.of(2025, 5, 1), user.getJoinDate());
+
+        Video video1 = new Video("V1", "D1", user);
+        Video video2 = new Video("V2", "D2", user);
+        user.addLikedVideo(video1);
+        user.addLikedVideo(video2);
+        user.removeLikedVideo(video1);
+        assertEquals(1, user.getLikedVideos().size());
+        assertTrue(video1.getLikes().isEmpty());
+        assertEquals(1, video2.getLikes().size());
+
+        Comment comment1 = new Comment("C1", user, video1);
+        Comment comment2 = new Comment("C2", user, video1);
+        user.addLikedComment(comment1);
+        user.addLikedComment(comment2);
+        user.removeLikedComment(comment1);
+        assertEquals(1, user.getLikedComments().size());
+        assertTrue(comment1.getLikes().isEmpty());
+        assertEquals(1, comment2.getLikes().size());
+    }
+
     private void assertEmptyRelation(User user, String fieldName) throws Exception {
         Object value = fieldValue(user, fieldName);
         assertNotNull(value);

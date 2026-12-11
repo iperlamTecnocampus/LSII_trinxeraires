@@ -53,6 +53,32 @@ class CommentMapperTest {
     }
 
     @Test
+    void toDtoHandlesNullLikesAndNullReplies() throws Exception {
+        User user = new User("johndoe", "john@example.com");
+        Comment comment = new Comment("No likes set", user, new Video());
+        Field likesField = Comment.class.getDeclaredField("likes");
+        likesField.setAccessible(true);
+        likesField.set(comment, null);
+
+        CommentDTO dto = mapper.toDTO(comment, false, null);
+
+        assertNotNull(dto);
+        assertEquals(0L, dto.likes());
+        assertEquals(java.util.List.of(), dto.replies());
+    }
+
+    @Test
+    void toEntityHandlesAllNullAndPartialNullArguments() {
+        User user = new User("johndoe", "john@example.com");
+        Video video = new Video();
+
+        assertNull(mapper.toEntity(null, null, null));
+        assertNotNull(mapper.toEntity(null, user, null));
+        assertNotNull(mapper.toEntity(null, null, video));
+        assertNotNull(mapper.toEntity("only text", null, null));
+    }
+
+    @Test
     void toEntityCreatesCommentCorrectly() throws Exception {
         User user = new User("johndoe", "john@example.com");
         Video video = new Video();

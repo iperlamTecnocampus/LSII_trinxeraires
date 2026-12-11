@@ -71,6 +71,42 @@ class UserServiceTest {
     }
 
     @Test
+    @DisplayName("getUser throws UserNotFoundException when user does not exist")
+    void getUserThrowsWhenMissing() {
+        when(userRepository.findById(username)).thenReturn(Optional.empty());
+
+        assertThrows(UserNotFoundException.class, () -> userService.getUser(username));
+    }
+
+    @Test
+    @DisplayName("subscribeToUser links subscriber and target channel")
+    void subscribeToUserAddsSubscription() {
+        User subscriber = new User(username, email);
+        User subscribed = new User("channel", "channel@example.com");
+        when(userRepository.findById(username)).thenReturn(Optional.of(subscriber));
+        when(userRepository.findById("channel")).thenReturn(Optional.of(subscribed));
+        when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(userRepository.isSubscribed(username, "channel")).thenReturn(true);
+
+        assertTrue(userService.subscribeToUser(username, "channel"));
+        assertTrue(subscriber.getSubscribedTo().contains(subscribed));
+        verify(userRepository).save(subscriber);
+        verify(userRepository).save(subscribed);
+    }
+
+    @Test
+    @DisplayName("subscribeToUser throws when subscriber or target channel does not exist")
+    void subscribeToUserThrowsWhenMissingUsers() {
+        when(userRepository.findById(username)).thenReturn(Optional.empty());
+        assertThrows(UserNotFoundException.class, () -> userService.subscribeToUser(username, "channel"));
+
+        User subscriber = new User(username, email);
+        when(userRepository.findById(username)).thenReturn(Optional.of(subscriber));
+        when(userRepository.findById("channel")).thenReturn(Optional.empty());
+        assertThrows(UserNotFoundException.class, () -> userService.subscribeToUser(username, "channel"));
+    }
+
+    @Test
     @DisplayName("unsubscribeFromUser removes the subscription from both sides")
     void unsubscribeFromUserRemovesSubscription() {
         User subscriber = new User(username, email);
@@ -246,6 +282,22 @@ class UserServiceTest {
             assertEquals("Solo actualizo la descripción", existingUser.getDescription()); // S'ha d'actualitzar
 
             verify(userRepository, times(1)).save(existingUser);
+        }
+
+        @Test
+        @DisplayName("Debe mantener la descripción existente cuando dto.description() es nulo")
+        void editUserProfile_NullDescription_PreservesExisting() {
+            EditUserDTO dto = new EditUserDTO("Updated Name", null, null, null);
+            User existingUser = new User(username, email);
+            existingUser.setDescription("Original bio");
+
+            when(userRepository.findById(username)).thenReturn(Optional.of(existingUser));
+            when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+            userService.editUserProfile(username, dto);
+
+            assertEquals("Updated Name", existingUser.getDisplayName());
+            assertEquals("Original bio", existingUser.getDescription());
         }
 
         @Test

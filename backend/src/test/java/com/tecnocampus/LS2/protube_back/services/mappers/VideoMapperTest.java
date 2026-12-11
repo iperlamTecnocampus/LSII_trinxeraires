@@ -71,6 +71,35 @@ class VideoMapperTest {
     @Test
     void toDtoReturnsNullWhenVideoIsNull() {
         assertNull(mapper.toDTO(null));
+        assertNull(mapper.toDTO(null, false, List.of()));
+    }
+
+    @Test
+    void toDtoHandlesNullCollectionsGracefully() throws Exception {
+        Video video = new Video();
+        video.setTitle("Sparse Video");
+        setField(video, "comments", null);
+        setField(video, "categories", null);
+        setField(video, "likes", null);
+        setField(video, "views", null);
+
+        VideoInfoDTO dtoFromTwoArg = mapper.toDTO(video, false);
+        assertNotNull(dtoFromTwoArg);
+        assertEquals(0, dtoFromTwoArg.comments().size());
+        assertEquals(0, dtoFromTwoArg.categories().size());
+        assertEquals(0L, dtoFromTwoArg.likes());
+        assertEquals(0L, dtoFromTwoArg.views());
+
+        VideoInfoDTO dtoWithNullComments = mapper.toDTO(video, true, null);
+        assertNotNull(dtoWithNullComments);
+        assertEquals(0, dtoWithNullComments.comments().size());
+        assertEquals(true, dtoWithNullComments.likedByCurrentUser());
+    }
+
+    private void setField(Object target, String fieldName, Object value) throws Exception {
+        Field field = target.getClass().getDeclaredField(fieldName);
+        field.setAccessible(true);
+        field.set(target, value);
     }
 
     @Test

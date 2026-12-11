@@ -58,6 +58,18 @@ class AuthControllerSecurityTest {
                 .andExpect(jsonPath("$.userName").value("alice"))
                 .andExpect(jsonPath("$.email").value("alice@example.com"))
                 .andExpect(jsonPath("$.pictureUrl").value("https://example.com/alice.png"));
+
+        DefaultOAuth2User noPicturePrincipal = new DefaultOAuth2User(
+                List.of(new SimpleGrantedAuthority("ROLE_USER")),
+                Map.of("username", "alice", "email", "alice@example.com"),
+                "username"
+        );
+        OAuth2AuthenticationToken tokenWithoutPicture =
+                new OAuth2AuthenticationToken(noPicturePrincipal, noPicturePrincipal.getAuthorities(), "google");
+
+        mockMvc.perform(get("/api/auth/me").with(authentication(tokenWithoutPicture)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pictureUrl").doesNotExist());
     }
 
     @Test
