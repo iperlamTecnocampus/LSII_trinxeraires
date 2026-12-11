@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { $api } from '../lib/api';
+import { translateCategory } from '@/i18n/categories';
 
 function CategoryBadge({ children, url, selected }: { children: ReactNode; url: string; selected: boolean }) {
   return (
@@ -33,7 +34,7 @@ export function CategoryList({ selectedCategoryId }: { selectedCategoryId?: stri
 
         return (
           <CategoryBadge key={category.id} url={selected ? '/' : `/category/${category.id}`} selected={selected}>
-            {category.name}
+            {translateCategory(t, category.id, category.name)}
           </CategoryBadge>
         );
       })}

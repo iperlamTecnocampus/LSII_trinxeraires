@@ -63,6 +63,20 @@
     "notFound": "No se encontró la categoría.",
     "noVideos": "Todavía no hay vídeos en esta categoría."
   },
+  "categories": {
+    "comedy": "Comedia",
+    "education": "Educación",
+    "entertainment": "Entretenimiento",
+    "filmAnimation": "Cine y animación",
+    "foodCooking": "Cocina y gastronomía",
+    "gaming": "Videojuegos",
+    "howToStyle": "Guías y estilo",
+    "music": "Música",
+    "newsPolitics": "Noticias y política",
+    "scienceTechnology": "Ciencia y tecnología",
+    "sports": "Deportes",
+    "travelEvents": "Viajes y eventos"
+  },
   "login": {
     "title": "Iniciar sesión en ProTube",
     "description": "Continúa con una de tus cuentas existentes",

@@ -63,6 +63,20 @@
     "notFound": "No s'ha trobat la categoria.",
     "noVideos": "Encara no hi ha vídeos en aquesta categoria."
   },
+  "categories": {
+    "comedy": "Comèdia",
+    "education": "Educació",
+    "entertainment": "Entreteniment",
+    "filmAnimation": "Cinema i animació",
+    "foodCooking": "Menjar i cuina",
+    "gaming": "Videojocs",
+    "howToStyle": "Consells i estil",
+    "music": "Música",
+    "newsPolitics": "Notícies i política",
+    "scienceTechnology": "Ciència i tecnologia",
+    "sports": "Esports",
+    "travelEvents": "Viatges i esdeveniments"
+  },
   "login": {
     "title": "Inicia la sessió a ProTube",
     "description": "Continua amb un dels teus comptes existents",

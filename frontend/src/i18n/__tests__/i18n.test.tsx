@@ -5,6 +5,7 @@ import { AuthContext, type AuthContextValue } from '@/auth/AuthContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { formatDate, timeAgo as profileTimeAgo } from '@/components/profile/format';
 import i18n from '@/i18n';
+import { translateCategory } from '@/i18n/categories';
 import ca from '@/i18n/locales/ca.json';
 import en from '@/i18n/locales/en.json';
 import es from '@/i18n/locales/es.json';
@@ -104,6 +105,21 @@ describe('i18n locales and translations', () => {
       expect(screen.getByText('Iniciar sesión en ProTube')).toBeInTheDocument();
       expect(document.documentElement.lang).toBe('es');
     });
+  });
+
+  it('translates built-in categories while preserving custom category names', async () => {
+    expect(translateCategory(i18n.t, 'film-animation', 'Film & Animation')).toBe('Film & Animation');
+    expect(translateCategory(i18n.t, 'custom-category', 'Custom category')).toBe('Custom category');
+
+    await act(async () => {
+      await i18n.changeLanguage('ca');
+    });
+    expect(translateCategory(i18n.t, 'film-animation', 'Film & Animation')).toBe('Cinema i animació');
+
+    await act(async () => {
+      await i18n.changeLanguage('es');
+    });
+    expect(translateCategory(i18n.t, 'film-animation', 'Film & Animation')).toBe('Cine y animación');
   });
 
   it('translates pages and formatters into Catalan and Spanish', async () => {
