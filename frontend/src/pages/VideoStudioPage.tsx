@@ -47,6 +47,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { $api } from '@/lib/api';
 import { getImageUrl } from '@/lib/fileApi';
 import i18n from '@/i18n';
+import { translateCategory } from '@/i18n/categories';
 
 type VideoInfoDTO = components['schemas']['VideoInfoDTO'];
 type ApiComment = NonNullable<VideoInfoDTO['comments']>[number] & {
@@ -305,11 +306,16 @@ export function VideoStudioPage() {
           >
             <SelectTrigger className="sm:w-48">
               <SelectValue placeholder={t('studio.allCategories')}>
-                {(value: string | null) =>
-                  !value || value === 'all'
-                    ? t('studio.allCategories')
-                    : (categories.find((category) => category.id === value)?.name ?? t('studio.allCategories'))
-                }
+                {(value: string | null) => {
+                  if (!value || value === 'all') {
+                    return t('studio.allCategories');
+                  }
+
+                  const selectedCategory = categories.find((category) => category.id === value);
+                  return selectedCategory
+                    ? translateCategory(t, selectedCategory.id, selectedCategory.name)
+                    : t('studio.allCategories');
+                }}
               </SelectValue>
             </SelectTrigger>
 
@@ -317,7 +323,7 @@ export function VideoStudioPage() {
               <SelectItem value="all">{t('studio.allCategories')}</SelectItem>
               {categories.map((category) => (
                 <SelectItem key={category.id} value={category.id}>
-                  {category.name}
+                  {translateCategory(t, category.id, category.name)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -416,7 +422,7 @@ export function VideoStudioPage() {
                           <div className="flex flex-wrap gap-1">
                             {(video.categories ?? []).map((category) => (
                               <Badge key={category.id ?? category.name} variant="secondary">
-                                {category.name}
+                                {translateCategory(t, category.id, category.name)}
                               </Badge>
                             ))}
                           </div>

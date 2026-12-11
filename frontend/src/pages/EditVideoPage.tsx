@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { $api } from '@/lib/api';
 import { getImageUrl } from '@/lib/fileApi';
+import { translateCategory } from '@/i18n/categories';
 
 type VideoInfoDTO = components['schemas']['VideoInfoDTO'];
 
@@ -143,7 +144,7 @@ function EditVideoForm({ video, videoId }: EditVideoFormProps) {
             <div className="flex flex-wrap gap-2">
               {(video.categories ?? []).map((category) => (
                 <Badge key={category.id ?? category.name} variant="secondary">
-                  {category.name}
+                  {translateCategory(t, category.id, category.name)}
                 </Badge>
               ))}
             </div>

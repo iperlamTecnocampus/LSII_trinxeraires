@@ -63,6 +63,20 @@
     "notFound": "Category not found.",
     "noVideos": "No videos in this category yet."
   },
+  "categories": {
+    "comedy": "Comedy",
+    "education": "Education",
+    "entertainment": "Entertainment",
+    "filmAnimation": "Film & Animation",
+    "foodCooking": "Food & Cooking",
+    "gaming": "Gaming",
+    "howToStyle": "How-to & Style",
+    "music": "Music",
+    "newsPolitics": "News & Politics",
+    "scienceTechnology": "Science & Technology",
+    "sports": "Sports",
+    "travelEvents": "Travel & Events"
+  },
   "login": {
     "title": "Log in to ProTube",
     "description": "Continue with one of your existing accounts",

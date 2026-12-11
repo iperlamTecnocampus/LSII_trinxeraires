@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { translateCategory } from '@/i18n/categories';
 
 interface VideoDetailsFormProps {
   title: string;
@@ -91,11 +92,16 @@ export function VideoDetailsForm({
             >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder={t('upload.details.none')}>
-                  {(value: string | null) =>
-                    value === NO_CATEGORY_VALUE
-                      ? t('upload.details.none')
-                      : (categories.find((item) => item.id === value)?.name ?? t('upload.details.none'))
-                  }
+                  {(value: string | null) => {
+                    if (value === NO_CATEGORY_VALUE) {
+                      return t('upload.details.none');
+                    }
+
+                    const selectedCategory = categories.find((item) => item.id === value);
+                    return selectedCategory
+                      ? translateCategory(t, selectedCategory.id, selectedCategory.name)
+                      : t('upload.details.none');
+                  }}
                 </SelectValue>
               </SelectTrigger>
 
@@ -103,7 +109,7 @@ export function VideoDetailsForm({
                 <SelectItem value={NO_CATEGORY_VALUE}>{t('upload.details.none')}</SelectItem>
                 {categories.map((item) => (
                   <SelectItem key={item.id} value={item.id}>
-                    {item.name}
+                    {translateCategory(t, item.id, item.name)}
                   </SelectItem>
                 ))}
               </SelectContent>
